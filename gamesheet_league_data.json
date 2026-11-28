@@ -1761,32 +1761,87 @@
       "gameSheetCode": "U13A-RS-174",
       "gameSheetUrl": "https://gamesheetstats.com/seasons/15490/teams/534191/schedule",
       "record": {
-        "gp": 12,
-        "w": 8,
+        "gp": 13,
+        "w": 9,
         "l": 3,
         "t": 1,
-        "pts": 17,
-        "winPct": ".667"
+        "pts": 19,
+        "winPct": ".692"
       },
       "stats": {
-        "gf": 47,
-        "ga": 23,
-        "diff": "+24",
-        "gpg": "3.92",
-        "gapg": "1.92",
-        "pim": 56,
-        "pimPg": "4.7"
+        "gf": 50,
+        "ga": 24,
+        "diff": "+26",
+        "gpg": "3.85",
+        "gapg": "1.85",
+        "pim": 58,
+        "pimPg": "4.5"
       },
       "specialTeams": {
-        "ppPct": "29.6%",
+        "ppPct": "28.6%",
         "ppGoals": 8,
-        "ppOpps": 27,
-        "pkPct": "89.3%",
+        "ppOpps": 28,
+        "pkPct": "86.2%",
         "shGoals": 3,
         "shAllowed": 6,
         "tendency": "Fast-paced offensive transitions and high forecheck pressure."
       },
       "last5Games": [
+        {
+          "gameId": 3198249,
+          "gameCode": "U13A-RS-176",
+          "date": "Nov 28, 2026",
+          "location": "Allandale Rec (Red)",
+          "opp": "King Rebellion",
+          "vsAt": "vs",
+          "score": "3-1",
+          "result": "W",
+          "gf": 3,
+          "ga": 1,
+          "ppGoals": 0,
+          "ppOpps": 1,
+          "pkGoalsAllowed": 1,
+          "pkOpps": 1,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 2,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "12:08",
+              "team": "self",
+              "teamName": "Barrie Colts U13-1 A White",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "04:05",
+              "team": "opp",
+              "teamName": "King Rebellion 13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "01:43",
+              "team": "self",
+              "teamName": "Barrie Colts U13-1 A White",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "13:21",
+              "team": "self",
+              "teamName": "Barrie Colts U13-1 A White",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Home GameSheet regular season box score"
+        },
         {
           "gameId": 3173778,
           "gameCode": "U13A-RS-174",
@@ -2102,85 +2157,6 @@
           ],
           "penaltyLog": [],
           "notes": "Away GameSheet regular season box score"
-        },
-        {
-          "gameId": 3139395,
-          "gameCode": "U13A-RS-135",
-          "date": "Nov 4, 2026",
-          "location": "Allandale Rec (Red)",
-          "opp": "Orillia Terriers",
-          "vsAt": "vs",
-          "score": "1-6",
-          "result": "L",
-          "gf": 1,
-          "ga": 6,
-          "ppGoals": 1,
-          "ppOpps": 3,
-          "pkGoalsAllowed": 0,
-          "pkOpps": 2,
-          "shotsFor": 0,
-          "shotsAgainst": 0,
-          "pim": 4,
-          "goalLog": [
-            {
-              "type": "goal",
-              "period": 1,
-              "clockTime": "09:01",
-              "team": "opp",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "13:20",
-              "team": "opp",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "08:18",
-              "team": "opp",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "01:16",
-              "team": "opp",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "13:55",
-              "team": "opp",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "09:19",
-              "team": "opp",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "05:59",
-              "team": "self",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            }
-          ],
-          "penaltyLog": [],
-          "notes": "Home GameSheet regular season box score"
         }
       ],
       "dangerPlayers": [
@@ -5934,30 +5910,93 @@
       "teamId": "534295",
       "gameSheetUrl": "https://gamesheetstats.com/seasons/15490/teams/534295/schedule",
       "record": {
-        "gp": 12,
+        "gp": 13,
         "w": 10,
-        "l": 2,
+        "l": 3,
         "t": 0,
         "pts": 20,
-        "winPct": ".833"
+        "winPct": ".769"
       },
       "stats": {
-        "gf": 96,
-        "ga": 18,
-        "diff": "+78",
-        "gpg": "8.00",
-        "gapg": "1.50",
-        "pim": 54,
-        "pimPg": "4.5"
+        "gf": 98,
+        "ga": 21,
+        "diff": "+77",
+        "gpg": "7.54",
+        "gapg": "1.62",
+        "pim": 64,
+        "pimPg": "4.9"
       },
       "specialTeams": {
-        "ppPct": "52.4%",
+        "ppPct": "50.0%",
         "ppGoals": 22,
-        "ppOpps": 42,
-        "pkPct": "96.3%",
+        "ppOpps": 44,
+        "pkPct": "93.8%",
         "tendency": "Official GameSheet regular season special teams metrics."
       },
       "last5Games": [
+        {
+          "gameId": 3198250,
+          "gameCode": "U13A-RS-154",
+          "date": "Nov 28, 2026",
+          "location": "New Tecumseth Rec (NTRC 1)",
+          "opp": "TNT Tornados",
+          "vsAt": "@",
+          "score": "2-3",
+          "result": "L",
+          "gf": 2,
+          "ga": 3,
+          "ppGoals": 0,
+          "ppOpps": 2,
+          "pkGoalsAllowed": 1,
+          "pkOpps": 5,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 10,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "09:32",
+              "team": "opp",
+              "teamName": "TNT Tornados U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "06:50",
+              "team": "opp",
+              "teamName": "TNT Tornados U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "01:44",
+              "team": "self",
+              "teamName": "Georgian Bay Islanders U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "05:35",
+              "team": "opp",
+              "teamName": "TNT Tornados U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "12:52",
+              "team": "self",
+              "teamName": "Georgian Bay Islanders U13 A",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Away GameSheet regular season box score"
+        },
         {
           "gameId": 3183845,
           "gameCode": "U13A-RS-031",
@@ -6313,117 +6352,6 @@
           ],
           "penaltyLog": [],
           "notes": "Home GameSheet regular season box score"
-        },
-        {
-          "gameId": 3112769,
-          "gameCode": "U13A-RS-127",
-          "date": "Oct 29, 2026",
-          "location": "Alder (Red)",
-          "opp": "Orangeville Flyers",
-          "vsAt": "@",
-          "score": "10-1",
-          "result": "W",
-          "gf": 10,
-          "ga": 1,
-          "ppGoals": 3,
-          "ppOpps": 5,
-          "pkGoalsAllowed": 0,
-          "pkOpps": 3,
-          "shotsFor": 0,
-          "shotsAgainst": 0,
-          "pim": 6,
-          "goalLog": [
-            {
-              "type": "goal",
-              "period": 1,
-              "clockTime": "06:38",
-              "team": "self",
-              "teamName": "Georgian Bay Islanders U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 1,
-              "clockTime": "05:03",
-              "team": "self",
-              "teamName": "Georgian Bay Islanders U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 1,
-              "clockTime": "03:14",
-              "team": "self",
-              "teamName": "Georgian Bay Islanders U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 1,
-              "clockTime": "01:20",
-              "team": "self",
-              "teamName": "Georgian Bay Islanders U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "07:25",
-              "team": "self",
-              "teamName": "Georgian Bay Islanders U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "07:04",
-              "team": "self",
-              "teamName": "Georgian Bay Islanders U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "04:41",
-              "team": "self",
-              "teamName": "Georgian Bay Islanders U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "02:19",
-              "team": "self",
-              "teamName": "Georgian Bay Islanders U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "00:27",
-              "team": "self",
-              "teamName": "Georgian Bay Islanders U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "07:06",
-              "team": "opp",
-              "teamName": "Orangeville Flyers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "05:09",
-              "team": "self",
-              "teamName": "Georgian Bay Islanders U13 A",
-              "scorer": ""
-            }
-          ],
-          "penaltyLog": [],
-          "notes": "Away GameSheet regular season box score"
         }
       ],
       "headToHead": {
@@ -6838,5 +6766,5 @@
       ]
     }
   },
-  "lastSynced": "2026-11-28T12:29:38.235315Z"
+  "lastSynced": "2026-11-28T20:32:26.856817Z"
 }
