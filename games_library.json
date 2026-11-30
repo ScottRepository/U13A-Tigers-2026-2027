@@ -45,11 +45,11 @@
       "title": "11.29.2026 Tigers Vs. Richmond Hill",
       "youtube_video_id": "ncNuBQejaCY",
       "date": "2026-11-29",
-      "opponent": "League Match",
+      "opponent": "Richmond Hill Jaguars",
       "periods": {
         "1": 60,
-        "2": 999,
-        "3": 1917
+        "2": 1404,
+        "3": 2695
       },
       "period_ends": null,
       "period_lengths": {
@@ -85,6 +85,85 @@
           "successes": 0,
           "success_pct": "0%"
         }
+      },
+      "boxscore": {
+        "source": "GameSheet Official",
+        "gameId": 3201926,
+        "gameCode": "U13A-RS-153",
+        "date": "Nov 29, 2026",
+        "opp": "Richmond Hill Jaguars",
+        "vsAt": "vs",
+        "score": "0-7",
+        "gf": 0,
+        "ga": 7,
+        "ppGoals": 0,
+        "ppOpps": 2,
+        "pkGoalsAllowed": 1,
+        "pkOpps": 3,
+        "shotsFor": 0,
+        "shotsAgainst": 0,
+        "pim": 6,
+        "tigersPim": 6,
+        "oppPim": 4,
+        "goalLog": [
+          {
+            "type": "goal",
+            "period": 2,
+            "clockTime": "14:05",
+            "team": "opp",
+            "teamName": "Richmond Hill Jaguars U13 A",
+            "scorer": ""
+          },
+          {
+            "type": "goal",
+            "period": 2,
+            "clockTime": "13:15",
+            "team": "opp",
+            "teamName": "Richmond Hill Jaguars U13 A",
+            "scorer": ""
+          },
+          {
+            "type": "goal",
+            "period": 2,
+            "clockTime": "08:07",
+            "team": "opp",
+            "teamName": "Richmond Hill Jaguars U13 A",
+            "scorer": ""
+          },
+          {
+            "type": "goal",
+            "period": 2,
+            "clockTime": "07:06",
+            "team": "opp",
+            "teamName": "Richmond Hill Jaguars U13 A",
+            "scorer": ""
+          },
+          {
+            "type": "goal",
+            "period": 2,
+            "clockTime": "06:15",
+            "team": "opp",
+            "teamName": "Richmond Hill Jaguars U13 A",
+            "scorer": ""
+          },
+          {
+            "type": "goal",
+            "period": 3,
+            "clockTime": "14:21",
+            "team": "opp",
+            "teamName": "Richmond Hill Jaguars U13 A",
+            "scorer": ""
+          },
+          {
+            "type": "goal",
+            "period": 3,
+            "clockTime": "09:25",
+            "team": "opp",
+            "teamName": "Richmond Hill Jaguars U13 A",
+            "scorer": ""
+          }
+        ],
+        "penaltyLog": []
       },
       "ai_verified": false,
       "ai_confidence_avg": null,
