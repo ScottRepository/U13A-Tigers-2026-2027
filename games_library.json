@@ -47,18 +47,22 @@
       "date": "2026-11-29",
       "opponent": "Richmond Hill Jaguars",
       "periods": {
-        "1": 60,
-        "2": 1404,
-        "3": 2695
+        "1": 311,
+        "2": 1215,
+        "3": 2516
       },
-      "period_ends": null,
+      "period_ends": {
+        "1": 1131,
+        "2": 2393,
+        "3": 3415
+      },
       "period_lengths": {
         "1": 600,
         "2": 900,
         "3": 900
       },
-      "ai_engine": "Pending AI Scan",
-      "analyzed_at": null,
+      "ai_engine": "Google Gemini 4 (gemini-4-hydrogen - Two-Pass Stop-Time Verified)",
+      "analyzed_at": "2026-11-30 22:32 UTC",
       "teamsnap": {
         "date": "2026-11-29",
         "time": "6:45 PM",
@@ -69,21 +73,4020 @@
         "jersey": "Home (White)",
         "is_home": true
       },
-      "shifts": [],
-      "players": {},
+      "shifts": [
+        {
+          "shift_id": 1,
+          "period": 1,
+          "start_seconds": 311,
+          "end_seconds": 356,
+          "display_time": "5:11",
+          "center_id": 9,
+          "player_ids": [
+            9,
+            3,
+            7,
+            27,
+            28,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Defensive Zone",
+          "faceoff_location": "Center Ice",
+          "faceoff_won": false,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "Wheel",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 92,
+          "coach_notes": "After losing the opening draw, Tigers defended cleanly below the dots and wheeled out through the neutral zone to generate an offensive zone rush."
+        },
+        {
+          "shift_id": 2,
+          "period": 1,
+          "start_seconds": 415,
+          "end_seconds": 460,
+          "display_time": "6:55",
+          "center_id": 23,
+          "player_ids": [
+            23,
+            10,
+            11,
+            21,
+            97,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Offensive Zone",
+          "faceoff_location": "D-Zone Dot",
+          "faceoff_won": true,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "Rim",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 90,
+          "coach_notes": "Clean D-zone draw win led to a quick rim breakout and sustained offensive zone pressure before Richmond Hill countered late in the shift."
+        },
+        {
+          "shift_id": 3,
+          "period": 1,
+          "start_seconds": 572,
+          "end_seconds": 604,
+          "display_time": "9:32",
+          "center_id": 18,
+          "player_ids": [
+            18,
+            5,
+            16,
+            76,
+            28,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Neutral Zone",
+          "faceoff_location": "Neutral Zone Dot",
+          "faceoff_won": false,
+          "breakout": {
+            "attempted": true,
+            "successful": false,
+            "breakout_type": "Chip Off Glass",
+            "turnover_location": "Blue Line"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 88,
+          "coach_notes": "Tigers contested the neutral zone draw well but had a chip breakout intercepted at the defensive blue line, forcing a whistle."
+        },
+        {
+          "shift_id": 4,
+          "period": 1,
+          "start_seconds": 616,
+          "end_seconds": 661,
+          "display_time": "10:16",
+          "center_id": 9,
+          "player_ids": [
+            9,
+            18,
+            27,
+            88,
+            13
+          ],
+          "strength_state": "PK (Tigers)",
+          "primary_zone": "Defensive Zone",
+          "faceoff_location": "D-Zone Dot",
+          "faceoff_won": true,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "Rim",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 93,
+          "coach_notes": "Tigers defended an extended defensive-zone cycle after the D-zone draw before executing a controlled wall breakout at 12:40 to transition into the offensive zone."
+        },
+        {
+          "shift_id": 5,
+          "period": 1,
+          "start_seconds": 791,
+          "end_seconds": 815,
+          "display_time": "13:11",
+          "center_id": 23,
+          "player_ids": [
+            23,
+            7,
+            11,
+            27,
+            76,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Defensive Zone",
+          "faceoff_location": "O-Zone Dot",
+          "faceoff_won": false,
+          "breakout": {
+            "attempted": false,
+            "successful": false,
+            "breakout_type": "None",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 91,
+          "coach_notes": "Lost the O-zone draw and got caught in transition, requiring #13 to make a key net-front stop before a post-whistle scrum resulted in a Tigers penalty."
+        },
+        {
+          "shift_id": 6,
+          "period": 1,
+          "start_seconds": 874,
+          "end_seconds": 919,
+          "display_time": "14:34",
+          "center_id": 18,
+          "player_ids": [
+            18,
+            13
+          ],
+          "strength_state": "PK (Tigers)",
+          "primary_zone": "Defensive Zone",
+          "faceoff_location": "D-Zone Dot",
+          "faceoff_won": false,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "Rim",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 92,
+          "coach_notes": "Disciplined 4-skater penalty kill unit absorbs initial pressure off the D-zone draw, clears along the boards to generate a brief shorthanded rush, and forces a corner stoppage."
+        },
+        {
+          "shift_id": 7,
+          "period": 1,
+          "start_seconds": 990,
+          "end_seconds": 1035,
+          "display_time": "16:30",
+          "center_id": 9,
+          "player_ids": [
+            9,
+            3,
+            28,
+            76,
+            11,
+            13
+          ],
+          "strength_state": "PK (Tigers)",
+          "primary_zone": "Defensive Zone",
+          "faceoff_location": "D-Zone Dot",
+          "faceoff_won": false,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "Chip Off Glass",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 90,
+          "coach_notes": "Tigers PK unit loses the D-Zone draw and defends extended cycle pressure before breaking out through the neutral zone to kill #11 Bichay's penalty."
+        },
+        {
+          "shift_id": 8,
+          "period": 1,
+          "start_seconds": 1082,
+          "end_seconds": 1131,
+          "display_time": "18:02",
+          "center_id": 23,
+          "player_ids": [
+            23,
+            5,
+            88,
+            27,
+            97,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Neutral Zone",
+          "faceoff_location": "D-Zone Dot",
+          "faceoff_won": true,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "D-to-D",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 91,
+          "coach_notes": "Final shift of the period featured a composed D-to-D breakout up the wall to enter the offensive zone just before the horn."
+        },
+        {
+          "shift_id": 9,
+          "period": 2,
+          "start_seconds": 1215,
+          "end_seconds": 1255,
+          "display_time": "20:15",
+          "center_id": 9,
+          "player_ids": [
+            9,
+            88
+          ],
+          "strength_state": "PP (Tigers)",
+          "primary_zone": "Offensive Zone",
+          "faceoff_location": "On-the-Fly",
+          "faceoff_won": false,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "D-to-D",
+            "turnover_location": "None"
+          },
+          "goal_scored": "Opponent Goal",
+          "is_tigers_goal": false,
+          "is_opp_goal": true,
+          "goal_verified": true,
+          "confidence": 90,
+          "coach_notes": "Tigers execute a clean rim breakout on the power play, but get beaten along the wall at the offensive blue line and surrender a shorthanded goal off the rush."
+        },
+        {
+          "shift_id": 10,
+          "period": 2,
+          "start_seconds": 1284,
+          "end_seconds": 1335,
+          "display_time": "21:24",
+          "center_id": 23,
+          "player_ids": [
+            23,
+            16
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Defensive Zone",
+          "faceoff_location": "Center Ice",
+          "faceoff_won": false,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "Rim",
+            "turnover_location": "None"
+          },
+          "goal_scored": "Opponent Goal",
+          "is_tigers_goal": false,
+          "is_opp_goal": true,
+          "goal_verified": true,
+          "confidence": 90,
+          "coach_notes": "Tigers executed a clean rim breakout on the power play after losing the draw, but failed to sustain offensive pressure and lost net-front coverage as the penalty expired."
+        },
+        {
+          "shift_id": 11,
+          "period": 2,
+          "start_seconds": 1366,
+          "end_seconds": 1414,
+          "display_time": "22:46",
+          "center_id": 18,
+          "player_ids": [
+            18,
+            5,
+            16,
+            21,
+            97,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Neutral Zone",
+          "faceoff_location": "Center Ice",
+          "faceoff_won": false,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "Chip Off Glass",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 85,
+          "coach_notes": "Good persistence on the backcheck and clean chips out of the defensive zone to force an offensive zone whistle."
+        },
+        {
+          "shift_id": 12,
+          "period": 2,
+          "start_seconds": 1419,
+          "end_seconds": 1453,
+          "display_time": "23:39",
+          "center_id": 9,
+          "player_ids": [
+            9,
+            7,
+            88,
+            28,
+            76,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Defensive Zone",
+          "faceoff_location": "D-Zone Dot",
+          "faceoff_won": true,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "Wheel",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 85,
+          "coach_notes": "Clean D-zone draw win and wheel breakout, though support needs to arrive quicker in the neutral zone."
+        },
+        {
+          "shift_id": 13,
+          "period": 2,
+          "start_seconds": 1458,
+          "end_seconds": 1470,
+          "display_time": "24:18",
+          "center_id": 23,
+          "player_ids": [
+            23,
+            10,
+            11,
+            21,
+            27,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Defensive Zone",
+          "faceoff_location": "D-Zone Dot",
+          "faceoff_won": false,
+          "breakout": {
+            "attempted": false,
+            "successful": false,
+            "breakout_type": "None",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 88,
+          "coach_notes": "Goalie froze the puck promptly under heavy forecheck pressure after losing the defensive draw."
+        },
+        {
+          "shift_id": 14,
+          "period": 2,
+          "start_seconds": 1472,
+          "end_seconds": 1517,
+          "display_time": "24:32",
+          "center_id": 18,
+          "player_ids": [
+            18,
+            3,
+            5,
+            28,
+            97,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Offensive Zone",
+          "faceoff_location": "D-Zone Dot",
+          "faceoff_won": true,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "D-to-D",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 85,
+          "coach_notes": "Effective D-to-D breakout generated sustained offensive zone time before tracking back cleanly."
+        },
+        {
+          "shift_id": 15,
+          "period": 2,
+          "start_seconds": 1559,
+          "end_seconds": 1586,
+          "display_time": "25:59",
+          "center_id": 9,
+          "player_ids": [
+            9,
+            7,
+            16,
+            21,
+            76,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Neutral Zone",
+          "faceoff_location": "D-Zone Dot",
+          "faceoff_won": true,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "Rim",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 85,
+          "coach_notes": "Quick puck movement through the neutral zone led to an offensive zone entry."
+        },
+        {
+          "shift_id": 16,
+          "period": 2,
+          "start_seconds": 1588,
+          "end_seconds": 1633,
+          "display_time": "26:28",
+          "center_id": 23,
+          "player_ids": [
+            23,
+            10,
+            88,
+            27,
+            97,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Defensive Zone",
+          "faceoff_location": "On-the-Fly",
+          "faceoff_won": false,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "Rim",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 82,
+          "coach_notes": "Keep sticks in passing lanes during defensive zone coverage to limit backdoor chances."
+        },
+        {
+          "shift_id": 17,
+          "period": 2,
+          "start_seconds": 1659,
+          "end_seconds": 1671,
+          "display_time": "27:39",
+          "center_id": 18,
+          "player_ids": [
+            18,
+            3,
+            11,
+            21,
+            28,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Neutral Zone",
+          "faceoff_location": "D-Zone Dot",
+          "faceoff_won": true,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "Wheel",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 88,
+          "coach_notes": "Clean exit from the D-zone draw, though wide wingers need to time their blue line entry to avoid offside."
+        },
+        {
+          "shift_id": 18,
+          "period": 2,
+          "start_seconds": 1675,
+          "end_seconds": 1699,
+          "display_time": "27:55",
+          "center_id": 9,
+          "player_ids": [
+            9,
+            5,
+            7,
+            27,
+            76,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Defensive Zone",
+          "faceoff_location": "On-the-Fly",
+          "faceoff_won": false,
+          "breakout": {
+            "attempted": true,
+            "successful": false,
+            "breakout_type": "Rim",
+            "turnover_location": "Half-Wall"
+          },
+          "goal_scored": "Opponent Goal",
+          "is_tigers_goal": false,
+          "is_opp_goal": true,
+          "goal_verified": true,
+          "confidence": 92,
+          "coach_notes": "Tigers absorbed pressure in the defensive zone through a line change before forcing a stoppage at the net."
+        },
+        {
+          "shift_id": 19,
+          "period": 2,
+          "start_seconds": 1728,
+          "end_seconds": 1768,
+          "display_time": "28:48",
+          "center_id": 23,
+          "player_ids": [
+            23,
+            10,
+            16,
+            21,
+            97,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Neutral Zone",
+          "faceoff_location": "Center Ice",
+          "faceoff_won": true,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "Chip Off Glass",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 85,
+          "coach_notes": "Good battle on the half-wall to recover possession and force a stoppage in the defensive corner."
+        },
+        {
+          "shift_id": 20,
+          "period": 2,
+          "start_seconds": 1778,
+          "end_seconds": 1794,
+          "display_time": "29:38",
+          "center_id": 18,
+          "player_ids": [
+            18,
+            3,
+            88,
+            28,
+            76,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Defensive Zone",
+          "faceoff_location": "O-Zone Dot",
+          "faceoff_won": false,
+          "breakout": {
+            "attempted": false,
+            "successful": false,
+            "breakout_type": "None",
+            "turnover_location": "None"
+          },
+          "goal_scored": "Opponent Goal",
+          "is_tigers_goal": false,
+          "is_opp_goal": true,
+          "goal_verified": true,
+          "confidence": 92,
+          "coach_notes": "Need faster F3 high-slot support on offensive zone draws to prevent odd-man rushes the other way."
+        },
+        {
+          "shift_id": 21,
+          "period": 2,
+          "start_seconds": 1822,
+          "end_seconds": 1845,
+          "display_time": "30:22",
+          "center_id": 9,
+          "player_ids": [
+            9,
+            7,
+            11,
+            21,
+            27,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Neutral Zone",
+          "faceoff_location": "Center Ice",
+          "faceoff_won": true,
+          "breakout": {
+            "attempted": false,
+            "successful": false,
+            "breakout_type": "None",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 84,
+          "coach_notes": "Strong center-ice draw win to push play deep into the opposing zone before defending back."
+        },
+        {
+          "shift_id": 22,
+          "period": 2,
+          "start_seconds": 1852,
+          "end_seconds": 1880,
+          "display_time": "30:52",
+          "center_id": 23,
+          "player_ids": [
+            23,
+            5,
+            10,
+            28,
+            97,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Offensive Zone",
+          "faceoff_location": "D-Zone Dot",
+          "faceoff_won": true,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "D-to-D",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 86,
+          "coach_notes": "Good D-to-D transition generated a clean rush and forced an offensive zone faceoff."
+        },
+        {
+          "shift_id": 23,
+          "period": 2,
+          "start_seconds": 1888,
+          "end_seconds": 1901,
+          "display_time": "31:28",
+          "center_id": 18,
+          "player_ids": [
+            18,
+            3,
+            16,
+            21,
+            76,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Defensive Zone",
+          "faceoff_location": "O-Zone Dot",
+          "faceoff_won": false,
+          "breakout": {
+            "attempted": false,
+            "successful": false,
+            "breakout_type": "None",
+            "turnover_location": "None"
+          },
+          "goal_scored": "Opponent Goal",
+          "is_tigers_goal": false,
+          "is_opp_goal": true,
+          "goal_verified": true,
+          "confidence": 92,
+          "coach_notes": "Defensemen must gap up at the defensive blue line when opponents break out with speed."
+        },
+        {
+          "shift_id": 24,
+          "period": 2,
+          "start_seconds": 1921,
+          "end_seconds": 1933,
+          "display_time": "32:01",
+          "center_id": 9,
+          "player_ids": [
+            9,
+            7,
+            88,
+            27,
+            97,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Offensive Zone",
+          "faceoff_location": "Center Ice",
+          "faceoff_won": true,
+          "breakout": {
+            "attempted": false,
+            "successful": false,
+            "breakout_type": "None",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 85,
+          "coach_notes": "Direct north-south push off the center ice draw created a shot on net and a whistle."
+        },
+        {
+          "shift_id": 25,
+          "period": 2,
+          "start_seconds": 1939,
+          "end_seconds": 1951,
+          "display_time": "32:19",
+          "center_id": 9,
+          "player_ids": [
+            9,
+            7,
+            88,
+            27,
+            97,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Offensive Zone",
+          "faceoff_location": "O-Zone Dot",
+          "faceoff_won": true,
+          "breakout": {
+            "attempted": false,
+            "successful": false,
+            "breakout_type": "None",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 90,
+          "coach_notes": "Good hustle off the offensive zone draw drew a Richmond Hill minor penalty."
+        },
+        {
+          "shift_id": 26,
+          "period": 2,
+          "start_seconds": 1961,
+          "end_seconds": 1993,
+          "display_time": "32:41",
+          "center_id": 23,
+          "player_ids": [
+            23,
+            10,
+            11,
+            21,
+            28,
+            13
+          ],
+          "strength_state": "PP (Tigers)",
+          "primary_zone": "Defensive Zone",
+          "faceoff_location": "O-Zone Dot",
+          "faceoff_won": false,
+          "breakout": {
+            "attempted": true,
+            "successful": false,
+            "breakout_type": "Rim",
+            "turnover_location": "Blue Line"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 85,
+          "coach_notes": "Simplify power play entries and win the initial board battles to establish zone setup."
+        },
+        {
+          "shift_id": 27,
+          "period": 2,
+          "start_seconds": 2045,
+          "end_seconds": 2058,
+          "display_time": "34:05",
+          "center_id": 18,
+          "player_ids": [
+            18,
+            3,
+            5,
+            27,
+            76,
+            13
+          ],
+          "strength_state": "PP (Tigers)",
+          "primary_zone": "Neutral Zone",
+          "faceoff_location": "D-Zone Dot",
+          "faceoff_won": true,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "Wheel",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 85,
+          "coach_notes": "Strong power play breakout was cut short by a Tigers penalty in the offensive zone."
+        },
+        {
+          "shift_id": 28,
+          "period": 2,
+          "start_seconds": 2114,
+          "end_seconds": 2159,
+          "display_time": "35:14",
+          "center_id": 9,
+          "player_ids": [
+            9,
+            7,
+            21,
+            28,
+            13
+          ],
+          "strength_state": "PK (Tigers)",
+          "primary_zone": "Defensive Zone",
+          "faceoff_location": "D-Zone Dot",
+          "faceoff_won": false,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "Chip Off Glass",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 88,
+          "coach_notes": "Disciplined penalty kill box and timely clears down the ice kept Richmond Hill to perimeter shots."
+        },
+        {
+          "shift_id": 29,
+          "period": 2,
+          "start_seconds": 2274,
+          "end_seconds": 2319,
+          "display_time": "37:54",
+          "center_id": 23,
+          "player_ids": [
+            23,
+            10,
+            16,
+            27,
+            97,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Offensive Zone",
+          "faceoff_location": "O-Zone Dot",
+          "faceoff_won": true,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "D-to-D",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 86,
+          "coach_notes": "Best offensive zone cycle of the period; keep getting traffic in front of the opposing goalie."
+        },
+        {
+          "shift_id": 30,
+          "period": 2,
+          "start_seconds": 2389,
+          "end_seconds": 2401,
+          "display_time": "39:49",
+          "center_id": 18,
+          "player_ids": [
+            18,
+            3,
+            11,
+            21,
+            76,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Neutral Zone",
+          "faceoff_location": "Neutral Zone Dot",
+          "faceoff_won": false,
+          "breakout": {
+            "attempted": false,
+            "successful": false,
+            "breakout_type": "None",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 82,
+          "coach_notes": "Stay defensively positioned through the final seconds of the period."
+        },
+        {
+          "shift_id": 31,
+          "period": 3,
+          "start_seconds": 2515,
+          "end_seconds": 2554,
+          "display_time": "41:55",
+          "center_id": 18,
+          "player_ids": [
+            18,
+            7,
+            11,
+            21,
+            76,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Defensive Zone",
+          "faceoff_location": "Center Ice",
+          "faceoff_won": true,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "Rim",
+            "turnover_location": "Blue Line"
+          },
+          "goal_scored": "Opponent Goal",
+          "is_tigers_goal": false,
+          "is_opp_goal": true,
+          "goal_verified": true,
+          "confidence": 95,
+          "coach_notes": "Tigers cleared the first wave up the boards, but failed to seal the defensive slot after a neutral-zone turnover leading to the goal."
+        },
+        {
+          "shift_id": 32,
+          "period": 3,
+          "start_seconds": 2578,
+          "end_seconds": 2626,
+          "display_time": "42:58",
+          "center_id": 9,
+          "player_ids": [
+            9,
+            3,
+            5,
+            27,
+            28,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Neutral Zone",
+          "faceoff_location": "Center Ice",
+          "faceoff_won": false,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "D-to-D",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 90,
+          "coach_notes": "Solid D-to-D transition out of the defensive zone generated an offensive entry before play whistled down in the neutral zone."
+        },
+        {
+          "shift_id": 33,
+          "period": 3,
+          "start_seconds": 2631,
+          "end_seconds": 2676,
+          "display_time": "43:51",
+          "center_id": 23,
+          "player_ids": [
+            23,
+            10,
+            16,
+            76,
+            97,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Defensive Zone",
+          "faceoff_location": "Neutral Zone Dot",
+          "faceoff_won": true,
+          "breakout": {
+            "attempted": true,
+            "successful": false,
+            "breakout_type": "Rim",
+            "turnover_location": "Half-Wall"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 88,
+          "coach_notes": "Tigers won the neutral-zone draw and pressured early, then absorbed heavy defensive-zone pressure with an intercepted half-wall clear."
+        },
+        {
+          "shift_id": 34,
+          "period": 3,
+          "start_seconds": 2761,
+          "end_seconds": 2783,
+          "display_time": "46:01",
+          "center_id": 9,
+          "player_ids": [
+            9,
+            7,
+            11,
+            21,
+            28,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Offensive Zone",
+          "faceoff_location": "D-Zone Dot",
+          "faceoff_won": true,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "Chip Off Glass",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 92,
+          "coach_notes": "Quick chip breakout off the defensive-zone faceoff carried cleanly into the offensive zone to draw a whistle."
+        },
+        {
+          "shift_id": 35,
+          "period": 3,
+          "start_seconds": 2791,
+          "end_seconds": 2836,
+          "display_time": "46:31",
+          "center_id": 18,
+          "player_ids": [
+            18,
+            3,
+            88,
+            27,
+            76,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Defensive Zone",
+          "faceoff_location": "O-Zone Dot",
+          "faceoff_won": false,
+          "breakout": {
+            "attempted": true,
+            "successful": false,
+            "breakout_type": "Wheel",
+            "turnover_location": "Behind Goal Line"
+          },
+          "goal_scored": "Opponent Goal",
+          "is_tigers_goal": false,
+          "is_opp_goal": true,
+          "goal_verified": true,
+          "confidence": 93,
+          "coach_notes": "Tigers battled on the offensive-zone draw and traded rushes, but got hemmed in their own end leading to the seventh goal."
+        },
+        {
+          "shift_id": 36,
+          "period": 3,
+          "start_seconds": 2928,
+          "end_seconds": 2963,
+          "display_time": "48:48",
+          "center_id": 23,
+          "player_ids": [
+            23,
+            5,
+            16,
+            21,
+            97,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Defensive Zone",
+          "faceoff_location": "Center Ice",
+          "faceoff_won": false,
+          "breakout": {
+            "attempted": true,
+            "successful": false,
+            "breakout_type": "Rim",
+            "turnover_location": "Half-Wall"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 87,
+          "coach_notes": "Play returned to the Tigers defensive zone quickly after the draw, ending in a Tigers penalty and defensive whistle."
+        },
+        {
+          "shift_id": 37,
+          "period": 3,
+          "start_seconds": 2979,
+          "end_seconds": 3024,
+          "display_time": "49:39",
+          "center_id": 9,
+          "player_ids": [
+            9,
+            7,
+            27,
+            76,
+            13
+          ],
+          "strength_state": "PK (Tigers)",
+          "primary_zone": "Defensive Zone",
+          "faceoff_location": "D-Zone Dot",
+          "faceoff_won": true,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "Chip Off Glass",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 91,
+          "coach_notes": "Disciplined four-player box cleared the zone multiple times on the penalty kill to deny Richmond Hill clean shooting lanes."
+        },
+        {
+          "shift_id": 38,
+          "period": 3,
+          "start_seconds": 3059,
+          "end_seconds": 3104,
+          "display_time": "50:59",
+          "center_id": 18,
+          "player_ids": [
+            18,
+            11,
+            21,
+            28,
+            13
+          ],
+          "strength_state": "PK (Tigers)",
+          "primary_zone": "Offensive Zone",
+          "faceoff_location": "D-Zone Dot",
+          "faceoff_won": true,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "Rim",
+            "turnover_location": "None"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 90,
+          "coach_notes": "Killed off the remaining penalty time and pushed play into the offensive zone to earn a stoppage."
+        },
+        {
+          "shift_id": 39,
+          "period": 3,
+          "start_seconds": 3142,
+          "end_seconds": 3187,
+          "display_time": "52:22",
+          "center_id": 23,
+          "player_ids": [
+            23,
+            3,
+            10,
+            76,
+            97,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Defensive Zone",
+          "faceoff_location": "O-Zone Dot",
+          "faceoff_won": false,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "D-to-D",
+            "turnover_location": "Blue Line"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 89,
+          "coach_notes": "Tigers defended low in the zone and finally cleared back to the offensive side before the whistle."
+        },
+        {
+          "shift_id": 40,
+          "period": 3,
+          "start_seconds": 3216,
+          "end_seconds": 3261,
+          "display_time": "53:36",
+          "center_id": 9,
+          "player_ids": [
+            9,
+            7,
+            88,
+            21,
+            76,
+            13
+          ],
+          "strength_state": "5v5",
+          "primary_zone": "Defensive Zone",
+          "faceoff_location": "O-Zone Dot",
+          "faceoff_won": false,
+          "breakout": {
+            "attempted": true,
+            "successful": true,
+            "breakout_type": "Wheel",
+            "turnover_location": "Half-Wall"
+          },
+          "goal_scored": "None",
+          "is_tigers_goal": false,
+          "is_opp_goal": false,
+          "goal_verified": false,
+          "confidence": 92,
+          "coach_notes": "Long closing shift with multiple on-the-fly changes; Tigers defended the net front down the stretch to keep a clean sheet in the final three minutes."
+        }
+      ],
+      "players": {
+        "3": {
+          "name": "Stewart Dolmage",
+          "total_ice_time": "5m 39s",
+          "shifts_count": 11,
+          "avg_shift_len": "31s",
+          "shifts": [
+            {
+              "id": 1,
+              "start": 311.0,
+              "end": 356.0,
+              "duration": 45
+            },
+            {
+              "id": 2,
+              "start": 990.0,
+              "end": 1035.0,
+              "duration": 45
+            },
+            {
+              "id": 3,
+              "start": 1472.0,
+              "end": 1517.0,
+              "duration": 45
+            },
+            {
+              "id": 4,
+              "start": 1659.0,
+              "end": 1671.0,
+              "duration": 12
+            },
+            {
+              "id": 5,
+              "start": 1778.0,
+              "end": 1794.0,
+              "duration": 16
+            },
+            {
+              "id": 6,
+              "start": 1888.0,
+              "end": 1901.0,
+              "duration": 13
+            },
+            {
+              "id": 7,
+              "start": 2045.0,
+              "end": 2058.0,
+              "duration": 13
+            },
+            {
+              "id": 8,
+              "start": 2389.0,
+              "end": 2401.0,
+              "duration": 12
+            },
+            {
+              "id": 9,
+              "start": 2578.0,
+              "end": 2626.0,
+              "duration": 48
+            },
+            {
+              "id": 10,
+              "start": 2791.0,
+              "end": 2836.0,
+              "duration": 45
+            },
+            {
+              "id": 11,
+              "start": 3142.0,
+              "end": 3187.0,
+              "duration": 45
+            }
+          ]
+        },
+        "5": {
+          "name": "Nathan Zhao",
+          "total_ice_time": "5m 22s",
+          "shifts_count": 9,
+          "avg_shift_len": "36s",
+          "shifts": [
+            {
+              "id": 1,
+              "start": 572.0,
+              "end": 604.0,
+              "duration": 32
+            },
+            {
+              "id": 2,
+              "start": 1082.0,
+              "end": 1131.0,
+              "duration": 49
+            },
+            {
+              "id": 3,
+              "start": 1366.0,
+              "end": 1414.0,
+              "duration": 48
+            },
+            {
+              "id": 4,
+              "start": 1472.0,
+              "end": 1517.0,
+              "duration": 45
+            },
+            {
+              "id": 5,
+              "start": 1675.0,
+              "end": 1699.0,
+              "duration": 24
+            },
+            {
+              "id": 6,
+              "start": 1852.0,
+              "end": 1880.0,
+              "duration": 28
+            },
+            {
+              "id": 7,
+              "start": 2045.0,
+              "end": 2058.0,
+              "duration": 13
+            },
+            {
+              "id": 8,
+              "start": 2578.0,
+              "end": 2626.0,
+              "duration": 48
+            },
+            {
+              "id": 9,
+              "start": 2928.0,
+              "end": 2963.0,
+              "duration": 35
+            }
+          ]
+        },
+        "7": {
+          "name": "Maxwell Dey",
+          "total_ice_time": "6m 37s",
+          "shifts_count": 13,
+          "avg_shift_len": "31s",
+          "shifts": [
+            {
+              "id": 1,
+              "start": 311.0,
+              "end": 356.0,
+              "duration": 45
+            },
+            {
+              "id": 2,
+              "start": 791.0,
+              "end": 815.0,
+              "duration": 24
+            },
+            {
+              "id": 3,
+              "start": 1419.0,
+              "end": 1453.0,
+              "duration": 34
+            },
+            {
+              "id": 4,
+              "start": 1559.0,
+              "end": 1586.0,
+              "duration": 27
+            },
+            {
+              "id": 5,
+              "start": 1675.0,
+              "end": 1699.0,
+              "duration": 24
+            },
+            {
+              "id": 6,
+              "start": 1822.0,
+              "end": 1845.0,
+              "duration": 23
+            },
+            {
+              "id": 7,
+              "start": 1921.0,
+              "end": 1933.0,
+              "duration": 12
+            },
+            {
+              "id": 8,
+              "start": 1939.0,
+              "end": 1951.0,
+              "duration": 12
+            },
+            {
+              "id": 9,
+              "start": 2114.0,
+              "end": 2159.0,
+              "duration": 45
+            },
+            {
+              "id": 10,
+              "start": 2515.0,
+              "end": 2554.0,
+              "duration": 39
+            },
+            {
+              "id": 11,
+              "start": 2761.0,
+              "end": 2783.0,
+              "duration": 22
+            },
+            {
+              "id": 12,
+              "start": 2979.0,
+              "end": 3024.0,
+              "duration": 45
+            },
+            {
+              "id": 13,
+              "start": 3216.0,
+              "end": 3261.0,
+              "duration": 45
+            }
+          ]
+        },
+        "9": {
+          "name": "Oliver Patterson",
+          "total_ice_time": "8m 32s",
+          "shifts_count": 15,
+          "avg_shift_len": "34s",
+          "shifts": [
+            {
+              "id": 1,
+              "start": 311.0,
+              "end": 356.0,
+              "duration": 45
+            },
+            {
+              "id": 2,
+              "start": 616.0,
+              "end": 661.0,
+              "duration": 45
+            },
+            {
+              "id": 3,
+              "start": 990.0,
+              "end": 1035.0,
+              "duration": 45
+            },
+            {
+              "id": 4,
+              "start": 1215.0,
+              "end": 1255.0,
+              "duration": 40
+            },
+            {
+              "id": 5,
+              "start": 1419.0,
+              "end": 1453.0,
+              "duration": 34
+            },
+            {
+              "id": 6,
+              "start": 1559.0,
+              "end": 1586.0,
+              "duration": 27
+            },
+            {
+              "id": 7,
+              "start": 1675.0,
+              "end": 1699.0,
+              "duration": 24
+            },
+            {
+              "id": 8,
+              "start": 1822.0,
+              "end": 1845.0,
+              "duration": 23
+            },
+            {
+              "id": 9,
+              "start": 1921.0,
+              "end": 1933.0,
+              "duration": 12
+            },
+            {
+              "id": 10,
+              "start": 1939.0,
+              "end": 1951.0,
+              "duration": 12
+            },
+            {
+              "id": 11,
+              "start": 2114.0,
+              "end": 2159.0,
+              "duration": 45
+            },
+            {
+              "id": 12,
+              "start": 2578.0,
+              "end": 2626.0,
+              "duration": 48
+            },
+            {
+              "id": 13,
+              "start": 2761.0,
+              "end": 2783.0,
+              "duration": 22
+            },
+            {
+              "id": 14,
+              "start": 2979.0,
+              "end": 3024.0,
+              "duration": 45
+            },
+            {
+              "id": 15,
+              "start": 3216.0,
+              "end": 3261.0,
+              "duration": 45
+            }
+          ]
+        },
+        "10": {
+          "name": "Arjun Manjunath",
+          "total_ice_time": "5m 37s",
+          "shifts_count": 9,
+          "avg_shift_len": "37s",
+          "shifts": [
+            {
+              "id": 1,
+              "start": 415.0,
+              "end": 460.0,
+              "duration": 45
+            },
+            {
+              "id": 2,
+              "start": 1458.0,
+              "end": 1470.0,
+              "duration": 12
+            },
+            {
+              "id": 3,
+              "start": 1588.0,
+              "end": 1633.0,
+              "duration": 45
+            },
+            {
+              "id": 4,
+              "start": 1728.0,
+              "end": 1768.0,
+              "duration": 40
+            },
+            {
+              "id": 5,
+              "start": 1852.0,
+              "end": 1880.0,
+              "duration": 28
+            },
+            {
+              "id": 6,
+              "start": 1961.0,
+              "end": 1993.0,
+              "duration": 32
+            },
+            {
+              "id": 7,
+              "start": 2274.0,
+              "end": 2319.0,
+              "duration": 45
+            },
+            {
+              "id": 8,
+              "start": 2631.0,
+              "end": 2676.0,
+              "duration": 45
+            },
+            {
+              "id": 9,
+              "start": 3142.0,
+              "end": 3187.0,
+              "duration": 45
+            }
+          ]
+        },
+        "11": {
+          "name": "Andrew Bichay",
+          "total_ice_time": "5m 11s",
+          "shifts_count": 11,
+          "avg_shift_len": "28s",
+          "shifts": [
+            {
+              "id": 1,
+              "start": 415.0,
+              "end": 460.0,
+              "duration": 45
+            },
+            {
+              "id": 2,
+              "start": 791.0,
+              "end": 815.0,
+              "duration": 24
+            },
+            {
+              "id": 3,
+              "start": 990.0,
+              "end": 1035.0,
+              "duration": 45
+            },
+            {
+              "id": 4,
+              "start": 1458.0,
+              "end": 1470.0,
+              "duration": 12
+            },
+            {
+              "id": 5,
+              "start": 1659.0,
+              "end": 1671.0,
+              "duration": 12
+            },
+            {
+              "id": 6,
+              "start": 1822.0,
+              "end": 1845.0,
+              "duration": 23
+            },
+            {
+              "id": 7,
+              "start": 1961.0,
+              "end": 1993.0,
+              "duration": 32
+            },
+            {
+              "id": 8,
+              "start": 2389.0,
+              "end": 2401.0,
+              "duration": 12
+            },
+            {
+              "id": 9,
+              "start": 2515.0,
+              "end": 2554.0,
+              "duration": 39
+            },
+            {
+              "id": 10,
+              "start": 2761.0,
+              "end": 2783.0,
+              "duration": 22
+            },
+            {
+              "id": 11,
+              "start": 3059.0,
+              "end": 3104.0,
+              "duration": 45
+            }
+          ]
+        },
+        "13": {
+          "name": "Matthew Hart",
+          "total_ice_time": "21m 22s",
+          "shifts_count": 38,
+          "avg_shift_len": "34s",
+          "shifts": [
+            {
+              "id": 1,
+              "start": 311.0,
+              "end": 356.0,
+              "duration": 45
+            },
+            {
+              "id": 2,
+              "start": 415.0,
+              "end": 460.0,
+              "duration": 45
+            },
+            {
+              "id": 3,
+              "start": 572.0,
+              "end": 604.0,
+              "duration": 32
+            },
+            {
+              "id": 4,
+              "start": 616.0,
+              "end": 661.0,
+              "duration": 45
+            },
+            {
+              "id": 5,
+              "start": 791.0,
+              "end": 815.0,
+              "duration": 24
+            },
+            {
+              "id": 6,
+              "start": 874.0,
+              "end": 919.0,
+              "duration": 45
+            },
+            {
+              "id": 7,
+              "start": 990.0,
+              "end": 1035.0,
+              "duration": 45
+            },
+            {
+              "id": 8,
+              "start": 1082.0,
+              "end": 1131.0,
+              "duration": 49
+            },
+            {
+              "id": 9,
+              "start": 1366.0,
+              "end": 1414.0,
+              "duration": 48
+            },
+            {
+              "id": 10,
+              "start": 1419.0,
+              "end": 1453.0,
+              "duration": 34
+            },
+            {
+              "id": 11,
+              "start": 1458.0,
+              "end": 1470.0,
+              "duration": 12
+            },
+            {
+              "id": 12,
+              "start": 1472.0,
+              "end": 1517.0,
+              "duration": 45
+            },
+            {
+              "id": 13,
+              "start": 1559.0,
+              "end": 1586.0,
+              "duration": 27
+            },
+            {
+              "id": 14,
+              "start": 1588.0,
+              "end": 1633.0,
+              "duration": 45
+            },
+            {
+              "id": 15,
+              "start": 1659.0,
+              "end": 1671.0,
+              "duration": 12
+            },
+            {
+              "id": 16,
+              "start": 1675.0,
+              "end": 1699.0,
+              "duration": 24
+            },
+            {
+              "id": 17,
+              "start": 1728.0,
+              "end": 1768.0,
+              "duration": 40
+            },
+            {
+              "id": 18,
+              "start": 1778.0,
+              "end": 1794.0,
+              "duration": 16
+            },
+            {
+              "id": 19,
+              "start": 1822.0,
+              "end": 1845.0,
+              "duration": 23
+            },
+            {
+              "id": 20,
+              "start": 1852.0,
+              "end": 1880.0,
+              "duration": 28
+            },
+            {
+              "id": 21,
+              "start": 1888.0,
+              "end": 1901.0,
+              "duration": 13
+            },
+            {
+              "id": 22,
+              "start": 1921.0,
+              "end": 1933.0,
+              "duration": 12
+            },
+            {
+              "id": 23,
+              "start": 1939.0,
+              "end": 1951.0,
+              "duration": 12
+            },
+            {
+              "id": 24,
+              "start": 1961.0,
+              "end": 1993.0,
+              "duration": 32
+            },
+            {
+              "id": 25,
+              "start": 2045.0,
+              "end": 2058.0,
+              "duration": 13
+            },
+            {
+              "id": 26,
+              "start": 2114.0,
+              "end": 2159.0,
+              "duration": 45
+            },
+            {
+              "id": 27,
+              "start": 2274.0,
+              "end": 2319.0,
+              "duration": 45
+            },
+            {
+              "id": 28,
+              "start": 2389.0,
+              "end": 2401.0,
+              "duration": 12
+            },
+            {
+              "id": 29,
+              "start": 2515.0,
+              "end": 2554.0,
+              "duration": 39
+            },
+            {
+              "id": 30,
+              "start": 2578.0,
+              "end": 2626.0,
+              "duration": 48
+            },
+            {
+              "id": 31,
+              "start": 2631.0,
+              "end": 2676.0,
+              "duration": 45
+            },
+            {
+              "id": 32,
+              "start": 2761.0,
+              "end": 2783.0,
+              "duration": 22
+            },
+            {
+              "id": 33,
+              "start": 2791.0,
+              "end": 2836.0,
+              "duration": 45
+            },
+            {
+              "id": 34,
+              "start": 2928.0,
+              "end": 2963.0,
+              "duration": 35
+            },
+            {
+              "id": 35,
+              "start": 2979.0,
+              "end": 3024.0,
+              "duration": 45
+            },
+            {
+              "id": 36,
+              "start": 3059.0,
+              "end": 3104.0,
+              "duration": 45
+            },
+            {
+              "id": 37,
+              "start": 3142.0,
+              "end": 3187.0,
+              "duration": 45
+            },
+            {
+              "id": 38,
+              "start": 3216.0,
+              "end": 3261.0,
+              "duration": 45
+            }
+          ]
+        },
+        "16": {
+          "name": "Joshua Liu",
+          "total_ice_time": "5m 36s",
+          "shifts_count": 9,
+          "avg_shift_len": "37s",
+          "shifts": [
+            {
+              "id": 1,
+              "start": 572.0,
+              "end": 604.0,
+              "duration": 32
+            },
+            {
+              "id": 2,
+              "start": 1284.0,
+              "end": 1335.0,
+              "duration": 51
+            },
+            {
+              "id": 3,
+              "start": 1366.0,
+              "end": 1414.0,
+              "duration": 48
+            },
+            {
+              "id": 4,
+              "start": 1559.0,
+              "end": 1586.0,
+              "duration": 27
+            },
+            {
+              "id": 5,
+              "start": 1728.0,
+              "end": 1768.0,
+              "duration": 40
+            },
+            {
+              "id": 6,
+              "start": 1888.0,
+              "end": 1901.0,
+              "duration": 13
+            },
+            {
+              "id": 7,
+              "start": 2274.0,
+              "end": 2319.0,
+              "duration": 45
+            },
+            {
+              "id": 8,
+              "start": 2631.0,
+              "end": 2676.0,
+              "duration": 45
+            },
+            {
+              "id": 9,
+              "start": 2928.0,
+              "end": 2963.0,
+              "duration": 35
+            }
+          ]
+        },
+        "18": {
+          "name": "Nathan Carinci",
+          "total_ice_time": "6m 50s",
+          "shifts_count": 13,
+          "avg_shift_len": "32s",
+          "shifts": [
+            {
+              "id": 1,
+              "start": 572.0,
+              "end": 604.0,
+              "duration": 32
+            },
+            {
+              "id": 2,
+              "start": 616.0,
+              "end": 661.0,
+              "duration": 45
+            },
+            {
+              "id": 3,
+              "start": 874.0,
+              "end": 919.0,
+              "duration": 45
+            },
+            {
+              "id": 4,
+              "start": 1366.0,
+              "end": 1414.0,
+              "duration": 48
+            },
+            {
+              "id": 5,
+              "start": 1472.0,
+              "end": 1517.0,
+              "duration": 45
+            },
+            {
+              "id": 6,
+              "start": 1659.0,
+              "end": 1671.0,
+              "duration": 12
+            },
+            {
+              "id": 7,
+              "start": 1778.0,
+              "end": 1794.0,
+              "duration": 16
+            },
+            {
+              "id": 8,
+              "start": 1888.0,
+              "end": 1901.0,
+              "duration": 13
+            },
+            {
+              "id": 9,
+              "start": 2045.0,
+              "end": 2058.0,
+              "duration": 13
+            },
+            {
+              "id": 10,
+              "start": 2389.0,
+              "end": 2401.0,
+              "duration": 12
+            },
+            {
+              "id": 11,
+              "start": 2515.0,
+              "end": 2554.0,
+              "duration": 39
+            },
+            {
+              "id": 12,
+              "start": 2791.0,
+              "end": 2836.0,
+              "duration": 45
+            },
+            {
+              "id": 13,
+              "start": 3059.0,
+              "end": 3104.0,
+              "duration": 45
+            }
+          ]
+        },
+        "21": {
+          "name": "Caleb Irgengioro-Wu",
+          "total_ice_time": "8m 15s",
+          "shifts_count": 16,
+          "avg_shift_len": "31s",
+          "shifts": [
+            {
+              "id": 1,
+              "start": 415.0,
+              "end": 460.0,
+              "duration": 45
+            },
+            {
+              "id": 2,
+              "start": 1366.0,
+              "end": 1414.0,
+              "duration": 48
+            },
+            {
+              "id": 3,
+              "start": 1458.0,
+              "end": 1470.0,
+              "duration": 12
+            },
+            {
+              "id": 4,
+              "start": 1559.0,
+              "end": 1586.0,
+              "duration": 27
+            },
+            {
+              "id": 5,
+              "start": 1659.0,
+              "end": 1671.0,
+              "duration": 12
+            },
+            {
+              "id": 6,
+              "start": 1728.0,
+              "end": 1768.0,
+              "duration": 40
+            },
+            {
+              "id": 7,
+              "start": 1822.0,
+              "end": 1845.0,
+              "duration": 23
+            },
+            {
+              "id": 8,
+              "start": 1888.0,
+              "end": 1901.0,
+              "duration": 13
+            },
+            {
+              "id": 9,
+              "start": 1961.0,
+              "end": 1993.0,
+              "duration": 32
+            },
+            {
+              "id": 10,
+              "start": 2114.0,
+              "end": 2159.0,
+              "duration": 45
+            },
+            {
+              "id": 11,
+              "start": 2389.0,
+              "end": 2401.0,
+              "duration": 12
+            },
+            {
+              "id": 12,
+              "start": 2515.0,
+              "end": 2554.0,
+              "duration": 39
+            },
+            {
+              "id": 13,
+              "start": 2761.0,
+              "end": 2783.0,
+              "duration": 22
+            },
+            {
+              "id": 14,
+              "start": 2928.0,
+              "end": 2963.0,
+              "duration": 35
+            },
+            {
+              "id": 15,
+              "start": 3059.0,
+              "end": 3104.0,
+              "duration": 45
+            },
+            {
+              "id": 16,
+              "start": 3216.0,
+              "end": 3261.0,
+              "duration": 45
+            }
+          ]
+        },
+        "23": {
+          "name": "Easton Carpentier",
+          "total_ice_time": "8m 16s",
+          "shifts_count": 13,
+          "avg_shift_len": "38s",
+          "shifts": [
+            {
+              "id": 1,
+              "start": 415.0,
+              "end": 460.0,
+              "duration": 45
+            },
+            {
+              "id": 2,
+              "start": 791.0,
+              "end": 815.0,
+              "duration": 24
+            },
+            {
+              "id": 3,
+              "start": 1082.0,
+              "end": 1131.0,
+              "duration": 49
+            },
+            {
+              "id": 4,
+              "start": 1284.0,
+              "end": 1335.0,
+              "duration": 51
+            },
+            {
+              "id": 5,
+              "start": 1458.0,
+              "end": 1470.0,
+              "duration": 12
+            },
+            {
+              "id": 6,
+              "start": 1588.0,
+              "end": 1633.0,
+              "duration": 45
+            },
+            {
+              "id": 7,
+              "start": 1728.0,
+              "end": 1768.0,
+              "duration": 40
+            },
+            {
+              "id": 8,
+              "start": 1852.0,
+              "end": 1880.0,
+              "duration": 28
+            },
+            {
+              "id": 9,
+              "start": 1961.0,
+              "end": 1993.0,
+              "duration": 32
+            },
+            {
+              "id": 10,
+              "start": 2274.0,
+              "end": 2319.0,
+              "duration": 45
+            },
+            {
+              "id": 11,
+              "start": 2631.0,
+              "end": 2676.0,
+              "duration": 45
+            },
+            {
+              "id": 12,
+              "start": 2928.0,
+              "end": 2963.0,
+              "duration": 35
+            },
+            {
+              "id": 13,
+              "start": 3142.0,
+              "end": 3187.0,
+              "duration": 45
+            }
+          ]
+        },
+        "27": {
+          "name": "Alen Fazlic",
+          "total_ice_time": "8m 07s",
+          "shifts_count": 15,
+          "avg_shift_len": "32s",
+          "shifts": [
+            {
+              "id": 1,
+              "start": 311.0,
+              "end": 356.0,
+              "duration": 45
+            },
+            {
+              "id": 2,
+              "start": 616.0,
+              "end": 661.0,
+              "duration": 45
+            },
+            {
+              "id": 3,
+              "start": 791.0,
+              "end": 815.0,
+              "duration": 24
+            },
+            {
+              "id": 4,
+              "start": 1082.0,
+              "end": 1131.0,
+              "duration": 49
+            },
+            {
+              "id": 5,
+              "start": 1458.0,
+              "end": 1470.0,
+              "duration": 12
+            },
+            {
+              "id": 6,
+              "start": 1588.0,
+              "end": 1633.0,
+              "duration": 45
+            },
+            {
+              "id": 7,
+              "start": 1675.0,
+              "end": 1699.0,
+              "duration": 24
+            },
+            {
+              "id": 8,
+              "start": 1822.0,
+              "end": 1845.0,
+              "duration": 23
+            },
+            {
+              "id": 9,
+              "start": 1921.0,
+              "end": 1933.0,
+              "duration": 12
+            },
+            {
+              "id": 10,
+              "start": 1939.0,
+              "end": 1951.0,
+              "duration": 12
+            },
+            {
+              "id": 11,
+              "start": 2045.0,
+              "end": 2058.0,
+              "duration": 13
+            },
+            {
+              "id": 12,
+              "start": 2274.0,
+              "end": 2319.0,
+              "duration": 45
+            },
+            {
+              "id": 13,
+              "start": 2578.0,
+              "end": 2626.0,
+              "duration": 48
+            },
+            {
+              "id": 14,
+              "start": 2791.0,
+              "end": 2836.0,
+              "duration": 45
+            },
+            {
+              "id": 15,
+              "start": 2979.0,
+              "end": 3024.0,
+              "duration": 45
+            }
+          ]
+        },
+        "28": {
+          "name": "Ross Elley",
+          "total_ice_time": "7m 29s",
+          "shifts_count": 13,
+          "avg_shift_len": "35s",
+          "shifts": [
+            {
+              "id": 1,
+              "start": 311.0,
+              "end": 356.0,
+              "duration": 45
+            },
+            {
+              "id": 2,
+              "start": 572.0,
+              "end": 604.0,
+              "duration": 32
+            },
+            {
+              "id": 3,
+              "start": 990.0,
+              "end": 1035.0,
+              "duration": 45
+            },
+            {
+              "id": 4,
+              "start": 1419.0,
+              "end": 1453.0,
+              "duration": 34
+            },
+            {
+              "id": 5,
+              "start": 1472.0,
+              "end": 1517.0,
+              "duration": 45
+            },
+            {
+              "id": 6,
+              "start": 1659.0,
+              "end": 1671.0,
+              "duration": 12
+            },
+            {
+              "id": 7,
+              "start": 1778.0,
+              "end": 1794.0,
+              "duration": 16
+            },
+            {
+              "id": 8,
+              "start": 1852.0,
+              "end": 1880.0,
+              "duration": 28
+            },
+            {
+              "id": 9,
+              "start": 1961.0,
+              "end": 1993.0,
+              "duration": 32
+            },
+            {
+              "id": 10,
+              "start": 2114.0,
+              "end": 2159.0,
+              "duration": 45
+            },
+            {
+              "id": 11,
+              "start": 2578.0,
+              "end": 2626.0,
+              "duration": 48
+            },
+            {
+              "id": 12,
+              "start": 2761.0,
+              "end": 2783.0,
+              "duration": 22
+            },
+            {
+              "id": 13,
+              "start": 3059.0,
+              "end": 3104.0,
+              "duration": 45
+            }
+          ]
+        },
+        "76": {
+          "name": "Matt Davis",
+          "total_ice_time": "8m 24s",
+          "shifts_count": 16,
+          "avg_shift_len": "32s",
+          "shifts": [
+            {
+              "id": 1,
+              "start": 572.0,
+              "end": 604.0,
+              "duration": 32
+            },
+            {
+              "id": 2,
+              "start": 791.0,
+              "end": 815.0,
+              "duration": 24
+            },
+            {
+              "id": 3,
+              "start": 990.0,
+              "end": 1035.0,
+              "duration": 45
+            },
+            {
+              "id": 4,
+              "start": 1419.0,
+              "end": 1453.0,
+              "duration": 34
+            },
+            {
+              "id": 5,
+              "start": 1559.0,
+              "end": 1586.0,
+              "duration": 27
+            },
+            {
+              "id": 6,
+              "start": 1675.0,
+              "end": 1699.0,
+              "duration": 24
+            },
+            {
+              "id": 7,
+              "start": 1778.0,
+              "end": 1794.0,
+              "duration": 16
+            },
+            {
+              "id": 8,
+              "start": 1888.0,
+              "end": 1901.0,
+              "duration": 13
+            },
+            {
+              "id": 9,
+              "start": 2045.0,
+              "end": 2058.0,
+              "duration": 13
+            },
+            {
+              "id": 10,
+              "start": 2389.0,
+              "end": 2401.0,
+              "duration": 12
+            },
+            {
+              "id": 11,
+              "start": 2515.0,
+              "end": 2554.0,
+              "duration": 39
+            },
+            {
+              "id": 12,
+              "start": 2631.0,
+              "end": 2676.0,
+              "duration": 45
+            },
+            {
+              "id": 13,
+              "start": 2791.0,
+              "end": 2836.0,
+              "duration": 45
+            },
+            {
+              "id": 14,
+              "start": 2979.0,
+              "end": 3024.0,
+              "duration": 45
+            },
+            {
+              "id": 15,
+              "start": 3142.0,
+              "end": 3187.0,
+              "duration": 45
+            },
+            {
+              "id": 16,
+              "start": 3216.0,
+              "end": 3261.0,
+              "duration": 45
+            }
+          ]
+        },
+        "88": {
+          "name": "Roy Chen",
+          "total_ice_time": "5m 43s",
+          "shifts_count": 10,
+          "avg_shift_len": "34s",
+          "shifts": [
+            {
+              "id": 1,
+              "start": 616.0,
+              "end": 661.0,
+              "duration": 45
+            },
+            {
+              "id": 2,
+              "start": 1082.0,
+              "end": 1131.0,
+              "duration": 49
+            },
+            {
+              "id": 3,
+              "start": 1215.0,
+              "end": 1255.0,
+              "duration": 40
+            },
+            {
+              "id": 4,
+              "start": 1419.0,
+              "end": 1453.0,
+              "duration": 34
+            },
+            {
+              "id": 5,
+              "start": 1588.0,
+              "end": 1633.0,
+              "duration": 45
+            },
+            {
+              "id": 6,
+              "start": 1778.0,
+              "end": 1794.0,
+              "duration": 16
+            },
+            {
+              "id": 7,
+              "start": 1921.0,
+              "end": 1933.0,
+              "duration": 12
+            },
+            {
+              "id": 8,
+              "start": 1939.0,
+              "end": 1951.0,
+              "duration": 12
+            },
+            {
+              "id": 9,
+              "start": 2791.0,
+              "end": 2836.0,
+              "duration": 45
+            },
+            {
+              "id": 10,
+              "start": 3216.0,
+              "end": 3261.0,
+              "duration": 45
+            }
+          ]
+        },
+        "97": {
+          "name": "Hudson Millar",
+          "total_ice_time": "8m 14s",
+          "shifts_count": 13,
+          "avg_shift_len": "38s",
+          "shifts": [
+            {
+              "id": 1,
+              "start": 415.0,
+              "end": 460.0,
+              "duration": 45
+            },
+            {
+              "id": 2,
+              "start": 1082.0,
+              "end": 1131.0,
+              "duration": 49
+            },
+            {
+              "id": 3,
+              "start": 1366.0,
+              "end": 1414.0,
+              "duration": 48
+            },
+            {
+              "id": 4,
+              "start": 1472.0,
+              "end": 1517.0,
+              "duration": 45
+            },
+            {
+              "id": 5,
+              "start": 1588.0,
+              "end": 1633.0,
+              "duration": 45
+            },
+            {
+              "id": 6,
+              "start": 1728.0,
+              "end": 1768.0,
+              "duration": 40
+            },
+            {
+              "id": 7,
+              "start": 1852.0,
+              "end": 1880.0,
+              "duration": 28
+            },
+            {
+              "id": 8,
+              "start": 1921.0,
+              "end": 1933.0,
+              "duration": 12
+            },
+            {
+              "id": 9,
+              "start": 1939.0,
+              "end": 1951.0,
+              "duration": 12
+            },
+            {
+              "id": 10,
+              "start": 2274.0,
+              "end": 2319.0,
+              "duration": 45
+            },
+            {
+              "id": 11,
+              "start": 2631.0,
+              "end": 2676.0,
+              "duration": 45
+            },
+            {
+              "id": 12,
+              "start": 2928.0,
+              "end": 2963.0,
+              "duration": 35
+            },
+            {
+              "id": 13,
+              "start": 3142.0,
+              "end": 3187.0,
+              "duration": 45
+            }
+          ]
+        },
+        "98": {
+          "name": "Hudson Barfitt",
+          "total_ice_time": "0m 00s",
+          "shifts_count": 0,
+          "avg_shift_len": "0s",
+          "shifts": []
+        }
+      },
       "coaching_clips": {
-        "powerplay": [],
-        "penalty_kill": [],
-        "offensive_zone": [],
-        "defensive_zone": [],
-        "neutral_zone": []
+        "powerplay": [
+          {
+            "id": 9,
+            "shift_id": 9,
+            "start": 1215.0,
+            "start_seconds": 1215,
+            "end": 1255.0,
+            "end_seconds": 1255,
+            "duration": 40,
+            "description": "Tigers execute a clean rim breakout on the power play, but get beaten along the wall at the offensive blue line and surrender a shorthanded goal off the rush.",
+            "coach_notes": "Tigers execute a clean rim breakout on the power play, but get beaten along the wall at the offensive blue line and surrender a shorthanded goal off the rush.",
+            "suggested": true,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "D-to-D",
+              "turnover_location": "None"
+            },
+            "strength": "PP (Tigers)",
+            "strength_state": "PP (Tigers)",
+            "zone": "Offensive Zone",
+            "primary_zone": "Offensive Zone",
+            "player_ids": [
+              9,
+              88
+            ],
+            "center_id": 9
+          },
+          {
+            "id": 26,
+            "shift_id": 26,
+            "start": 1961.0,
+            "start_seconds": 1961,
+            "end": 1993.0,
+            "end_seconds": 1993,
+            "duration": 32,
+            "description": "Simplify power play entries and win the initial board battles to establish zone setup.",
+            "coach_notes": "Simplify power play entries and win the initial board battles to establish zone setup.",
+            "suggested": true,
+            "breakout": {
+              "attempted": true,
+              "successful": false,
+              "breakout_type": "Rim",
+              "turnover_location": "Blue Line"
+            },
+            "strength": "PP (Tigers)",
+            "strength_state": "PP (Tigers)",
+            "zone": "Defensive Zone",
+            "primary_zone": "Defensive Zone",
+            "player_ids": [
+              23,
+              10,
+              11,
+              21,
+              28,
+              13
+            ],
+            "center_id": 23
+          },
+          {
+            "id": 27,
+            "shift_id": 27,
+            "start": 2045.0,
+            "start_seconds": 2045,
+            "end": 2058.0,
+            "end_seconds": 2058,
+            "duration": 13,
+            "description": "Strong power play breakout was cut short by a Tigers penalty in the offensive zone.",
+            "coach_notes": "Strong power play breakout was cut short by a Tigers penalty in the offensive zone.",
+            "suggested": true,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "Wheel",
+              "turnover_location": "None"
+            },
+            "strength": "PP (Tigers)",
+            "strength_state": "PP (Tigers)",
+            "zone": "Neutral Zone",
+            "primary_zone": "Neutral Zone",
+            "player_ids": [
+              18,
+              3,
+              5,
+              27,
+              76,
+              13
+            ],
+            "center_id": 18
+          }
+        ],
+        "penalty_kill": [
+          {
+            "id": 4,
+            "shift_id": 4,
+            "start": 616.0,
+            "start_seconds": 616,
+            "end": 661.0,
+            "end_seconds": 661,
+            "duration": 45,
+            "description": "Tigers defended an extended defensive-zone cycle after the D-zone draw before executing a controlled wall breakout at 12:40 to transition into the offensive zone.",
+            "coach_notes": "Tigers defended an extended defensive-zone cycle after the D-zone draw before executing a controlled wall breakout at 12:40 to transition into the offensive zone.",
+            "suggested": true,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "Rim",
+              "turnover_location": "None"
+            },
+            "strength": "PK (Tigers)",
+            "strength_state": "PK (Tigers)",
+            "zone": "Defensive Zone",
+            "primary_zone": "Defensive Zone",
+            "player_ids": [
+              9,
+              18,
+              27,
+              88,
+              13
+            ],
+            "center_id": 9
+          },
+          {
+            "id": 6,
+            "shift_id": 6,
+            "start": 874.0,
+            "start_seconds": 874,
+            "end": 919.0,
+            "end_seconds": 919,
+            "duration": 45,
+            "description": "Disciplined 4-skater penalty kill unit absorbs initial pressure off the D-zone draw, clears along the boards to generate a brief shorthanded rush, and forces a corner stoppage.",
+            "coach_notes": "Disciplined 4-skater penalty kill unit absorbs initial pressure off the D-zone draw, clears along the boards to generate a brief shorthanded rush, and forces a corner stoppage.",
+            "suggested": true,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "Rim",
+              "turnover_location": "None"
+            },
+            "strength": "PK (Tigers)",
+            "strength_state": "PK (Tigers)",
+            "zone": "Defensive Zone",
+            "primary_zone": "Defensive Zone",
+            "player_ids": [
+              18,
+              13
+            ],
+            "center_id": 18
+          },
+          {
+            "id": 7,
+            "shift_id": 7,
+            "start": 990.0,
+            "start_seconds": 990,
+            "end": 1035.0,
+            "end_seconds": 1035,
+            "duration": 45,
+            "description": "Tigers PK unit loses the D-Zone draw and defends extended cycle pressure before breaking out through the neutral zone to kill #11 Bichay's penalty.",
+            "coach_notes": "Tigers PK unit loses the D-Zone draw and defends extended cycle pressure before breaking out through the neutral zone to kill #11 Bichay's penalty.",
+            "suggested": true,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "Chip Off Glass",
+              "turnover_location": "None"
+            },
+            "strength": "PK (Tigers)",
+            "strength_state": "PK (Tigers)",
+            "zone": "Defensive Zone",
+            "primary_zone": "Defensive Zone",
+            "player_ids": [
+              9,
+              3,
+              28,
+              76,
+              11,
+              13
+            ],
+            "center_id": 9
+          },
+          {
+            "id": 28,
+            "shift_id": 28,
+            "start": 2114.0,
+            "start_seconds": 2114,
+            "end": 2159.0,
+            "end_seconds": 2159,
+            "duration": 45,
+            "description": "Disciplined penalty kill box and timely clears down the ice kept Richmond Hill to perimeter shots.",
+            "coach_notes": "Disciplined penalty kill box and timely clears down the ice kept Richmond Hill to perimeter shots.",
+            "suggested": true,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "Chip Off Glass",
+              "turnover_location": "None"
+            },
+            "strength": "PK (Tigers)",
+            "strength_state": "PK (Tigers)",
+            "zone": "Defensive Zone",
+            "primary_zone": "Defensive Zone",
+            "player_ids": [
+              9,
+              7,
+              21,
+              28,
+              13
+            ],
+            "center_id": 9
+          },
+          {
+            "id": 37,
+            "shift_id": 37,
+            "start": 2979.0,
+            "start_seconds": 2979,
+            "end": 3024.0,
+            "end_seconds": 3024,
+            "duration": 45,
+            "description": "Disciplined four-player box cleared the zone multiple times on the penalty kill to deny Richmond Hill clean shooting lanes.",
+            "coach_notes": "Disciplined four-player box cleared the zone multiple times on the penalty kill to deny Richmond Hill clean shooting lanes.",
+            "suggested": true,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "Chip Off Glass",
+              "turnover_location": "None"
+            },
+            "strength": "PK (Tigers)",
+            "strength_state": "PK (Tigers)",
+            "zone": "Defensive Zone",
+            "primary_zone": "Defensive Zone",
+            "player_ids": [
+              9,
+              7,
+              27,
+              76,
+              13
+            ],
+            "center_id": 9
+          },
+          {
+            "id": 38,
+            "shift_id": 38,
+            "start": 3059.0,
+            "start_seconds": 3059,
+            "end": 3104.0,
+            "end_seconds": 3104,
+            "duration": 45,
+            "description": "Killed off the remaining penalty time and pushed play into the offensive zone to earn a stoppage.",
+            "coach_notes": "Killed off the remaining penalty time and pushed play into the offensive zone to earn a stoppage.",
+            "suggested": true,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "Rim",
+              "turnover_location": "None"
+            },
+            "strength": "PK (Tigers)",
+            "strength_state": "PK (Tigers)",
+            "zone": "Offensive Zone",
+            "primary_zone": "Offensive Zone",
+            "player_ids": [
+              18,
+              11,
+              21,
+              28,
+              13
+            ],
+            "center_id": 18
+          }
+        ],
+        "offensive_zone": [
+          {
+            "id": 2,
+            "shift_id": 2,
+            "start": 415.0,
+            "start_seconds": 415,
+            "end": 460.0,
+            "end_seconds": 460,
+            "duration": 45,
+            "description": "Clean D-zone draw win led to a quick rim breakout and sustained offensive zone pressure before Richmond Hill countered late in the shift.",
+            "coach_notes": "Clean D-zone draw win led to a quick rim breakout and sustained offensive zone pressure before Richmond Hill countered late in the shift.",
+            "suggested": false,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "Rim",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Offensive Zone",
+            "primary_zone": "Offensive Zone",
+            "player_ids": [
+              23,
+              10,
+              11,
+              21,
+              97,
+              13
+            ],
+            "center_id": 23
+          },
+          {
+            "id": 14,
+            "shift_id": 14,
+            "start": 1472.0,
+            "start_seconds": 1472,
+            "end": 1517.0,
+            "end_seconds": 1517,
+            "duration": 45,
+            "description": "Effective D-to-D breakout generated sustained offensive zone time before tracking back cleanly.",
+            "coach_notes": "Effective D-to-D breakout generated sustained offensive zone time before tracking back cleanly.",
+            "suggested": false,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "D-to-D",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Offensive Zone",
+            "primary_zone": "Offensive Zone",
+            "player_ids": [
+              18,
+              3,
+              5,
+              28,
+              97,
+              13
+            ],
+            "center_id": 18
+          },
+          {
+            "id": 22,
+            "shift_id": 22,
+            "start": 1852.0,
+            "start_seconds": 1852,
+            "end": 1880.0,
+            "end_seconds": 1880,
+            "duration": 28,
+            "description": "Good D-to-D transition generated a clean rush and forced an offensive zone faceoff.",
+            "coach_notes": "Good D-to-D transition generated a clean rush and forced an offensive zone faceoff.",
+            "suggested": false,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "D-to-D",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Offensive Zone",
+            "primary_zone": "Offensive Zone",
+            "player_ids": [
+              23,
+              5,
+              10,
+              28,
+              97,
+              13
+            ],
+            "center_id": 23
+          },
+          {
+            "id": 24,
+            "shift_id": 24,
+            "start": 1921.0,
+            "start_seconds": 1921,
+            "end": 1933.0,
+            "end_seconds": 1933,
+            "duration": 12,
+            "description": "Direct north-south push off the center ice draw created a shot on net and a whistle.",
+            "coach_notes": "Direct north-south push off the center ice draw created a shot on net and a whistle.",
+            "suggested": false,
+            "breakout": {
+              "attempted": false,
+              "successful": false,
+              "breakout_type": "None",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Offensive Zone",
+            "primary_zone": "Offensive Zone",
+            "player_ids": [
+              9,
+              7,
+              88,
+              27,
+              97,
+              13
+            ],
+            "center_id": 9
+          },
+          {
+            "id": 25,
+            "shift_id": 25,
+            "start": 1939.0,
+            "start_seconds": 1939,
+            "end": 1951.0,
+            "end_seconds": 1951,
+            "duration": 12,
+            "description": "Good hustle off the offensive zone draw drew a Richmond Hill minor penalty.",
+            "coach_notes": "Good hustle off the offensive zone draw drew a Richmond Hill minor penalty.",
+            "suggested": false,
+            "breakout": {
+              "attempted": false,
+              "successful": false,
+              "breakout_type": "None",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Offensive Zone",
+            "primary_zone": "Offensive Zone",
+            "player_ids": [
+              9,
+              7,
+              88,
+              27,
+              97,
+              13
+            ],
+            "center_id": 9
+          },
+          {
+            "id": 29,
+            "shift_id": 29,
+            "start": 2274.0,
+            "start_seconds": 2274,
+            "end": 2319.0,
+            "end_seconds": 2319,
+            "duration": 45,
+            "description": "Best offensive zone cycle of the period; keep getting traffic in front of the opposing goalie.",
+            "coach_notes": "Best offensive zone cycle of the period; keep getting traffic in front of the opposing goalie.",
+            "suggested": false,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "D-to-D",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Offensive Zone",
+            "primary_zone": "Offensive Zone",
+            "player_ids": [
+              23,
+              10,
+              16,
+              27,
+              97,
+              13
+            ],
+            "center_id": 23
+          },
+          {
+            "id": 34,
+            "shift_id": 34,
+            "start": 2761.0,
+            "start_seconds": 2761,
+            "end": 2783.0,
+            "end_seconds": 2783,
+            "duration": 22,
+            "description": "Quick chip breakout off the defensive-zone faceoff carried cleanly into the offensive zone to draw a whistle.",
+            "coach_notes": "Quick chip breakout off the defensive-zone faceoff carried cleanly into the offensive zone to draw a whistle.",
+            "suggested": false,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "Chip Off Glass",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Offensive Zone",
+            "primary_zone": "Offensive Zone",
+            "player_ids": [
+              9,
+              7,
+              11,
+              21,
+              28,
+              13
+            ],
+            "center_id": 9
+          }
+        ],
+        "defensive_zone": [
+          {
+            "id": 1,
+            "shift_id": 1,
+            "start": 311.0,
+            "start_seconds": 311,
+            "end": 356.0,
+            "end_seconds": 356,
+            "duration": 45,
+            "description": "After losing the opening draw, Tigers defended cleanly below the dots and wheeled out through the neutral zone to generate an offensive zone rush.",
+            "coach_notes": "After losing the opening draw, Tigers defended cleanly below the dots and wheeled out through the neutral zone to generate an offensive zone rush.",
+            "suggested": false,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "Wheel",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Defensive Zone",
+            "primary_zone": "Defensive Zone",
+            "player_ids": [
+              9,
+              3,
+              7,
+              27,
+              28,
+              13
+            ],
+            "center_id": 9
+          },
+          {
+            "id": 5,
+            "shift_id": 5,
+            "start": 791.0,
+            "start_seconds": 791,
+            "end": 815.0,
+            "end_seconds": 815,
+            "duration": 24,
+            "description": "Lost the O-zone draw and got caught in transition, requiring #13 to make a key net-front stop before a post-whistle scrum resulted in a Tigers penalty.",
+            "coach_notes": "Lost the O-zone draw and got caught in transition, requiring #13 to make a key net-front stop before a post-whistle scrum resulted in a Tigers penalty.",
+            "suggested": false,
+            "breakout": {
+              "attempted": false,
+              "successful": false,
+              "breakout_type": "None",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Defensive Zone",
+            "primary_zone": "Defensive Zone",
+            "player_ids": [
+              23,
+              7,
+              11,
+              27,
+              76,
+              13
+            ],
+            "center_id": 23
+          },
+          {
+            "id": 10,
+            "shift_id": 10,
+            "start": 1284.0,
+            "start_seconds": 1284,
+            "end": 1335.0,
+            "end_seconds": 1335,
+            "duration": 51,
+            "description": "Tigers executed a clean rim breakout on the power play after losing the draw, but failed to sustain offensive pressure and lost net-front coverage as the penalty expired.",
+            "coach_notes": "Tigers executed a clean rim breakout on the power play after losing the draw, but failed to sustain offensive pressure and lost net-front coverage as the penalty expired.",
+            "suggested": false,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "Rim",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Defensive Zone",
+            "primary_zone": "Defensive Zone",
+            "player_ids": [
+              23,
+              16
+            ],
+            "center_id": 23
+          },
+          {
+            "id": 12,
+            "shift_id": 12,
+            "start": 1419.0,
+            "start_seconds": 1419,
+            "end": 1453.0,
+            "end_seconds": 1453,
+            "duration": 34,
+            "description": "Clean D-zone draw win and wheel breakout, though support needs to arrive quicker in the neutral zone.",
+            "coach_notes": "Clean D-zone draw win and wheel breakout, though support needs to arrive quicker in the neutral zone.",
+            "suggested": false,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "Wheel",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Defensive Zone",
+            "primary_zone": "Defensive Zone",
+            "player_ids": [
+              9,
+              7,
+              88,
+              28,
+              76,
+              13
+            ],
+            "center_id": 9
+          },
+          {
+            "id": 13,
+            "shift_id": 13,
+            "start": 1458.0,
+            "start_seconds": 1458,
+            "end": 1470.0,
+            "end_seconds": 1470,
+            "duration": 12,
+            "description": "Goalie froze the puck promptly under heavy forecheck pressure after losing the defensive draw.",
+            "coach_notes": "Goalie froze the puck promptly under heavy forecheck pressure after losing the defensive draw.",
+            "suggested": false,
+            "breakout": {
+              "attempted": false,
+              "successful": false,
+              "breakout_type": "None",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Defensive Zone",
+            "primary_zone": "Defensive Zone",
+            "player_ids": [
+              23,
+              10,
+              11,
+              21,
+              27,
+              13
+            ],
+            "center_id": 23
+          },
+          {
+            "id": 16,
+            "shift_id": 16,
+            "start": 1588.0,
+            "start_seconds": 1588,
+            "end": 1633.0,
+            "end_seconds": 1633,
+            "duration": 45,
+            "description": "Keep sticks in passing lanes during defensive zone coverage to limit backdoor chances.",
+            "coach_notes": "Keep sticks in passing lanes during defensive zone coverage to limit backdoor chances.",
+            "suggested": false,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "Rim",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Defensive Zone",
+            "primary_zone": "Defensive Zone",
+            "player_ids": [
+              23,
+              10,
+              88,
+              27,
+              97,
+              13
+            ],
+            "center_id": 23
+          },
+          {
+            "id": 18,
+            "shift_id": 18,
+            "start": 1675.0,
+            "start_seconds": 1675,
+            "end": 1699.0,
+            "end_seconds": 1699,
+            "duration": 24,
+            "description": "Tigers absorbed pressure in the defensive zone through a line change before forcing a stoppage at the net.",
+            "coach_notes": "Tigers absorbed pressure in the defensive zone through a line change before forcing a stoppage at the net.",
+            "suggested": true,
+            "breakout": {
+              "attempted": true,
+              "successful": false,
+              "breakout_type": "Rim",
+              "turnover_location": "Half-Wall"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Defensive Zone",
+            "primary_zone": "Defensive Zone",
+            "player_ids": [
+              9,
+              5,
+              7,
+              27,
+              76,
+              13
+            ],
+            "center_id": 9
+          },
+          {
+            "id": 20,
+            "shift_id": 20,
+            "start": 1778.0,
+            "start_seconds": 1778,
+            "end": 1794.0,
+            "end_seconds": 1794,
+            "duration": 16,
+            "description": "Need faster F3 high-slot support on offensive zone draws to prevent odd-man rushes the other way.",
+            "coach_notes": "Need faster F3 high-slot support on offensive zone draws to prevent odd-man rushes the other way.",
+            "suggested": false,
+            "breakout": {
+              "attempted": false,
+              "successful": false,
+              "breakout_type": "None",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Defensive Zone",
+            "primary_zone": "Defensive Zone",
+            "player_ids": [
+              18,
+              3,
+              88,
+              28,
+              76,
+              13
+            ],
+            "center_id": 18
+          },
+          {
+            "id": 23,
+            "shift_id": 23,
+            "start": 1888.0,
+            "start_seconds": 1888,
+            "end": 1901.0,
+            "end_seconds": 1901,
+            "duration": 13,
+            "description": "Defensemen must gap up at the defensive blue line when opponents break out with speed.",
+            "coach_notes": "Defensemen must gap up at the defensive blue line when opponents break out with speed.",
+            "suggested": false,
+            "breakout": {
+              "attempted": false,
+              "successful": false,
+              "breakout_type": "None",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Defensive Zone",
+            "primary_zone": "Defensive Zone",
+            "player_ids": [
+              18,
+              3,
+              16,
+              21,
+              76,
+              13
+            ],
+            "center_id": 18
+          },
+          {
+            "id": 31,
+            "shift_id": 31,
+            "start": 2515.0,
+            "start_seconds": 2515,
+            "end": 2554.0,
+            "end_seconds": 2554,
+            "duration": 39,
+            "description": "Tigers cleared the first wave up the boards, but failed to seal the defensive slot after a neutral-zone turnover leading to the goal.",
+            "coach_notes": "Tigers cleared the first wave up the boards, but failed to seal the defensive slot after a neutral-zone turnover leading to the goal.",
+            "suggested": false,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "Rim",
+              "turnover_location": "Blue Line"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Defensive Zone",
+            "primary_zone": "Defensive Zone",
+            "player_ids": [
+              18,
+              7,
+              11,
+              21,
+              76,
+              13
+            ],
+            "center_id": 18
+          },
+          {
+            "id": 33,
+            "shift_id": 33,
+            "start": 2631.0,
+            "start_seconds": 2631,
+            "end": 2676.0,
+            "end_seconds": 2676,
+            "duration": 45,
+            "description": "Tigers won the neutral-zone draw and pressured early, then absorbed heavy defensive-zone pressure with an intercepted half-wall clear.",
+            "coach_notes": "Tigers won the neutral-zone draw and pressured early, then absorbed heavy defensive-zone pressure with an intercepted half-wall clear.",
+            "suggested": true,
+            "breakout": {
+              "attempted": true,
+              "successful": false,
+              "breakout_type": "Rim",
+              "turnover_location": "Half-Wall"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Defensive Zone",
+            "primary_zone": "Defensive Zone",
+            "player_ids": [
+              23,
+              10,
+              16,
+              76,
+              97,
+              13
+            ],
+            "center_id": 23
+          },
+          {
+            "id": 35,
+            "shift_id": 35,
+            "start": 2791.0,
+            "start_seconds": 2791,
+            "end": 2836.0,
+            "end_seconds": 2836,
+            "duration": 45,
+            "description": "Tigers battled on the offensive-zone draw and traded rushes, but got hemmed in their own end leading to the seventh goal.",
+            "coach_notes": "Tigers battled on the offensive-zone draw and traded rushes, but got hemmed in their own end leading to the seventh goal.",
+            "suggested": true,
+            "breakout": {
+              "attempted": true,
+              "successful": false,
+              "breakout_type": "Wheel",
+              "turnover_location": "Behind Goal Line"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Defensive Zone",
+            "primary_zone": "Defensive Zone",
+            "player_ids": [
+              18,
+              3,
+              88,
+              27,
+              76,
+              13
+            ],
+            "center_id": 18
+          },
+          {
+            "id": 36,
+            "shift_id": 36,
+            "start": 2928.0,
+            "start_seconds": 2928,
+            "end": 2963.0,
+            "end_seconds": 2963,
+            "duration": 35,
+            "description": "Play returned to the Tigers defensive zone quickly after the draw, ending in a Tigers penalty and defensive whistle.",
+            "coach_notes": "Play returned to the Tigers defensive zone quickly after the draw, ending in a Tigers penalty and defensive whistle.",
+            "suggested": true,
+            "breakout": {
+              "attempted": true,
+              "successful": false,
+              "breakout_type": "Rim",
+              "turnover_location": "Half-Wall"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Defensive Zone",
+            "primary_zone": "Defensive Zone",
+            "player_ids": [
+              23,
+              5,
+              16,
+              21,
+              97,
+              13
+            ],
+            "center_id": 23
+          },
+          {
+            "id": 39,
+            "shift_id": 39,
+            "start": 3142.0,
+            "start_seconds": 3142,
+            "end": 3187.0,
+            "end_seconds": 3187,
+            "duration": 45,
+            "description": "Tigers defended low in the zone and finally cleared back to the offensive side before the whistle.",
+            "coach_notes": "Tigers defended low in the zone and finally cleared back to the offensive side before the whistle.",
+            "suggested": false,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "D-to-D",
+              "turnover_location": "Blue Line"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Defensive Zone",
+            "primary_zone": "Defensive Zone",
+            "player_ids": [
+              23,
+              3,
+              10,
+              76,
+              97,
+              13
+            ],
+            "center_id": 23
+          },
+          {
+            "id": 40,
+            "shift_id": 40,
+            "start": 3216.0,
+            "start_seconds": 3216,
+            "end": 3261.0,
+            "end_seconds": 3261,
+            "duration": 45,
+            "description": "Long closing shift with multiple on-the-fly changes; Tigers defended the net front down the stretch to keep a clean sheet in the final three minutes.",
+            "coach_notes": "Long closing shift with multiple on-the-fly changes; Tigers defended the net front down the stretch to keep a clean sheet in the final three minutes.",
+            "suggested": false,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "Wheel",
+              "turnover_location": "Half-Wall"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Defensive Zone",
+            "primary_zone": "Defensive Zone",
+            "player_ids": [
+              9,
+              7,
+              88,
+              21,
+              76,
+              13
+            ],
+            "center_id": 9
+          }
+        ],
+        "neutral_zone": [
+          {
+            "id": 3,
+            "shift_id": 3,
+            "start": 572.0,
+            "start_seconds": 572,
+            "end": 604.0,
+            "end_seconds": 604,
+            "duration": 32,
+            "description": "Tigers contested the neutral zone draw well but had a chip breakout intercepted at the defensive blue line, forcing a whistle.",
+            "coach_notes": "Tigers contested the neutral zone draw well but had a chip breakout intercepted at the defensive blue line, forcing a whistle.",
+            "suggested": true,
+            "breakout": {
+              "attempted": true,
+              "successful": false,
+              "breakout_type": "Chip Off Glass",
+              "turnover_location": "Blue Line"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Neutral Zone",
+            "primary_zone": "Neutral Zone",
+            "player_ids": [
+              18,
+              5,
+              16,
+              76,
+              28,
+              13
+            ],
+            "center_id": 18
+          },
+          {
+            "id": 8,
+            "shift_id": 8,
+            "start": 1082.0,
+            "start_seconds": 1082,
+            "end": 1131.0,
+            "end_seconds": 1131,
+            "duration": 49,
+            "description": "Final shift of the period featured a composed D-to-D breakout up the wall to enter the offensive zone just before the horn.",
+            "coach_notes": "Final shift of the period featured a composed D-to-D breakout up the wall to enter the offensive zone just before the horn.",
+            "suggested": false,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "D-to-D",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Neutral Zone",
+            "primary_zone": "Neutral Zone",
+            "player_ids": [
+              23,
+              5,
+              88,
+              27,
+              97,
+              13
+            ],
+            "center_id": 23
+          },
+          {
+            "id": 11,
+            "shift_id": 11,
+            "start": 1366.0,
+            "start_seconds": 1366,
+            "end": 1414.0,
+            "end_seconds": 1414,
+            "duration": 48,
+            "description": "Good persistence on the backcheck and clean chips out of the defensive zone to force an offensive zone whistle.",
+            "coach_notes": "Good persistence on the backcheck and clean chips out of the defensive zone to force an offensive zone whistle.",
+            "suggested": false,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "Chip Off Glass",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Neutral Zone",
+            "primary_zone": "Neutral Zone",
+            "player_ids": [
+              18,
+              5,
+              16,
+              21,
+              97,
+              13
+            ],
+            "center_id": 18
+          },
+          {
+            "id": 15,
+            "shift_id": 15,
+            "start": 1559.0,
+            "start_seconds": 1559,
+            "end": 1586.0,
+            "end_seconds": 1586,
+            "duration": 27,
+            "description": "Quick puck movement through the neutral zone led to an offensive zone entry.",
+            "coach_notes": "Quick puck movement through the neutral zone led to an offensive zone entry.",
+            "suggested": false,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "Rim",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Neutral Zone",
+            "primary_zone": "Neutral Zone",
+            "player_ids": [
+              9,
+              7,
+              16,
+              21,
+              76,
+              13
+            ],
+            "center_id": 9
+          },
+          {
+            "id": 17,
+            "shift_id": 17,
+            "start": 1659.0,
+            "start_seconds": 1659,
+            "end": 1671.0,
+            "end_seconds": 1671,
+            "duration": 12,
+            "description": "Clean exit from the D-zone draw, though wide wingers need to time their blue line entry to avoid offside.",
+            "coach_notes": "Clean exit from the D-zone draw, though wide wingers need to time their blue line entry to avoid offside.",
+            "suggested": false,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "Wheel",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Neutral Zone",
+            "primary_zone": "Neutral Zone",
+            "player_ids": [
+              18,
+              3,
+              11,
+              21,
+              28,
+              13
+            ],
+            "center_id": 18
+          },
+          {
+            "id": 19,
+            "shift_id": 19,
+            "start": 1728.0,
+            "start_seconds": 1728,
+            "end": 1768.0,
+            "end_seconds": 1768,
+            "duration": 40,
+            "description": "Good battle on the half-wall to recover possession and force a stoppage in the defensive corner.",
+            "coach_notes": "Good battle on the half-wall to recover possession and force a stoppage in the defensive corner.",
+            "suggested": false,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "Chip Off Glass",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Neutral Zone",
+            "primary_zone": "Neutral Zone",
+            "player_ids": [
+              23,
+              10,
+              16,
+              21,
+              97,
+              13
+            ],
+            "center_id": 23
+          },
+          {
+            "id": 21,
+            "shift_id": 21,
+            "start": 1822.0,
+            "start_seconds": 1822,
+            "end": 1845.0,
+            "end_seconds": 1845,
+            "duration": 23,
+            "description": "Strong center-ice draw win to push play deep into the opposing zone before defending back.",
+            "coach_notes": "Strong center-ice draw win to push play deep into the opposing zone before defending back.",
+            "suggested": false,
+            "breakout": {
+              "attempted": false,
+              "successful": false,
+              "breakout_type": "None",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Neutral Zone",
+            "primary_zone": "Neutral Zone",
+            "player_ids": [
+              9,
+              7,
+              11,
+              21,
+              27,
+              13
+            ],
+            "center_id": 9
+          },
+          {
+            "id": 30,
+            "shift_id": 30,
+            "start": 2389.0,
+            "start_seconds": 2389,
+            "end": 2401.0,
+            "end_seconds": 2401,
+            "duration": 12,
+            "description": "Stay defensively positioned through the final seconds of the period.",
+            "coach_notes": "Stay defensively positioned through the final seconds of the period.",
+            "suggested": false,
+            "breakout": {
+              "attempted": false,
+              "successful": false,
+              "breakout_type": "None",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Neutral Zone",
+            "primary_zone": "Neutral Zone",
+            "player_ids": [
+              18,
+              3,
+              11,
+              21,
+              76,
+              13
+            ],
+            "center_id": 18
+          },
+          {
+            "id": 32,
+            "shift_id": 32,
+            "start": 2578.0,
+            "start_seconds": 2578,
+            "end": 2626.0,
+            "end_seconds": 2626,
+            "duration": 48,
+            "description": "Solid D-to-D transition out of the defensive zone generated an offensive entry before play whistled down in the neutral zone.",
+            "coach_notes": "Solid D-to-D transition out of the defensive zone generated an offensive entry before play whistled down in the neutral zone.",
+            "suggested": false,
+            "breakout": {
+              "attempted": true,
+              "successful": true,
+              "breakout_type": "D-to-D",
+              "turnover_location": "None"
+            },
+            "strength": "5v5",
+            "strength_state": "5v5",
+            "zone": "Neutral Zone",
+            "primary_zone": "Neutral Zone",
+            "player_ids": [
+              9,
+              3,
+              5,
+              27,
+              28,
+              13
+            ],
+            "center_id": 9
+          }
+        ]
       },
       "analytics": {
-        "active_play_time": "Pending Scan",
+        "active_play_time": "57m",
+        "possession_tigers_pct": 50,
+        "possession_opp_pct": 50,
+        "ozone_time": "19m",
+        "dzone_time": "19m",
+        "shots_on_goal": null,
+        "goalie_saves": null,
+        "faceoffs": {
+          "dzone_won": 12,
+          "dzone_total": 16,
+          "center_won": 5,
+          "center_total": 12,
+          "ozone_won": 2,
+          "ozone_total": 9
+        },
         "breakouts": {
-          "attempts": 0,
-          "successes": 0,
-          "success_pct": "0%"
+          "attempts": 32,
+          "successes": 26,
+          "success_pct": "81.2%",
+          "breakout_types": {
+            "Rim": 12,
+            "D-to-D": 7,
+            "Wheel": 6,
+            "Chip Off Glass": 7
+          },
+          "turnover_locations": {
+            "Behind Goal Line": 1,
+            "Half-Wall": 3,
+            "Blue Line": 2
+          }
         }
       },
       "boxscore": {
@@ -165,9 +4168,360 @@
         ],
         "penaltyLog": []
       },
-      "ai_verified": false,
-      "ai_confidence_avg": null,
-      "top_clips": []
+      "ai_verified": true,
+      "clock_checkpoints": [
+        {
+          "period": 1,
+          "clock_str": "10:00",
+          "video_second": 311
+        },
+        {
+          "period": 1,
+          "clock_str": "08:16",
+          "video_second": 556
+        },
+        {
+          "period": 1,
+          "clock_str": "06:31",
+          "video_second": 564
+        },
+        {
+          "period": 1,
+          "clock_str": "05:39",
+          "video_second": 616
+        },
+        {
+          "period": 1,
+          "clock_str": "03:09",
+          "video_second": 766
+        },
+        {
+          "period": 1,
+          "clock_str": "00:01",
+          "video_second": 1131
+        },
+        {
+          "period": 2,
+          "clock_str": "15:00",
+          "video_second": 1215
+        },
+        {
+          "period": 2,
+          "clock_str": "13:54",
+          "video_second": 1284
+        },
+        {
+          "period": 2,
+          "clock_str": "12:32",
+          "video_second": 1366
+        },
+        {
+          "period": 2,
+          "clock_str": "07:19",
+          "video_second": 1699
+        },
+        {
+          "period": 2,
+          "clock_str": "06:12",
+          "video_second": 1911
+        },
+        {
+          "period": 2,
+          "clock_str": "02:37",
+          "video_second": 2238
+        },
+        {
+          "period": 2,
+          "clock_str": "00:27",
+          "video_second": 2371
+        },
+        {
+          "period": 3,
+          "clock_str": "15:00",
+          "video_second": 2516
+        },
+        {
+          "period": 3,
+          "clock_str": "14:27",
+          "video_second": 2548
+        },
+        {
+          "period": 3,
+          "clock_str": "12:58",
+          "video_second": 2631
+        },
+        {
+          "period": 3,
+          "clock_str": "10:53",
+          "video_second": 2756
+        },
+        {
+          "period": 3,
+          "clock_str": "08:02",
+          "video_second": 2984
+        },
+        {
+          "period": 3,
+          "clock_str": "05:26",
+          "video_second": 3142
+        },
+        {
+          "period": 3,
+          "clock_str": "02:06",
+          "video_second": 3288
+        },
+        {
+          "period": 3,
+          "clock_str": "00:00",
+          "video_second": 3415
+        }
+      ],
+      "ai_confidence_avg": 89,
+      "verified_goals": [
+        {
+          "goal_index": 1,
+          "period": 2,
+          "gs_clock": "14:05",
+          "video_second": 1255,
+          "team": "opp",
+          "notes": "Richmond Hill scores shorthanded in the Tigers defensive zone."
+        },
+        {
+          "goal_index": 2,
+          "period": 2,
+          "gs_clock": "13:15",
+          "video_second": 1335,
+          "team": "opp",
+          "notes": "Richmond Hill scores from close range in the Tigers defensive zone."
+        },
+        {
+          "goal_index": 3,
+          "period": 2,
+          "gs_clock": "08:07",
+          "video_second": 1699,
+          "team": "opp",
+          "notes": "Richmond Hill converts after sustained offensive zone pressure."
+        },
+        {
+          "goal_index": 4,
+          "period": 2,
+          "gs_clock": "07:06",
+          "video_second": 1794,
+          "team": "opp",
+          "notes": "Richmond Hill scores on a transition rush into the Tigers defensive zone."
+        },
+        {
+          "goal_index": 5,
+          "period": 2,
+          "gs_clock": "06:15",
+          "video_second": 1901,
+          "team": "opp",
+          "notes": "Richmond Hill breaks out and scores on the rush in the Tigers defensive zone."
+        },
+        {
+          "goal_index": 6,
+          "period": 3,
+          "gs_clock": "14:21",
+          "video_second": 2554,
+          "team": "opp",
+          "notes": "Richmond Hill scores in the Tigers defensive zone (right net); referee signals goal immediately."
+        },
+        {
+          "goal_index": 7,
+          "period": 3,
+          "gs_clock": "09:25",
+          "video_second": 2904,
+          "team": "opp",
+          "notes": "Richmond Hill scores in the Tigers defensive zone (right net) off sustained zone pressure."
+        }
+      ],
+      "p3_run_time": true,
+      "p3_mercy_elapsed_sec": 0,
+      "top_clips": [
+        {
+          "clip_id": "gs_goal_1",
+          "type": "opp_goal",
+          "period": 2,
+          "gs_clock": "14:05",
+          "start_seconds": 1239,
+          "end_seconds": 1261,
+          "verified": true,
+          "align_status": "AI Visual + Clock Verified",
+          "label": "🥅 RICHMOND HILL JAGUARS GOAL #1 (P2 14:05)",
+          "description": "🥅 RICHMOND HILL JAGUARS GOAL #1 (P2 14:05) — Official GameSheet P2 @ 14:05 (AI Visual + Clock Verified)"
+        },
+        {
+          "clip_id": "gs_goal_2",
+          "type": "opp_goal",
+          "period": 2,
+          "gs_clock": "13:15",
+          "start_seconds": 1239,
+          "end_seconds": 1261,
+          "verified": true,
+          "align_status": "AI Visual + Clock Verified",
+          "label": "🥅 RICHMOND HILL JAGUARS GOAL #2 (P2 13:15)",
+          "description": "🥅 RICHMOND HILL JAGUARS GOAL #2 (P2 13:15) — Official GameSheet P2 @ 13:15 (AI Visual + Clock Verified)"
+        },
+        {
+          "clip_id": "gs_goal_3",
+          "type": "opp_goal",
+          "period": 2,
+          "gs_clock": "08:07",
+          "start_seconds": 1683,
+          "end_seconds": 1705,
+          "verified": true,
+          "align_status": "AI Visual + Clock Verified",
+          "label": "🥅 RICHMOND HILL JAGUARS GOAL #3 (P2 08:07)",
+          "description": "🥅 RICHMOND HILL JAGUARS GOAL #3 (P2 08:07) — Official GameSheet P2 @ 08:07 (AI Visual + Clock Verified)"
+        },
+        {
+          "clip_id": "gs_goal_4",
+          "type": "opp_goal",
+          "period": 2,
+          "gs_clock": "07:06",
+          "start_seconds": 1683,
+          "end_seconds": 1705,
+          "verified": true,
+          "align_status": "AI Visual + Clock Verified",
+          "label": "🥅 RICHMOND HILL JAGUARS GOAL #4 (P2 07:06)",
+          "description": "🥅 RICHMOND HILL JAGUARS GOAL #4 (P2 07:06) — Official GameSheet P2 @ 07:06 (AI Visual + Clock Verified)"
+        },
+        {
+          "clip_id": "gs_goal_5",
+          "type": "opp_goal",
+          "period": 2,
+          "gs_clock": "06:15",
+          "start_seconds": 1683,
+          "end_seconds": 1705,
+          "verified": true,
+          "align_status": "AI Visual + Clock Verified",
+          "label": "🥅 RICHMOND HILL JAGUARS GOAL #5 (P2 06:15)",
+          "description": "🥅 RICHMOND HILL JAGUARS GOAL #5 (P2 06:15) — Official GameSheet P2 @ 06:15 (AI Visual + Clock Verified)"
+        },
+        {
+          "clip_id": "gs_goal_6",
+          "type": "opp_goal",
+          "period": 3,
+          "gs_clock": "14:21",
+          "start_seconds": 2538,
+          "end_seconds": 2560,
+          "verified": true,
+          "align_status": "AI Visual + Clock Verified",
+          "label": "🥅 RICHMOND HILL JAGUARS GOAL #6 (P3 14:21)",
+          "description": "🥅 RICHMOND HILL JAGUARS GOAL #6 (P3 14:21) — Official GameSheet P3 @ 14:21 (AI Visual + Clock Verified)"
+        },
+        {
+          "clip_id": "gs_goal_7",
+          "type": "opp_goal",
+          "period": 3,
+          "gs_clock": "09:25",
+          "start_seconds": 2888,
+          "end_seconds": 2910,
+          "verified": true,
+          "align_status": "AI Visual + Clock Verified",
+          "label": "🥅 RICHMOND HILL JAGUARS GOAL #7 (P3 09:25)",
+          "description": "🥅 RICHMOND HILL JAGUARS GOAL #7 (P3 09:25) — Official GameSheet P3 @ 09:25 (AI Visual + Clock Verified)"
+        },
+        {
+          "clip_id": "pk_shift_4",
+          "type": "penalty_kill",
+          "period": 1,
+          "start_seconds": 616,
+          "end_seconds": 661,
+          "verified": true,
+          "align_status": "Verified 4v5 Penalty Kill",
+          "label": "🛡️ PENALTY KILL • P1 (10:16)",
+          "description": "Tigers defended an extended defensive-zone cycle after the D-zone draw before executing a controlled wall breakout at 12:40 to transition into the offensive zone."
+        },
+        {
+          "clip_id": "pk_shift_6",
+          "type": "penalty_kill",
+          "period": 1,
+          "start_seconds": 874,
+          "end_seconds": 919,
+          "verified": true,
+          "align_status": "Verified 4v5 Penalty Kill",
+          "label": "🛡️ PENALTY KILL • P1 (14:34)",
+          "description": "Disciplined 4-skater penalty kill unit absorbs initial pressure off the D-zone draw, clears along the boards to generate a brief shorthanded rush, and forces a corner stoppage."
+        },
+        {
+          "clip_id": "pk_shift_7",
+          "type": "penalty_kill",
+          "period": 1,
+          "start_seconds": 990,
+          "end_seconds": 1035,
+          "verified": true,
+          "align_status": "Verified 4v5 Penalty Kill",
+          "label": "🛡️ PENALTY KILL • P1 (16:30)",
+          "description": "Tigers PK unit loses the D-Zone draw and defends extended cycle pressure before breaking out through the neutral zone to kill #11 Bichay's penalty."
+        },
+        {
+          "clip_id": "pp_shift_9",
+          "type": "powerplay",
+          "period": 2,
+          "start_seconds": 1215,
+          "end_seconds": 1255,
+          "verified": true,
+          "align_status": "Verified 5v4 Power Play",
+          "label": "⚡ POWER PLAY • P2 (20:15)",
+          "description": "Tigers execute a clean rim breakout on the power play, but get beaten along the wall at the offensive blue line and surrender a shorthanded goal off the rush."
+        },
+        {
+          "clip_id": "pp_shift_26",
+          "type": "powerplay",
+          "period": 2,
+          "start_seconds": 1961,
+          "end_seconds": 1993,
+          "verified": true,
+          "align_status": "Verified 5v4 Power Play",
+          "label": "⚡ POWER PLAY • P2 (32:41)",
+          "description": "Simplify power play entries and win the initial board battles to establish zone setup."
+        },
+        {
+          "clip_id": "pp_shift_27",
+          "type": "powerplay",
+          "period": 2,
+          "start_seconds": 2045,
+          "end_seconds": 2058,
+          "verified": true,
+          "align_status": "Verified 5v4 Power Play",
+          "label": "⚡ POWER PLAY • P2 (34:05)",
+          "description": "Strong power play breakout was cut short by a Tigers penalty in the offensive zone."
+        },
+        {
+          "clip_id": "pk_shift_28",
+          "type": "penalty_kill",
+          "period": 2,
+          "start_seconds": 2114,
+          "end_seconds": 2159,
+          "verified": true,
+          "align_status": "Verified 4v5 Penalty Kill",
+          "label": "🛡️ PENALTY KILL • P2 (35:14)",
+          "description": "Disciplined penalty kill box and timely clears down the ice kept Richmond Hill to perimeter shots."
+        },
+        {
+          "clip_id": "pk_shift_37",
+          "type": "penalty_kill",
+          "period": 3,
+          "start_seconds": 2979,
+          "end_seconds": 3024,
+          "verified": true,
+          "align_status": "Verified 4v5 Penalty Kill",
+          "label": "🛡️ PENALTY KILL • P3 (49:39)",
+          "description": "Disciplined four-player box cleared the zone multiple times on the penalty kill to deny Richmond Hill clean shooting lanes."
+        },
+        {
+          "clip_id": "pk_shift_38",
+          "type": "penalty_kill",
+          "period": 3,
+          "start_seconds": 3059,
+          "end_seconds": 3104,
+          "verified": true,
+          "align_status": "Verified 4v5 Penalty Kill",
+          "label": "🛡️ PENALTY KILL • P3 (50:59)",
+          "description": "Killed off the remaining penalty time and pushed play into the offensive zone to earn a stoppage."
+        }
+      ]
     },
     {
       "id": "game_8LTkyYfN_f0",
