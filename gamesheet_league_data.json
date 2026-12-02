@@ -1841,32 +1841,79 @@
       "gameSheetCode": "U13A-RS-174",
       "gameSheetUrl": "https://gamesheetstats.com/seasons/15490/teams/534191/schedule",
       "record": {
-        "gp": 14,
-        "w": 10,
+        "gp": 15,
+        "w": 11,
         "l": 3,
         "t": 1,
-        "pts": 21,
-        "winPct": ".714"
+        "pts": 23,
+        "winPct": ".733"
       },
       "stats": {
-        "gf": 51,
-        "ga": 24,
-        "diff": "+27",
-        "gpg": "3.64",
-        "gapg": "1.71",
-        "pim": 64,
-        "pimPg": "4.6"
+        "gf": 53,
+        "ga": 25,
+        "diff": "+28",
+        "gpg": "3.53",
+        "gapg": "1.67",
+        "pim": 66,
+        "pimPg": "4.4"
       },
       "specialTeams": {
-        "ppPct": "25.8%",
+        "ppPct": "24.2%",
         "ppGoals": 8,
-        "ppOpps": 31,
-        "pkPct": "87.5%",
+        "ppOpps": 33,
+        "pkPct": "87.9%",
         "shGoals": 3,
         "shAllowed": 6,
         "tendency": "Fast-paced offensive transitions and high forecheck pressure."
       },
       "last5Games": [
+        {
+          "gameId": 3208427,
+          "gameCode": "U13A-RS-175",
+          "date": "Dec 1, 2026",
+          "location": "Aurora Rec Complex (Pfaff)",
+          "opp": "Aurora Tigers",
+          "vsAt": "@",
+          "score": "2-1",
+          "result": "W",
+          "gf": 2,
+          "ga": 1,
+          "ppGoals": 0,
+          "ppOpps": 2,
+          "pkGoalsAllowed": 0,
+          "pkOpps": 1,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 2,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "06:00",
+              "team": "self",
+              "teamName": "Barrie Colts U13-1 A White",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "03:32",
+              "team": "opp",
+              "teamName": "Aurora Tigers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "03:18",
+              "team": "self",
+              "teamName": "Barrie Colts U13-1 A White",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Away GameSheet regular season box score"
+        },
         {
           "gameId": 3206264,
           "gameCode": "U13A-RS-079",
@@ -2150,53 +2197,6 @@
           ],
           "penaltyLog": [],
           "notes": "Away GameSheet regular season box score"
-        },
-        {
-          "gameId": 3160515,
-          "gameCode": "U13A-RS-185",
-          "date": "Nov 11, 2026",
-          "location": "Ice Palace (Blue)",
-          "opp": "Upper York Admirals",
-          "vsAt": "@",
-          "score": "3-0",
-          "result": "W",
-          "gf": 3,
-          "ga": 0,
-          "ppGoals": 1,
-          "ppOpps": 3,
-          "pkGoalsAllowed": 0,
-          "pkOpps": 2,
-          "shotsFor": 0,
-          "shotsAgainst": 0,
-          "pim": 4,
-          "goalLog": [
-            {
-              "type": "goal",
-              "period": 1,
-              "clockTime": "04:44",
-              "team": "self",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "07:41",
-              "team": "self",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "06:05",
-              "team": "self",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            }
-          ],
-          "penaltyLog": [],
-          "notes": "Away GameSheet regular season box score"
         }
       ],
       "dangerPlayers": [
@@ -2229,9 +2229,9 @@
       ],
       "teamId": "534191",
       "headToHead": {
-        "summary": "Nov 16, 2026: Opponent 11, Tigers 0",
-        "date": "Nov 16, 2026",
-        "score": "11-0",
+        "summary": "Dec 1, 2026: Opponent 2, Tigers 1",
+        "date": "Dec 1, 2026",
+        "score": "2-1",
         "result": "W"
       }
     },
@@ -2751,32 +2751,79 @@
       "teamId": "534204",
       "gameSheetUrl": "https://gamesheetstats.com/seasons/15490/teams/534204/schedule",
       "record": {
-        "gp": 12,
+        "gp": 13,
         "w": 0,
-        "l": 12,
+        "l": 13,
         "t": 0,
         "pts": 0,
         "winPct": ".000"
       },
       "stats": {
-        "gf": 3,
-        "ga": 111,
-        "diff": "-108",
-        "gpg": "0.25",
-        "gapg": "9.25",
-        "pim": 60,
-        "pimPg": "5.0"
+        "gf": 4,
+        "ga": 113,
+        "diff": "-109",
+        "gpg": "0.31",
+        "gapg": "8.69",
+        "pim": 64,
+        "pimPg": "4.9"
       },
       "specialTeams": {
-        "ppPct": "3.6%",
+        "ppPct": "3.4%",
         "ppGoals": 1,
-        "ppOpps": 28,
-        "pkPct": "60.0%",
+        "ppOpps": 29,
+        "pkPct": "62.5%",
         "shGoals": 0,
         "shAllowed": 14,
         "tendency": "Resilient defensive structure looking for breakout execution. Head-to-head vs Caledon on Oct 3: 0-12."
       },
       "last5Games": [
+        {
+          "gameId": 3208427,
+          "gameCode": "U13A-RS-175",
+          "date": "Dec 1, 2026",
+          "location": "Aurora Rec Complex (Pfaff)",
+          "opp": "Barrie Colts",
+          "vsAt": "vs",
+          "score": "1-2",
+          "result": "L",
+          "gf": 1,
+          "ga": 2,
+          "ppGoals": 0,
+          "ppOpps": 1,
+          "pkGoalsAllowed": 0,
+          "pkOpps": 2,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 4,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "06:00",
+              "team": "opp",
+              "teamName": "Barrie Colts U13-1 A White",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "03:32",
+              "team": "tigers",
+              "teamName": "Aurora Tigers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "03:18",
+              "team": "opp",
+              "teamName": "Barrie Colts U13-1 A White",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Home GameSheet regular season box score"
+        },
         {
           "gameId": 3201926,
           "gameCode": "U13A-RS-153",
@@ -3156,69 +3203,6 @@
           ],
           "penaltyLog": [],
           "notes": "Away GameSheet regular season box score"
-        },
-        {
-          "gameId": 3160514,
-          "gameCode": "U13A-RS-168",
-          "date": "Nov 11, 2026",
-          "location": "Centennial (Centennial)",
-          "opp": "Markham Waxers",
-          "vsAt": "@",
-          "score": "0-5",
-          "result": "L",
-          "gf": 0,
-          "ga": 5,
-          "ppGoals": 0,
-          "ppOpps": 1,
-          "pkGoalsAllowed": 0,
-          "pkOpps": 1,
-          "shotsFor": 0,
-          "shotsAgainst": 0,
-          "pim": 2,
-          "goalLog": [
-            {
-              "type": "goal",
-              "period": 1,
-              "clockTime": "01:44",
-              "team": "opp",
-              "teamName": "Markham Waxers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "11:17",
-              "team": "opp",
-              "teamName": "Markham Waxers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "09:55",
-              "team": "opp",
-              "teamName": "Markham Waxers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "03:32",
-              "team": "opp",
-              "teamName": "Markham Waxers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "09:54",
-              "team": "opp",
-              "teamName": "Markham Waxers U13 A",
-              "scorer": ""
-            }
-          ],
-          "penaltyLog": [],
-          "notes": "Away GameSheet regular season box score"
         }
       ],
       "goalie": {
@@ -3240,6 +3224,53 @@
         "score": "0-12"
       },
       "allCompletedGames": [
+        {
+          "gameId": 3208427,
+          "gameCode": "U13A-RS-175",
+          "date": "Dec 1, 2026",
+          "location": "Aurora Rec Complex (Pfaff)",
+          "opp": "Barrie Colts",
+          "vsAt": "vs",
+          "score": "1-2",
+          "result": "L",
+          "gf": 1,
+          "ga": 2,
+          "ppGoals": 0,
+          "ppOpps": 1,
+          "pkGoalsAllowed": 0,
+          "pkOpps": 2,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 4,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "06:00",
+              "team": "opp",
+              "teamName": "Barrie Colts U13-1 A White",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "03:32",
+              "team": "tigers",
+              "teamName": "Aurora Tigers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "03:18",
+              "team": "opp",
+              "teamName": "Barrie Colts U13-1 A White",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Home GameSheet regular season box score"
+        },
         {
           "gameId": 3201926,
           "gameCode": "U13A-RS-153",
@@ -4880,32 +4911,95 @@
       "gameSheetCode": "U13A-RS-153",
       "gameSheetUrl": "https://gamesheetstats.com/seasons/15490/teams/534223/schedule",
       "record": {
-        "gp": 12,
+        "gp": 13,
         "w": 1,
-        "l": 10,
+        "l": 11,
         "t": 1,
         "pts": 3,
-        "winPct": ".083"
+        "winPct": ".077"
       },
       "stats": {
-        "gf": 21,
-        "ga": 71,
-        "diff": "-50",
-        "gpg": "1.75",
-        "gapg": "5.92",
-        "pim": 38,
+        "gf": 22,
+        "ga": 75,
+        "diff": "-53",
+        "gpg": "1.69",
+        "gapg": "5.77",
+        "pim": 42,
         "pimPg": "3.2"
       },
       "specialTeams": {
-        "ppPct": "14.3%",
+        "ppPct": "13.3%",
         "ppGoals": 4,
-        "ppOpps": 28,
-        "pkPct": "78.9%",
+        "ppOpps": 30,
+        "pkPct": "81.0%",
         "shGoals": 1,
         "shAllowed": 11,
         "tendency": "Perimeter passing game; struggles when pressured aggressively on the breakout."
       },
       "last5Games": [
+        {
+          "gameId": 3207744,
+          "gameCode": "U13A-RS-121",
+          "date": "Dec 1, 2026",
+          "location": "Elvis Stojko (Elvis Stojko)",
+          "opp": "Stouffville Clippers",
+          "vsAt": "vs",
+          "score": "1-4",
+          "result": "L",
+          "gf": 1,
+          "ga": 4,
+          "ppGoals": 0,
+          "ppOpps": 2,
+          "pkGoalsAllowed": 0,
+          "pkOpps": 2,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 4,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "00:06",
+              "team": "opp",
+              "teamName": "Stouffville Clippers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "05:31",
+              "team": "opp",
+              "teamName": "Stouffville Clippers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "14:16",
+              "team": "opp",
+              "teamName": "Stouffville Clippers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "08:04",
+              "team": "self",
+              "teamName": "Richmond Hill Jaguars U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "07:08",
+              "team": "opp",
+              "teamName": "Stouffville Clippers U13 A",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Home GameSheet regular season box score"
+        },
         {
           "gameId": 3201926,
           "gameCode": "U13A-RS-153",
@@ -5240,77 +5334,6 @@
               "clockTime": "00:03",
               "team": "opp",
               "teamName": "Newmarket Renegades U13 A",
-              "scorer": ""
-            }
-          ],
-          "penaltyLog": [],
-          "notes": "Home GameSheet regular season box score"
-        },
-        {
-          "gameId": 3120088,
-          "gameCode": "U13A-RS-086",
-          "date": "Nov 1, 2026",
-          "location": "Elvis Stojko (Elvis Stojko)",
-          "opp": "South Simcoe Storm",
-          "vsAt": "vs",
-          "score": "0-6",
-          "result": "L",
-          "gf": 0,
-          "ga": 6,
-          "ppGoals": 0,
-          "ppOpps": 1,
-          "pkGoalsAllowed": 0,
-          "pkOpps": 0,
-          "shotsFor": 0,
-          "shotsAgainst": 0,
-          "pim": 0,
-          "goalLog": [
-            {
-              "type": "goal",
-              "period": 1,
-              "clockTime": "08:30",
-              "team": "opp",
-              "teamName": "South Simcoe Storm U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "12:45",
-              "team": "opp",
-              "teamName": "South Simcoe Storm U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "08:57",
-              "team": "opp",
-              "teamName": "South Simcoe Storm U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "08:28",
-              "team": "opp",
-              "teamName": "South Simcoe Storm U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "07:45",
-              "team": "opp",
-              "teamName": "South Simcoe Storm U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "04:11",
-              "team": "opp",
-              "teamName": "South Simcoe Storm U13 A",
               "scorer": ""
             }
           ],
@@ -6565,30 +6588,93 @@
       "teamId": "534226",
       "gameSheetUrl": "https://gamesheetstats.com/seasons/15490/teams/534226/schedule",
       "record": {
-        "gp": 12,
-        "w": 3,
+        "gp": 13,
+        "w": 4,
         "l": 6,
         "t": 3,
-        "pts": 9,
-        "winPct": ".250"
+        "pts": 11,
+        "winPct": ".308"
       },
       "stats": {
-        "gf": 31,
-        "ga": 42,
-        "diff": "-11",
-        "gpg": "2.58",
-        "gapg": "3.50",
-        "pim": 58,
+        "gf": 35,
+        "ga": 43,
+        "diff": "-8",
+        "gpg": "2.69",
+        "gapg": "3.31",
+        "pim": 62,
         "pimPg": "4.8"
       },
       "specialTeams": {
-        "ppPct": "16.7%",
+        "ppPct": "15.6%",
         "ppGoals": 5,
-        "ppOpps": 30,
-        "pkPct": "69.0%",
+        "ppOpps": 32,
+        "pkPct": "71.0%",
         "tendency": "Official GameSheet regular season special teams metrics."
       },
       "last5Games": [
+        {
+          "gameId": 3207744,
+          "gameCode": "U13A-RS-121",
+          "date": "Dec 1, 2026",
+          "location": "Elvis Stojko (Elvis Stojko)",
+          "opp": "Richmond Hill Jaguars",
+          "vsAt": "@",
+          "score": "4-1",
+          "result": "W",
+          "gf": 4,
+          "ga": 1,
+          "ppGoals": 0,
+          "ppOpps": 2,
+          "pkGoalsAllowed": 0,
+          "pkOpps": 2,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 4,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "00:06",
+              "team": "self",
+              "teamName": "Stouffville Clippers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "05:31",
+              "team": "self",
+              "teamName": "Stouffville Clippers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "14:16",
+              "team": "self",
+              "teamName": "Stouffville Clippers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "08:04",
+              "team": "opp",
+              "teamName": "Richmond Hill Jaguars U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "07:08",
+              "team": "self",
+              "teamName": "Stouffville Clippers U13 A",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Away GameSheet regular season box score"
+        },
         {
           "gameId": 3179075,
           "gameCode": "U13A-RS-002",
@@ -6872,96 +6958,9 @@
           ],
           "penaltyLog": [],
           "notes": "Home GameSheet regular season box score"
-        },
-        {
-          "gameId": 3144851,
-          "gameCode": "U13A-RS-089",
-          "date": "Nov 7, 2026",
-          "location": "Bradford Leisure (Paul Dossey)",
-          "opp": "South Simcoe Storm",
-          "vsAt": "@",
-          "score": "4-4",
-          "result": "T",
-          "gf": 4,
-          "ga": 4,
-          "ppGoals": 0,
-          "ppOpps": 2,
-          "pkGoalsAllowed": 1,
-          "pkOpps": 4,
-          "shotsFor": 0,
-          "shotsAgainst": 0,
-          "pim": 8,
-          "goalLog": [
-            {
-              "type": "goal",
-              "period": 1,
-              "clockTime": "09:18",
-              "team": "self",
-              "teamName": "Stouffville Clippers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "11:00",
-              "team": "self",
-              "teamName": "Stouffville Clippers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "09:13",
-              "team": "opp",
-              "teamName": "South Simcoe Storm U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "04:32",
-              "team": "opp",
-              "teamName": "South Simcoe Storm U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "02:41",
-              "team": "opp",
-              "teamName": "South Simcoe Storm U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "13:33",
-              "team": "self",
-              "teamName": "Stouffville Clippers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "08:38",
-              "team": "self",
-              "teamName": "Stouffville Clippers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "08:00",
-              "team": "opp",
-              "teamName": "South Simcoe Storm U13 A",
-              "scorer": ""
-            }
-          ],
-          "penaltyLog": [],
-          "notes": "Away GameSheet regular season box score"
         }
       ]
     }
   },
-  "lastSynced": "2026-12-01T11:12:25.368688Z"
+  "lastSynced": "2026-12-02T09:07:00.233016Z"
 }

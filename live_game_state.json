@@ -1,19 +1,19 @@
 {
-  "gameCode": "U13A-RS-175",
-  "gameId": 3208427,
-  "date": "Dec 1, 2026",
-  "time": "7:30 PM",
-  "location": "Aurora Rec Complex (Pfaff)",
+  "gameCode": "U13A-RS-043",
+  "gameId": 3216376,
+  "date": "Dec 6, 2026",
+  "time": "5:15 PM",
+  "location": "Aurora CC (2 - Lincoln)",
   "status": "scheduled",
   "isLive": false,
   "homeTeam": "Aurora Tigers U13 A",
   "homeScore": 0,
   "homeShots": 0,
-  "awayTeam": "Barrie Colts U13-1 A White",
+  "awayTeam": "Orangeville Flyers U13 A",
   "awayScore": 0,
   "awayShots": 0,
   "period": "1",
   "clock": "15:00",
   "events": [],
-  "lastUpdated": "2026-12-01T11:12:25.478728Z"
+  "lastUpdated": "2026-12-02T09:07:00.337096Z"
 }
