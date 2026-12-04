@@ -4674,9 +4674,16 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
           <span class="hidden sm:inline">Live Games</span>
         </button>
 
-        <button onclick="openVideoReviewPrep()" id="header-review-prep-btn" title="Open Video Review Prep &amp; Coach Film Tray (1-Click Clips)" class="px-2.5 py-1 text-[11px] font-black uppercase tracking-wider text-amber-950 bg-amber-400 hover:bg-amber-300 border border-amber-500 cursor-pointer transition flex items-center gap-1.5 shadow-2xs active:scale-95">
-          <span>⭐</span>
-          <span class="hidden sm:inline">Video Review Prep</span>
+        <button onclick="openPlayerHomeworkHub()" id="header-player-homework-btn" title="Watch Coach's Assigned Video Homework, Voice Notes &amp; Ask Follow-Up Questions" class="px-2.5 py-1 text-[11px] font-black uppercase tracking-wider text-white bg-slate-900 hover:bg-slate-800 border border-amber-400 cursor-pointer transition flex items-center gap-1.5 shadow-2xs active:scale-95">
+          <span>📚</span>
+          <span>Homework</span>
+          <span id="header-homework-badge" class="hidden px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 font-mono font-black text-[9px]">0</span>
+        </button>
+
+        <button onclick="openVideoReviewPrep()" id="header-review-prep-btn" title="Coach Studio: Pick AI Clips, Record Pre-Clip Audio &amp; Track Homework" class="px-2.5 py-1 text-[11px] font-black uppercase tracking-wider text-amber-950 bg-amber-400 hover:bg-amber-300 border border-amber-500 cursor-pointer transition flex items-center gap-1.5 shadow-2xs active:scale-95">
+          <span>👨‍🏫</span>
+          <span class="hidden sm:inline">Assign Clips</span>
+          <span id="header-coach-q-badge" class="hidden px-1.5 py-0.2 rounded-full bg-rose-600 text-white font-mono font-black text-[9px]" title="Unread player questions">0</span>
         </button>
 
         <button onclick="openRoleSwitchModal()" id="role-badge" title="Click to switch role (Admin, Coach, Parent)" class="px-2.5 py-1 text-[11px] font-bold bg-slate-100 text-slate-800 border border-slate-300 cursor-pointer hover:bg-slate-200 transition flex items-center gap-1.5">
@@ -5445,38 +5452,8 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
               <span id="active-shift-overlay-text">Playing Shift</span>
             </div>
 
-            <!-- Persistent Top-Right Unified On-Screen Scoreboard Overlay -->
-            <div id="video-live-scoreboard-overlay" class="absolute top-3 right-3 z-30 bg-slate-950/90 backdrop-blur-md border border-slate-700/80 rounded-xl px-2.5 py-1 text-white font-mono shadow-2xl flex items-center gap-2 select-none pointer-events-auto transition-opacity duration-200">
-              <div class="flex items-center gap-1">
-                <span id="v-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span id="v-status-text" class="text-[9px] font-black uppercase text-slate-300">FILM</span>
-              </div>
-              <span class="text-slate-600">|</span>
-              <div class="flex items-center gap-1.5">
-                <span class="text-[9px] font-black uppercase text-amber-400">TIG</span>
-                <span id="v-score-home" class="text-xs font-black px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-white">0</span>
-                <span class="text-slate-500 text-[10px]">-</span>
-                <span id="v-score-away" class="text-xs font-black px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-white">0</span>
-                <span id="v-opp-abbr" class="text-[9px] font-black uppercase text-slate-300">OPP</span>
-              </div>
-              <span class="text-slate-600">|</span>
-              <div class="flex items-center gap-1 cursor-pointer hover:bg-slate-800/80 px-1 py-0.5 rounded transition" onclick="openMasterScoreboardSyncModal()" title="Click to Calibrate & Sync with Arena Wall Scoreboard">
-                <span id="v-period" class="text-[10px] font-bold text-amber-300">P1</span>
-                <span id="v-clock" class="text-xs font-black text-emerald-400 font-mono">15:00</span>
-                <span class="text-[9px] text-amber-400/70">✏️</span>
-              </div>
-              <!-- Special Teams (Power Play / Penalty Kill) Dynamic Remaining Time -->
-              <span id="v-special-teams" class="hidden px-1.5 py-0.5 rounded text-[9px] font-black uppercase bg-amber-500/20 text-amber-300 border border-amber-400/50">PP 1:45</span>
-              <button onclick="openMasterScoreboardSyncModal()" title="Sync Clock & Score with Arena Wall Scoreboard" class="ml-0.5 px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/40 font-sans font-black text-[9px] uppercase cursor-pointer transition shadow-2xs active:scale-95 flex items-center gap-0.5">
-                <span>⏱️</span> <span class="hidden sm:inline">Sync</span>
-              </button>
-              <button onclick="openLiveGameCenterModal()" title="Open Live Game Center &amp; Matchup Stats" class="ml-0.5 px-2 py-0.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-sans font-black text-[9px] uppercase cursor-pointer transition shadow-2xs active:scale-95 flex items-center gap-0.5">
-                <span>📊</span> <span class="hidden sm:inline">Stats</span>
-              </button>
-            </div>
-
             <!-- Continuous Shift Reel (Hudl-Style) HUD Overlay -->
-            <div id="continuous-reel-hud" class="hidden absolute top-12 right-3 z-30 bg-slate-900/95 backdrop-blur-md border border-tigersGold text-white px-3 py-1.5 rounded-2xl text-[11px] font-bold flex items-center gap-2 shadow-xl animate-in fade-in duration-150">
+            <div id="continuous-reel-hud" class="hidden absolute bottom-12 right-3 z-30 bg-slate-900/95 backdrop-blur-md border border-tigersGold text-white px-3 py-1.5 rounded-2xl text-[11px] font-bold flex items-center gap-2 shadow-xl animate-in fade-in duration-150">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
               <span id="reel-hud-text" class="text-tigersGold font-mono">Reel: Shift 1/12</span>
               <div class="flex items-center gap-1 border-l border-slate-700 pl-2">
@@ -5506,6 +5483,39 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
                   <div>Connecting...</div>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <!-- BOTTOM FILM SCOREBOARD BAR (Docked cleanly below video so it never overlaps the ice or XbotGo scorebug) -->
+          <div id="video-live-scoreboard-overlay" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-white font-mono shadow-sm flex flex-wrap items-center justify-between gap-2 select-none">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <div class="flex items-center gap-1.5">
+                <span id="v-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span id="v-status-text" class="text-[10px] font-black uppercase text-slate-300">FILM</span>
+              </div>
+              <span class="text-slate-700">|</span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-black uppercase text-amber-400">TIG</span>
+                <span id="v-score-home" class="text-xs font-black px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-white">0</span>
+                <span class="text-slate-500 text-[10px]">-</span>
+                <span id="v-score-away" class="text-xs font-black px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-white">0</span>
+                <span id="v-opp-abbr" class="text-[10px] font-black uppercase text-slate-300">OPP</span>
+              </div>
+              <span class="text-slate-700">|</span>
+              <div class="flex items-center gap-1.5 cursor-pointer hover:bg-slate-800/80 px-1.5 py-0.5 rounded transition" onclick="openMasterScoreboardSyncModal()" title="Click to Calibrate & Sync with Arena Wall Scoreboard">
+                <span id="v-period" class="text-[11px] font-bold text-amber-300">P1</span>
+                <span id="v-clock" class="text-xs font-black text-emerald-400 font-mono">10:00</span>
+                <span class="text-[9px] text-amber-400/70">✏️</span>
+              </div>
+              <span id="v-special-teams" class="hidden px-1.5 py-0.5 rounded text-[9px] font-black uppercase bg-amber-500/20 text-amber-300 border border-amber-400/50">PP 1:45</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="scoreboard-sync-btn" onclick="openMasterScoreboardSyncModal()" title="Sync Clock & Score with Arena Wall Scoreboard" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/40 font-sans font-black text-[9px] uppercase cursor-pointer transition flex items-center gap-1">
+                <span>⏱️</span> <span>Sync Clock</span>
+              </button>
+              <button onclick="openLiveGameCenterModal()" title="Open Matchup Box Score &amp; Stats" class="px-2 py-0.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-sans font-black text-[9px] uppercase cursor-pointer transition flex items-center gap-1">
+                <span>📊</span> <span>Box Score</span>
+              </button>
             </div>
           </div>
 
@@ -5837,24 +5847,22 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
           </div>
         </div>
 
-        <div id="sidebar-nav-tabs" class="grid grid-cols-5 gap-1 p-1 bg-slate-100 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider shrink-0">
+        <div id="sidebar-nav-tabs" class="grid grid-cols-4 gap-1 p-1 bg-slate-100 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider shrink-0">
           <button onclick="switchViewMode('coaches')" id="mode-btn-coaches" class="py-2 px-1 rounded-xl bg-slate-900 text-tigersGold font-bold cursor-pointer transition shadow-xs flex items-center justify-center gap-1">
-            <span>🎬</span> <span>Shifts</span>
+            <span>🎬</span> <span>Game Clips</span>
             <span id="clip-strip-count" class="text-[9px] px-1 py-0.2 rounded-full bg-slate-800 text-amber-300 font-mono font-bold">0</span>
           </button>
           <button onclick="switchViewMode('film_tray')" id="mode-btn-tray" class="py-2 px-1 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-white cursor-pointer transition flex items-center justify-center gap-1">
-            <span>⭐</span> <span>Tray</span>
+            <span>👨‍🏫</span> <span>Assign</span>
             <span id="tray-badge-count" class="text-[9px] px-1.5 py-0.2 rounded-full bg-amber-100 text-amber-900 font-mono font-bold">0</span>
           </button>
+          <button onclick="openPlayerHomeworkHub()" id="mode-btn-player" class="py-2 px-1 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-white cursor-pointer transition flex items-center justify-center gap-1">
+            <span>📚</span> <span id="player-tab-label">Homework</span>
+          </button>
           <button onclick="switchViewMode('breakouts')" id="mode-btn-breakouts" class="py-2 px-1 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-white cursor-pointer transition flex items-center justify-center gap-1">
-            <span>📊</span> <span>Team</span>
+            <span>📋</span> <span>Lines</span>
           </button>
-          <button onclick="switchViewMode('player_analytics')" id="mode-btn-player" class="py-2 px-1 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-white cursor-pointer transition flex items-center justify-center gap-1">
-            <span>👤</span> <span id="player-tab-label">Player</span>
-          </button>
-          <button onclick="openFeedbackModal()" id="mode-btn-feedback" class="py-2 px-1 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-white cursor-pointer transition flex items-center justify-center gap-1">
-            <span>💬</span> <span>Feedback</span>
-          </button>
+          <button onclick="openFeedbackModal()" id="mode-btn-feedback" class="hidden"></button>
         </div>
 
         <!-- ================= EMBEDDED PRE-GAME SCOUTING DOSSIER (ACTIVE ON UPCOMING GAME CLICK) ================= -->
@@ -6783,34 +6791,31 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
 
           </div>
 
-          <!-- Main Scrollable Area: SAVED TRAY CLIPS PINNED AT TOP + CURATED AI SHORTLIST BELOW -->
+          <!-- Main Scrollable Area: HOMEWORK TRACKER & Q&A + AI SHORTLIST FIRST + SAVED CLIPS -->
           <div class="flex-1 overflow-y-auto custom-scroll p-3 space-y-3">
 
-            <!-- 1. SAVED FOLDER CLIP LIST CONTAINER (PINNED AT TOP SO + TO TRAY IS IMMEDIATELY VISIBLE!) -->
-            <div class="p-3 rounded-2xl bg-white border-2 border-amber-400/80 shadow-xs space-y-2">
-              <div class="flex items-center justify-between px-0.5">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-sm">⭐</span>
-                  <span id="active-folder-title" class="font-display font-black text-xs uppercase text-slate-900">Saved Clips (This Game)</span>
-                  <span id="active-folder-count-badge" class="px-2 py-0.2 rounded-full bg-amber-400 text-slate-950 font-mono font-black text-[10px]">0</span>
+            <!-- 0. COACH HOMEWORK COMPLETION TRACKER & KID FOLLOW-UP QUESTIONS -->
+            <div id="coach-homework-tracker-card" class="p-3 rounded-2xl bg-slate-900 text-white border border-amber-400/50 shadow-sm space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm">📬</span>
+                  <div>
+                    <div class="font-display font-black text-xs uppercase tracking-wider text-tigersGold">Homework Watched &amp; Player Questions</div>
+                    <div id="coach-hw-summary-sub" class="text-[10px] text-slate-300">See who watched their clips and reply to follow-up questions</div>
+                  </div>
                 </div>
-                <button onclick="clearCurrentFolderClips()" title="Clear saved clips in this folder" class="text-[10px] text-slate-400 hover:text-rose-600 font-semibold cursor-pointer">
-                  Clear
-                </button>
+                <span id="coach-hw-stats-pill" class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono font-black text-[10px]">0 Assigned</span>
               </div>
-
-              <div id="tray-clips-list" class="space-y-2">
-                <!-- Dynamically populated saved clip cards -->
-              </div>
+              <div id="coach-homework-questions-feed" class="space-y-2 max-h-60 overflow-y-auto custom-scroll"></div>
             </div>
-            
-            <!-- 2. CURATED AI SHORTLIST (MAX 5 GOOD PLAYS + MAX 5 COACHING FIXES + GOALS/PP/PK) -->
-            <div id="ai-film-review-card" class="bg-gradient-to-br from-amber-500/10 via-slate-50 to-white rounded-2xl border border-slate-200 p-3 shadow-xs space-y-2.5">
+
+            <!-- 1. CURATED AI SHORTLIST (FIRST SO COACH FINDS BEST TEACHING CLIPS IMMEDIATELY!) -->
+            <div id="ai-film-review-card" class="bg-gradient-to-br from-amber-500/10 via-slate-50 to-white rounded-2xl border-2 border-amber-400/70 p-3 shadow-xs space-y-2.5">
               <div class="space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2">
-                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-tigersGold font-mono font-bold text-[10px] tracking-wider uppercase">AI Shortlist</span>
-                    <span class="font-display font-black text-xs text-slate-900 uppercase">Top Teaching Moments (Curated)</span>
+                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-tigersGold font-mono font-bold text-[10px] tracking-wider uppercase">Step 1 • AI Shortlist</span>
+                    <span class="font-display font-black text-xs text-slate-900 uppercase">Best Clips to Coach Kids On</span>
                   </div>
                 </div>
                 <div id="ai-filter-pills-row" class="flex flex-wrap items-center gap-1 text-[10px]">
@@ -6829,10 +6834,28 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
               </div>
 
               <div class="pt-1 flex items-center justify-between text-[10px] border-t border-amber-200/80">
-                <span class="text-slate-500 font-mono">Curated Top Moments (Max 5 Good • Max 5 Fixes)</span>
+                <span class="text-slate-500 font-mono">Click 📌 Assign on any clip to add Voice + Player Homework</span>
                 <button onclick="runLiveAiClipReview()" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold cursor-pointer transition border border-amber-300 flex items-center gap-1 shadow-2xs">
                   <span>↻</span> <span>Refresh</span>
                 </button>
+              </div>
+            </div>
+
+            <!-- 2. ASSIGNED & SAVED TRAY CLIPS -->
+            <div class="p-3 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2">
+              <div class="flex items-center justify-between px-0.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm">⭐</span>
+                  <span id="active-folder-title" class="font-display font-black text-xs uppercase text-slate-900">Assigned &amp; Saved Clips</span>
+                  <span id="active-folder-count-badge" class="px-2 py-0.2 rounded-full bg-amber-400 text-slate-950 font-mono font-black text-[10px]">0</span>
+                </div>
+                <button onclick="clearCurrentFolderClips()" title="Clear saved clips in this folder" class="text-[10px] text-slate-400 hover:text-rose-600 font-semibold cursor-pointer">
+                  Clear
+                </button>
+              </div>
+
+              <div id="tray-clips-list" class="space-y-2">
+                <!-- Dynamically populated saved clip cards -->
               </div>
             </div>
 
@@ -7343,6 +7366,15 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
           </div>
 
           
+          <!-- 1-Tap Jersey Number Selector (Pinned at Very Top so Kids & Parents Find Their Profile in 1 Tap!) -->
+          <div class="bg-slate-900 text-white p-3 rounded-2xl border border-slate-800 shadow-sm space-y-2">
+            <div class="flex items-center justify-between text-[10px]">
+              <span class="font-display font-black uppercase tracking-wider text-tigersGold">📚 Select Your Jersey # for Video Homework</span>
+              <span class="text-slate-400 font-mono">★ = Homework Assigned</span>
+            </div>
+            <div id="homework-quick-jersey-strip" class="flex flex-wrap gap-1"></div>
+          </div>
+
           <!-- Player Header Dossier Card -->
           <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
             <div class="flex items-center justify-between gap-2">
@@ -7366,7 +7398,33 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
                 </select>
               </div>
             </div>
+          </div>
 
+          <!-- #1 PRIORITY: Coach-Assigned Film Homework, Pre-Clip Audio & Follow-Up Questions -->
+          <div id="player-assigned-plays-section" class="bg-white p-3.5 rounded-2xl border-2 border-amber-400 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-base">📚</span>
+                <div>
+                  <h3 class="font-display font-black text-xs uppercase tracking-wider text-slate-900">Coach Video Homework &amp; Voice Feedback</h3>
+                  <div class="text-[10px] text-slate-500 font-medium">Listen to Coach's voice note, watch the clip, mark watched &amp; ask questions</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span id="player-assigned-badge-count" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-100 text-amber-900 border border-amber-300">0 Plays</span>
+                <button id="coach-assign-direct-btn" onclick="openAssignModalForCurrentPlayer()" class="px-2 py-0.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[10px] font-bold cursor-pointer transition shadow-2xs">
+                  + Assign Play
+                </button>
+              </div>
+            </div>
+            
+            <div id="player-assigned-plays-list" class="space-y-2.5">
+              <!-- Dynamically populated assigned plays -->
+            </div>
+          </div>
+
+          <!-- Secondary Player Tools (Shifts Reel & Passport) -->
+          <div id="coach-only-player-tools-card" class="bg-white p-3 rounded-2xl border border-slate-200 shadow-xs space-y-2.5">
             <!-- Quick Actions: Watch Shifts, Continuous Reel, Print PDF Dossier -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <button onclick="switchViewMode('coaches')" class="py-1.5 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs cursor-pointer transition flex items-center justify-center gap-1.5 shadow-xs">
@@ -7378,95 +7436,6 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
               <button onclick="printPlayerDossier(currentJersey)" title="Print or save 1-page player development card as PDF" class="py-1.5 px-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-bold text-xs cursor-pointer transition flex items-center justify-center gap-1.5 shadow-xs">
                 <span>📄</span> <span>Print / PDF Card</span>
               </button>
-            </div>
-
-            <!-- 1-Click Personalized "My Game Tape" Hero Banner -->
-            <div class="p-3 rounded-xl bg-gradient-to-r from-amber-500/10 via-amber-400/20 to-tigersGold/10 border-2 border-tigersGold/60 flex items-center justify-between gap-2 shadow-2xs">
-              <div class="flex items-center gap-2.5">
-                <span class="text-xl">🎬</span>
-                <div>
-                  <div class="font-display font-black text-xs uppercase tracking-wider text-slate-900" id="player-gametape-hero-title">
-                    Watch Player Game Tape
-                  </div>
-                  <div class="text-[10px] text-slate-600 font-medium" id="player-gametape-hero-subtitle">
-                    Continuous back-to-back shift playback • Skips stoppages &amp; intermissions
-                  </div>
-                </div>
-              </div>
-              <button onclick="startContinuousReel(currentJersey)" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-tigersGold font-black text-xs cursor-pointer transition shadow-sm flex items-center gap-1 shrink-0 active:scale-95">
-                <span>▶️</span> <span>Watch Tape</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Player Passport & Career Locker Card -->
-          <div class="bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 border border-indigo-500/40 rounded-2xl p-3.5 text-white shadow-md space-y-2.5">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="text-xl">🪪</span>
-                <div>
-                  <h3 class="font-display font-black text-xs uppercase tracking-wider text-amber-300">
-                    Player Passport &amp; Multi-Year Career Archive
-                  </h3>
-                  <div class="text-[10px] text-indigo-200 font-medium">
-                    Permanent video highlights, scout tape, and verified shift history
-                  </div>
-                </div>
-              </div>
-              <span id="player-passport-count-pill" class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono font-black text-[10px]">
-                0 Saved Plays
-              </span>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-              <button onclick="openPlayerPassportModal(currentJersey)" class="py-2 px-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs cursor-pointer transition shadow-xs flex items-center justify-center gap-1.5">
-                <span>📂</span> <span>Career Locker</span>
-              </button>
-              <button onclick="openPlayerHuddleModal(currentJersey)" class="py-2 px-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs cursor-pointer transition shadow-xs flex items-center justify-center gap-1.5 active:scale-95">
-                <span>👥</span> <span>1:1 Huddle</span>
-              </button>
-              <button onclick="openSocialReelModal()" class="py-2 px-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-bold text-xs cursor-pointer transition shadow-xs flex items-center justify-center gap-1.5 active:scale-95">
-                <span>📱</span> <span>9:16 Reel</span>
-              </button>
-              <button onclick="sendPlayerGameTapeSMS()" class="py-2 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer transition shadow-xs flex items-center justify-center gap-1.5 active:scale-95">
-                <span>💬</span> <span>SMS Tape</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- AI Telemetry Transparency Notice for Parents & Players -->
-          <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl px-3.5 py-2.5 text-[11px] text-amber-950 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="text-base shrink-0">ℹ️</span>
-              <span class="leading-relaxed">
-                <strong>Player Telemetry Notice:</strong> Ice time, shift bursts, and zone metrics are <strong>AI-generated estimates (~88% confidence)</strong> designed for video study and skill feedback, not official arena scorekeeper stats.
-              </span>
-            </div>
-            <button onclick="switchViewMode('feedback')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 text-amber-950 font-bold text-[10px] border border-amber-300 cursor-pointer shrink-0 transition flex items-center gap-1 shadow-2xs">
-              <span>💬</span> <span>Note a Shift Correction</span>
-            </button>
-          </div>
-
-          <!-- Coach-Assigned Film Homework & Recommended Plays Container -->
-          <div id="player-assigned-plays-section" class="bg-white p-3.5 rounded-2xl border border-amber-300 shadow-sm space-y-2.5">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="text-base">⭐</span>
-                <div>
-                  <h3 class="font-display font-black text-xs uppercase tracking-wider text-slate-900">Coach Recommended Plays &amp; Film Homework</h3>
-                  <div class="text-[10px] text-slate-500 font-medium">Personalized tactical review selected by the coaching staff</div>
-                </div>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <span id="player-assigned-badge-count" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-100 text-amber-900 border border-amber-300">0 Plays</span>
-                <button id="coach-assign-direct-btn" onclick="openAssignModalForCurrentPlayer()" class="px-2 py-0.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[10px] font-bold cursor-pointer transition shadow-2xs">
-                  + Assign Play
-                </button>
-              </div>
-            </div>
-            
-            <div id="player-assigned-plays-list" class="space-y-2">
-              <!-- Dynamically populated assigned plays -->
             </div>
           </div>
 
@@ -9118,11 +9087,24 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       if (streamSyncBar && !isCoach && !isAdmin) streamSyncBar.classList.add('hidden');
       if (railReviewBtn) railReviewBtn.classList.toggle('hidden', !isCoach && !isAdmin);
 
-      // Show player shift telemetry & raw shift list only in Coach/Admin Mode (hide in Parent View)
+      // Show player shift telemetry & Coach-only chrome only in Coach/Admin Mode (clean Parent View)
       const coachTelemetryWrap = document.getElementById('coach-player-telemetry-wrap');
       const coachShiftsWrap = document.getElementById('coach-player-shifts-wrap');
+      const headerPrepBtn = document.getElementById('header-review-prep-btn');
+      const modeBtnTray = document.getElementById('mode-btn-tray');
+      const floatingDraw = document.getElementById('floating-draw-btn');
+      const rotationBar = document.getElementById('live-roster-rotation-bar');
+      const syncClockBtn = document.getElementById('scoreboard-sync-btn');
+      const coachPlayerTools = document.getElementById('coach-only-player-tools-card');
       if (coachTelemetryWrap) coachTelemetryWrap.classList.toggle('hidden', !isCoach);
       if (coachShiftsWrap) coachShiftsWrap.classList.toggle('hidden', !isCoach);
+      if (headerPrepBtn) headerPrepBtn.classList.toggle('hidden', !isCoach);
+      if (modeBtnTray) modeBtnTray.classList.toggle('hidden', !isCoach);
+      if (floatingDraw) floatingDraw.classList.toggle('hidden', !isCoach);
+      if (rotationBar) rotationBar.classList.toggle('hidden', !isCoach);
+      if (syncClockBtn) syncClockBtn.classList.toggle('hidden', !isCoach);
+      if (coachPlayerTools) coachPlayerTools.classList.toggle('hidden', !isCoach);
+      if (typeof updateHomeworkHeaderBadges === 'function') updateHomeworkHeaderBadges();
 
       if (notify) {
         if (role === 'admin') {
@@ -45055,6 +45037,164 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       renderPlayerPositionalGuide(pInfo);
     }
 
+    // ================= TWO-WAY HOMEWORK WATCHED & Q&A ENGINE (CLOUD SYNCED) =================
+    function getHomeworkFeedbackStore() {
+      try {
+        const raw = localStorage.getItem('tigers_homework_feedback_v1');
+        const parsed = raw ? JSON.parse(raw) : {};
+        return {
+          watched: parsed.watched || {},
+          threads: parsed.threads || {}
+        };
+      } catch (e) {
+        return { watched: {}, threads: {} };
+      }
+    }
+
+    function saveHomeworkFeedbackStore(store) {
+      try {
+        localStorage.setItem('tigers_homework_feedback_v1', JSON.stringify(store));
+      } catch (e) {}
+      if (db) {
+        db.collection("tray").doc("homework_feedback").set({
+          watched: store.watched || {},
+          threads: store.threads || {},
+          updated_at: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true }).catch(() => {});
+      }
+      updateHomeworkHeaderBadges();
+    }
+
+    function isClipWatchedByPlayer(clipId, jerseyNum) {
+      const store = getHomeworkFeedbackStore();
+      if (store.watched?.[clipId]?.[String(jerseyNum)]?.watched) return true;
+      const legacy = getStudiedPlays();
+      return Boolean(legacy[clipId] && (!jerseyNum || String(jerseyNum) === String(currentJersey)));
+    }
+
+    function markHomeworkClipWatched(clipId, jerseyNum, forceVal) {
+      const pNum = String(jerseyNum || currentJersey || '23');
+      const store = getHomeworkFeedbackStore();
+      if (!store.watched[clipId]) store.watched[clipId] = {};
+      const cur = Boolean(store.watched[clipId][pNum]?.watched);
+      const next = (forceVal !== undefined) ? Boolean(forceVal) : !cur;
+      if (next) {
+        store.watched[clipId][pNum] = {
+          watched: true,
+          playerName: ROSTER_POSITIONS[pNum]?.name || `#${pNum}`,
+          at: new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
+        };
+      } else {
+        delete store.watched[clipId][pNum];
+      }
+      saveHomeworkFeedbackStore(store);
+      renderPlayerAssignedPlays(pNum, ROSTER_POSITIONS[pNum]);
+      renderHomeworkQuickJerseyStrip();
+      if (currentMode === 'film_tray') renderFilmTrayView();
+      if (forceVal === undefined) {
+        showToast(next ? `✅ Coach notified: #${pNum} watched this clip!` : "Marked as unwatched");
+      }
+    }
+
+    function submitHomeworkQuestionOrReply(clipId, role, targetJerseyNum) {
+      const inputId = role === 'coach' ? `coach-hw-reply-${clipId}` : `kid-hw-q-${clipId}`;
+      const inputEl = document.getElementById(inputId);
+      const text = inputEl?.value?.trim() || '';
+      if (!text) {
+        showToast("⚠️ Type a question or reply first.");
+        return;
+      }
+      const pNum = String(targetJerseyNum || currentJersey || '23');
+      const pName = ROSTER_POSITIONS[pNum]?.name || `Player #${pNum}`;
+      const store = getHomeworkFeedbackStore();
+      if (!Array.isArray(store.threads[clipId])) store.threads[clipId] = [];
+      store.threads[clipId].push({
+        id: 'msg_' + Date.now(),
+        playerNum: pNum,
+        playerName: pName,
+        role: role === 'coach' ? 'coach' : 'player',
+        text: text,
+        at: new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
+      });
+      if (inputEl) inputEl.value = '';
+      saveHomeworkFeedbackStore(store);
+      renderPlayerAssignedPlays(currentJersey, ROSTER_POSITIONS[currentJersey]);
+      if (currentMode === 'film_tray') renderFilmTrayView();
+      showToast(role === 'coach' ? "👨‍🏫 Reply sent to player!" : "💬 Question sent to Coach!");
+    }
+
+    function updateHomeworkHeaderBadges() {
+      const allClips = getCoachingTrayClips();
+      const store = getHomeworkFeedbackStore();
+      const myJersey = localStorage.getItem('tigers_my_jersey') || currentJersey || '';
+      let hwCount = 0;
+      if (myJersey && ROSTER_POSITIONS[myJersey]) {
+        hwCount = allClips.filter(c => clipAssignedPlayersList(c).includes(String(myJersey)) && !isClipWatchedByPlayer(c.id, myJersey)).length;
+      } else {
+        hwCount = allClips.filter(c => clipAssignedPlayersList(c).length > 0).length;
+      }
+      const hwBadge = document.getElementById('header-homework-badge');
+      if (hwBadge) {
+        hwBadge.innerText = String(hwCount);
+        hwBadge.classList.toggle('hidden', hwCount === 0);
+      }
+
+      // Count unanswered player questions for Coach badge
+      let unanswered = 0;
+      Object.values(store.threads || {}).forEach(list => {
+        if (Array.isArray(list) && list.length > 0 && list[list.length - 1].role === 'player') {
+          unanswered++;
+        }
+      });
+      const qBadge = document.getElementById('header-coach-q-badge');
+      if (qBadge) {
+        qBadge.innerText = `${unanswered} Q`;
+        qBadge.classList.toggle('hidden', unanswered === 0);
+      }
+    }
+
+    function openPlayerHomeworkHub(optJersey) {
+      if (typeof exitLiveBroadcastModeCleanup === 'function') exitLiveBroadcastModeCleanup();
+      const workspaceGrid = document.getElementById('workspace-grid');
+      const tournamentWebpage = document.getElementById('tournament-webpage-view');
+      const rosterWebpage = document.getElementById('roster-webpage-view');
+      const unifiedMatchBar = document.getElementById('unified-match-bar');
+      if (tournamentWebpage) tournamentWebpage.classList.add('hidden');
+      if (rosterWebpage) rosterWebpage.classList.add('hidden');
+      if (unifiedMatchBar) unifiedMatchBar.classList.remove('hidden');
+      if (workspaceGrid) workspaceGrid.classList.remove('hidden');
+      if (typeof setLayoutMode === 'function') setLayoutMode('split');
+
+      let targetJ = optJersey || localStorage.getItem('tigers_my_jersey') || currentJersey || '23';
+      if (!ROSTER_POSITIONS[String(targetJ)]) targetJ = '23';
+      localStorage.setItem('tigers_my_jersey', String(targetJ));
+      if (typeof selectPlayer === 'function') selectPlayer(String(targetJ), true);
+      if (typeof switchViewMode === 'function') switchViewMode('player_analytics');
+      if (!isFlyoutPinned && typeof toggleAppSidebar === 'function') toggleAppSidebar(false);
+      renderHomeworkQuickJerseyStrip();
+    }
+
+    function renderHomeworkQuickJerseyStrip() {
+      const strip = document.getElementById('homework-quick-jersey-strip');
+      if (!strip) return;
+      const allClips = getCoachingTrayClips();
+      const sorted = Object.entries(ROSTER_POSITIONS).sort((a, b) => Number(a[0]) - Number(b[0]));
+      strip.innerHTML = sorted.map(([num, p]) => {
+        const assignedClips = allClips.filter(c => clipAssignedPlayersList(c).includes(String(num)));
+        const unwatched = assignedClips.filter(c => !isClipWatchedByPlayer(c.id, num)).length;
+        const isCur = String(currentJersey) === String(num);
+        const cls = isCur
+          ? 'bg-tigersGold text-slate-950 border-tigersGold font-black ring-2 ring-amber-300'
+          : (unwatched > 0
+              ? 'bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border-amber-400 font-bold'
+              : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700 font-semibold');
+        return `<button type="button" onclick="localStorage.setItem('tigers_my_jersey','${num}'); selectPlayer('${num}', true); renderHomeworkQuickJerseyStrip();" class="px-2 py-1 rounded-lg border text-[10px] font-mono cursor-pointer transition flex items-center gap-0.5 ${cls}" title="#${num} ${escapeHtml(p.name)}">
+          <span>#${num}</span>
+          ${assignedClips.length > 0 ? `<span class="text-[9px] ${isCur ? 'text-slate-900' : 'text-amber-300'}">★${assignedClips.length}</span>` : ''}
+        </button>`;
+      }).join('');
+    }
+
     function getStudiedPlays() {
       try {
         return JSON.parse(localStorage.getItem('studied_plays') || '{}');
@@ -45064,20 +45204,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
     }
 
     function togglePlayStudied(clipId) {
-      const studied = getStudiedPlays();
-      studied[clipId] = !studied[clipId];
-      try {
-        localStorage.setItem('studied_plays', JSON.stringify(studied));
-      } catch (e) {}
-      if (db) {
-        db.collection("tray").doc("studied_status").set({
-          studied: studied,
-          updated_at: firebase.firestore.FieldValue.serverTimestamp()
-        }, { merge: true }).catch(() => {});
-      }
-      renderPlayerAssignedPlays(currentJersey, ROSTER_POSITIONS[currentJersey]);
-      if (currentMode === 'film_tray') renderFilmTrayView();
-      showToast(studied[clipId] ? "✅ Play marked as studied!" : "Marked as unstudied");
+      markHomeworkClipWatched(clipId, currentJersey);
     }
 
     function openAssignModalForCurrentPlayer() {
@@ -45152,6 +45279,17 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
 
       const startVideoClipNow = () => {
         playClip(st, en, noteText, c.shift_id || null);
+        // Auto-record that this player watched the clip once playback completes!
+        const clipLenMs = Math.min(45000, Math.max(4000, (en - st) * 1000));
+        const activeJ = String(currentJersey || localStorage.getItem('tigers_my_jersey') || '');
+        if (activeJ && clipAssignedPlayersList(c).includes(activeJ)) {
+          setTimeout(() => {
+            if (!isClipWatchedByPlayer(c.id, activeJ)) {
+              markHomeworkClipWatched(c.id, activeJ, true);
+              showToast(`✅ Marked watched for #${activeJ}! Ask Coach a question below if needed.`);
+            }
+          }, clipLenMs);
+        }
       };
 
       const hasAudioRef = Boolean(c.audio_note_id || (c.shift_id && typeof getCoachVoiceNote === 'function' && getCoachVoiceNote(c.shift_id)));
@@ -45227,9 +45365,12 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
 
       if (coachBtn) coachBtn.classList.toggle('hidden', !isCoach);
 
+      renderHomeworkQuickJerseyStrip();
+      updateHomeworkHeaderBadges();
+
       const allClips = getCoachingTrayClips();
       const assigned = allClips.filter(c => clipAssignedPlayersList(c).includes(String(numStr)));
-      const studiedMap = getStudiedPlays();
+      const hwStore = getHomeworkFeedbackStore();
 
       if (badgeCount) {
         badgeCount.innerText = `${assigned.length} Play${assigned.length !== 1 ? 's' : ''}`;
@@ -45238,13 +45379,13 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       if (assigned.length === 0) {
         listEl.innerHTML = `
           <div class="p-3 bg-slate-50 rounded-xl border border-dashed border-slate-300 text-center space-y-1.5">
-            <div class="text-[11px] text-slate-600 font-medium">No personalized review plays currently flagged for #${numStr} ${pInfo?.name || ''}.</div>
+            <div class="text-[11px] text-slate-600 font-medium">No video homework clips currently assigned for #${numStr} ${pInfo?.name || ''}.</div>
             ${isCoach ? `
               <button onclick="openAssignModalForCurrentPlayer()" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[10px] font-black cursor-pointer transition shadow-2xs inline-flex items-center gap-1">
-                <span>➕</span> <span>Flag a Play for #${numStr}</span>
+                <span>➕</span> <span>Assign a Clip for #${numStr}</span>
               </button>
             ` : `
-              <div class="text-[10px] text-slate-400">Coaches flag key teaching plays here for home video review.</div>
+              <div class="text-[10px] text-slate-400">Tap another jersey # above if checking a teammate, or check back after Coach posts game review!</div>
             `}
           </div>
         `;
@@ -45252,7 +45393,9 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       }
 
       listEl.innerHTML = assigned.map(c => {
-        const isStudied = Boolean(studiedMap[c.id]);
+        const isStudied = isClipWatchedByPlayer(c.id, numStr);
+        const watchedMeta = hwStore.watched?.[c.id]?.[String(numStr)];
+        const thread = Array.isArray(hwStore.threads?.[c.id]) ? hwStore.threads[c.id] : [];
         const typeBadge = c.type === 'good_play'
           ? `<span class="px-2 py-0.5 rounded text-[9px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">🟢 Good Play (Praise)</span>`
           : (c.type === 'coaching_fix'
@@ -45262,17 +45405,23 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         const noteText = c.coach_notes ? escapeHtml(c.coach_notes) : "Watch this sequence closely to observe on-ice positioning and stick awareness.";
         const hasAudio = Boolean(c.audio_note_id || (c.shift_id && typeof getCoachVoiceNote === 'function' && getCoachVoiceNote(c.shift_id)));
 
+        const threadHtml = thread.map(m => m.role === 'coach'
+          ? `<div class="p-2 rounded-lg bg-slate-900 text-white text-[11px]"><strong class="text-tigersGold text-[10px]">👨‍🏫 Coach Reply:</strong> ${escapeHtml(m.text)} <span class="text-[9px] text-slate-400 ml-1">${escapeHtml(m.at || '')}</span></div>`
+          : `<div class="p-2 rounded-lg bg-sky-50 border border-sky-200 text-slate-800 text-[11px]"><strong class="text-sky-900 text-[10px]">💬 #${escapeHtml(m.playerNum)} ${escapeHtml((m.playerName || '').split(' ')[0])}:</strong> ${escapeHtml(m.text)} <span class="text-[9px] text-slate-400 ml-1">${escapeHtml(m.at || '')}</span></div>`
+        ).join('');
+
         return `
-          <div class="p-3 rounded-xl border transition space-y-2 ${isStudied ? 'bg-emerald-50/40 border-emerald-300/80' : 'bg-white border-slate-200 hover:border-amber-400 shadow-2xs'}">
+          <div class="p-3 rounded-xl border transition space-y-2 ${isStudied ? 'bg-emerald-50/40 border-emerald-300/80' : 'bg-white border-amber-300 hover:border-amber-500 shadow-xs'}">
             <div class="flex items-center justify-between gap-1 flex-wrap">
               <div class="flex items-center gap-1.5 flex-wrap">
+                ${c.shift_id ? `<span class="px-1.5 py-0.5 rounded bg-slate-900 text-tigersGold font-mono font-black text-[9px]">SHIFT #${c.shift_id}</span>` : ''}
                 <span class="font-bold text-xs text-slate-900">${escapeHtml(c.title || 'Assigned Play')}</span>
                 <span class="text-[10px] font-mono text-slate-500 font-semibold">${formatMinSec(c.start_seconds)} - ${formatMinSec(c.end_seconds)}</span>
                 ${c.game_title ? `<span class="px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 font-mono text-[9px]">🎬 ${escapeHtml(String(c.game_title).substring(0, 28))}</span>` : ''}
               </div>
               <div class="flex items-center gap-1">
                 ${typeBadge}
-                ${isStudied ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-600 text-white flex items-center gap-0.5"><span>✓</span> <span>Reviewed</span></span>` : ''}
+                ${isStudied ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-600 text-white flex items-center gap-0.5" title="${escapeHtml(watchedMeta?.at || '')}"><span>✓</span> <span>Watched</span></span>` : `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-100 text-amber-900 border border-amber-300">⏳ Homework Due</span>`}
               </div>
             </div>
 
@@ -45284,20 +45433,20 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
             </div>
 
             <div class="flex items-center justify-between pt-1 flex-wrap gap-1.5">
-              <div class="flex items-center gap-1.5">
-                <button onclick="watchAssignedHomeworkClip('${c.id}')" class="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-tigersGold text-xs font-bold cursor-pointer transition shadow-xs flex items-center gap-1.5">
-                  <span>▶️</span> <span>Watch Clip</span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button onclick="watchAssignedHomeworkClip('${c.id}')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-tigersGold text-xs font-black cursor-pointer transition shadow-xs flex items-center gap-1.5">
+                  <span>▶️</span> <span>${hasAudio ? 'Play Coach Voice → Video' : 'Watch Clip'}</span>
                 </button>
                 ${hasAudio ? `
-                  <button onclick="playClipAudioNote('${c.audio_note_id || ''}', '${c.shift_id || ''}', event)" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer transition shadow-xs flex items-center gap-1">
-                    <span>🔊</span> <span>Coach Audio${c.audio_duration_sec ? ' (' + c.audio_duration_sec + 's)' : ''}</span>
+                  <button onclick="playClipAudioNote('${c.audio_note_id || ''}', '${c.shift_id || ''}', event)" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer transition shadow-xs flex items-center gap-1">
+                    <span>🔊</span> <span>Voice Only${c.audio_duration_sec ? ' (' + c.audio_duration_sec + 's)' : ''}</span>
                   </button>
                 ` : ''}
               </div>
               
               <div class="flex items-center gap-1.5">
-                <button onclick="togglePlayStudied('${c.id}')" class="px-2.5 py-1 rounded-lg border text-[10px] font-bold cursor-pointer transition flex items-center gap-1 ${isStudied ? 'bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border-emerald-300' : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300'}">
-                  <span>${isStudied ? '✓' : '○'}</span> <span>${isStudied ? 'Studied' : 'Mark as Studied'}</span>
+                <button onclick="markHomeworkClipWatched('${c.id}', '${numStr}')" class="px-2.5 py-1 rounded-lg border text-[10px] font-bold cursor-pointer transition flex items-center gap-1 ${isStudied ? 'bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border-emerald-300' : 'bg-amber-400 hover:bg-amber-300 text-slate-950 border-amber-500'}">
+                  <span>${isStudied ? '✓' : '✅'}</span> <span>${isStudied ? 'Coach Notified (Watched)' : 'I Watched This'}</span>
                 </button>
                 ${isCoach ? `
                   <button onclick="openEditTrayClipModal('${c.id}')" title="Edit notes, players, or audio" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-700 font-bold text-[10px] cursor-pointer">
@@ -45307,6 +45456,17 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
                     🗑️
                   </button>
                 ` : ''}
+              </div>
+            </div>
+
+            <!-- Follow-Up Q&A Thread Between Kid & Coach -->
+            <div class="pt-2 border-t border-slate-200/80 space-y-1.5">
+              ${threadHtml}
+              <div class="flex items-center gap-1.5">
+                <input type="text" id="kid-hw-q-${c.id}" onkeydown="if(event.key==='Enter') submitHomeworkQuestionOrReply('${c.id}', 'player', '${numStr}')" placeholder="💬 Ask Coach a follow-up question about this clip..." class="flex-1 bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1 text-[11px] text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500" />
+                <button type="button" onclick="submitHomeworkQuestionOrReply('${c.id}', 'player', '${numStr}')" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-[10px] cursor-pointer transition shrink-0">
+                  Ask Coach
+                </button>
               </div>
             </div>
           </div>
@@ -45943,6 +46103,24 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         db.collection("tray").doc("studied_status").onSnapshot((doc) => {
           if (doc && doc.exists && doc.data()?.studied) {
             try { localStorage.setItem('studied_plays', JSON.stringify(doc.data().studied)); } catch(e) {}
+            if (currentMode === 'player_analytics') renderPlayerAnalyticsDossier(currentJersey);
+            if (currentMode === 'film_tray') renderFilmTrayView();
+          }
+        }, () => {});
+      } catch(e) {}
+
+      // 1b. Two-Way Homework Watched & Q&A Listener (Coach <-> Player real-time sync)
+      try {
+        db.collection("tray").doc("homework_feedback").onSnapshot((doc) => {
+          if (doc && doc.exists) {
+            const d = doc.data() || {};
+            try {
+              localStorage.setItem('tigers_homework_feedback_v1', JSON.stringify({
+                watched: d.watched || {},
+                threads: d.threads || {}
+              }));
+            } catch (e) {}
+            updateHomeworkHeaderBadges();
             if (currentMode === 'player_analytics') renderPlayerAnalyticsDossier(currentJersey);
             if (currentMode === 'film_tray') renderFilmTrayView();
           }
@@ -47256,8 +47434,79 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       }).join('');
     }
 
+    function renderCoachHomeworkTracker(scopedClips) {
+      const feedEl = document.getElementById('coach-homework-questions-feed');
+      const pillEl = document.getElementById('coach-hw-stats-pill');
+      const subEl = document.getElementById('coach-hw-summary-sub');
+      if (!feedEl) return;
+
+      const assignedClips = (scopedClips || []).filter(c => clipAssignedPlayersList(c).length > 0);
+      const hwStore = getHomeworkFeedbackStore();
+
+      let totalAssignSlots = 0;
+      let totalWatchedSlots = 0;
+      const questionCards = [];
+
+      assignedClips.forEach(c => {
+        const players = clipAssignedPlayersList(c);
+        players.forEach(num => {
+          totalAssignSlots++;
+          if (isClipWatchedByPlayer(c.id, num)) totalWatchedSlots++;
+        });
+        const thread = Array.isArray(hwStore.threads?.[c.id]) ? hwStore.threads[c.id] : [];
+        if (thread.length > 0) {
+          questionCards.push({ clip: c, thread });
+        }
+      });
+
+      if (pillEl) {
+        pillEl.innerText = totalAssignSlots > 0 ? `✅ ${totalWatchedSlots}/${totalAssignSlots} Watched` : '0 Assigned';
+      }
+      if (subEl) {
+        subEl.innerText = questionCards.length > 0
+          ? `💬 ${questionCards.length} clip thread${questionCards.length > 1 ? 's' : ''} with player questions`
+          : (totalAssignSlots > 0 ? 'Players are notified — status updates live as they watch' : 'Click 📌 Assign on any AI clip below to send homework');
+      }
+
+      if (assignedClips.length === 0) {
+        feedEl.innerHTML = `<div class="text-[11px] text-slate-400">No clips assigned yet for this view. Pick an AI clip below and tap <strong class="text-amber-300">📌 Assign</strong>.</div>`;
+        return;
+      }
+
+      const statusRows = assignedClips.map(c => {
+        const badges = clipAssignedPlayersList(c).map(num => {
+          const watched = isClipWatchedByPlayer(c.id, num);
+          const firstName = (ROSTER_POSITIONS[num]?.name || '').split(' ')[0];
+          return `<span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-bold ${watched ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-slate-800 text-amber-300 border border-slate-700'}">${watched ? '✓' : '⏳'} #${num} ${escapeHtml(firstName)}</span>`;
+        }).join(' ');
+        const thread = Array.isArray(hwStore.threads?.[c.id]) ? hwStore.threads[c.id] : [];
+        const threadHtml = thread.map(m => m.role === 'coach'
+          ? `<div class="text-[11px] text-emerald-300 pl-2 border-l-2 border-emerald-400"><strong>Coach:</strong> ${escapeHtml(m.text)}</div>`
+          : `<div class="text-[11px] text-sky-200 pl-2 border-l-2 border-sky-400"><strong>💬 #${escapeHtml(m.playerNum)} ${escapeHtml((m.playerName || '').split(' ')[0])}:</strong> ${escapeHtml(m.text)}</div>`
+        ).join('');
+        return `
+          <div class="p-2 rounded-xl bg-slate-800/90 border border-slate-700 space-y-1.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="font-bold text-[11px] text-white cursor-pointer hover:text-amber-300" onclick="playSavedTrayClip('${c.id}')">▶️ ${escapeHtml(c.title)}</span>
+              <div class="flex flex-wrap gap-1">${badges}</div>
+            </div>
+            ${threadHtml ? `<div class="space-y-1 pt-1">${threadHtml}</div>` : ''}
+            ${thread.length > 0 ? `
+              <div class="flex items-center gap-1.5 pt-1">
+                <input type="text" id="coach-hw-reply-${c.id}" onkeydown="if(event.key==='Enter') submitHomeworkQuestionOrReply('${c.id}', 'coach', '${thread[thread.length - 1]?.playerNum || ''}')" placeholder="Reply to player question..." class="flex-1 bg-slate-900 border border-slate-600 rounded-lg px-2 py-1 text-[11px] text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+                <button type="button" onclick="submitHomeworkQuestionOrReply('${c.id}', 'coach', '${thread[thread.length - 1]?.playerNum || ''}')" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[10px] cursor-pointer">Reply</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      feedEl.innerHTML = statusRows;
+    }
+
     function renderFilmTrayView() {
       updateTrayBadges();
+      updateHomeworkHeaderBadges();
       const folderPillsEl = document.getElementById('tray-folder-pills');
       const clipsListEl = document.getElementById('tray-clips-list');
       const folderTitleEl = document.getElementById('active-folder-title');
@@ -47299,7 +47548,8 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         }).join('');
       }
 
-      // Render AI Suggested Clips section (automatically filtered by the active button!)
+      // Render Homework Completion Tracker & AI Suggested Clips section
+      renderCoachHomeworkTracker(allClips);
       renderAiSuggestedClips();
 
       // Render Clips in current folder
@@ -47331,12 +47581,12 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
                   : `<span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase bg-amber-100 text-amber-900 border border-amber-300">💡 Teaching</span>`)));
 
           const assignedPlayers = clipAssignedPlayersList(c);
-          const studiedMap = getStudiedPlays();
-          const isStudied = Boolean(studiedMap[c.id]);
           const assignedPills = assignedPlayers.map(num => {
             const pName = ROSTER_POSITIONS[num]?.name?.split(' ')[0] || '';
-            return `<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-900 border border-emerald-300 font-mono font-bold text-[9px]">👤 #${num} ${escapeHtml(pName)}</span>`;
+            const watched = isClipWatchedByPlayer(c.id, num);
+            return `<span class="px-1.5 py-0.5 rounded ${watched ? 'bg-emerald-100 text-emerald-950 border-emerald-400' : 'bg-amber-50 text-amber-900 border-amber-300'} border font-mono font-bold text-[9px]" title="${watched ? 'Watched by player' : 'Waiting for player to watch'}">${watched ? '✅' : '⏳'} #${num} ${escapeHtml(pName)}</span>`;
           }).join('');
+          const qCount = (getHomeworkFeedbackStore().threads?.[c.id] || []).length;
 
           return `
             <div class="p-3 rounded-2xl bg-white border border-slate-200 hover:border-tigersGold transition shadow-xs space-y-2 group">
@@ -47347,7 +47597,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
                   ${typeBadge}
                   <span class="text-[11px] font-mono text-slate-500 font-semibold">${formatMinSec(c.start_seconds)} - ${formatMinSec(c.end_seconds)} (${c.duration || Math.max(1, (c.end_seconds || 0) - (c.start_seconds || 0))}s)</span>
                   ${assignedPills}
-                  ${isStudied ? `<span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white font-bold text-[9px]">✓ Reviewed</span>` : ''}
+                  ${qCount > 0 ? `<span class="px-1.5 py-0.5 rounded bg-sky-600 text-white font-bold text-[9px]">💬 ${qCount} Q&amp;A</span>` : ''}
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
                   ${c.audio_note_id ? `<button onclick="playClipAudioNote('${c.audio_note_id}', '${c.shift_id || ''}', event)" class="px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-[10px] cursor-pointer transition flex items-center gap-1"><span>🔊</span> <span>${c.audio_duration_sec ? c.audio_duration_sec + 's' : 'Audio'}</span></button>` : ''}
