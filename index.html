@@ -4831,6 +4831,20 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
 
     </header>
 
+    <!-- IN-APP NEW HOMEWORK NOTIFICATION BANNER (Auto-appears when unwatched clips are waiting!) -->
+    <div id="new-homework-banner" class="hidden w-full bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 border-y border-amber-400 px-3 py-2 text-xs text-white flex flex-wrap items-center justify-between gap-2 shadow-md">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono font-black text-[10px] uppercase shrink-0">🔔 New Homework</span>
+        <span id="new-homework-banner-text" class="font-semibold text-amber-100 truncate">Coach posted new video homework clips with voice feedback!</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="openPlayerHomeworkHub()" class="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px] cursor-pointer transition shadow-xs">
+          ▶️ Open Homework Now
+        </button>
+        <button type="button" onclick="dismissHomeworkBannerSession()" class="text-slate-400 hover:text-white px-1.5 text-sm cursor-pointer" title="Dismiss">✕</button>
+      </div>
+    </div>
+
     <!-- ================= ZAPIER SAAS BODY SHELL (RAIL + FLYOUT + VIEWPORT) ================= -->
     <div id="app-shell-container" class="flex flex-row w-full min-h-[calc(100vh-56px)] items-stretch overflow-hidden relative">
 
@@ -6804,7 +6818,12 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
                     <div id="coach-hw-summary-sub" class="text-[10px] text-slate-300">See who watched their clips and reply to follow-up questions</div>
                   </div>
                 </div>
-                <span id="coach-hw-stats-pill" class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono font-black text-[10px]">0 Assigned</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="emailSubscribedParentsNow()" title="Send email notification with web link to subscribed parents of assigned players" class="px-2.5 py-0.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-[10px] cursor-pointer transition">
+                    📧 Email Parents
+                  </button>
+                  <span id="coach-hw-stats-pill" class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono font-black text-[10px]">0 Assigned</span>
+                </div>
               </div>
               <div id="coach-homework-questions-feed" class="space-y-2 max-h-60 overflow-y-auto custom-scroll"></div>
             </div>
@@ -7420,6 +7439,23 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
             
             <div id="player-assigned-plays-list" class="space-y-2.5">
               <!-- Dynamically populated assigned plays -->
+            </div>
+
+            <!-- Parent Email Alert Sign-Up Per Player (#) -->
+            <div class="p-2.5 rounded-xl bg-slate-900 text-white border border-slate-700 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="text-[11px] font-bold text-amber-300 flex items-center gap-1.5">
+                  <span>📧</span>
+                  <span id="parent-email-sub-label">Email Alert When Coach Adds Homework for #23</span>
+                </div>
+                <span id="parent-email-sub-status" class="text-[10px] font-mono text-emerald-300"></span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <input type="email" id="parent-homework-email-input" onkeydown="if(event.key==='Enter') subscribeParentHomeworkEmail()" placeholder="Enter parent or player email to receive web link alerts..." class="flex-1 bg-slate-800 border border-slate-600 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+                <button type="button" onclick="subscribeParentHomeworkEmail()" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px] cursor-pointer transition shrink-0">
+                  🔔 Notify Me
+                </button>
+              </div>
             </div>
           </div>
 
@@ -9338,6 +9374,14 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
                 }
               }, 400);
             }
+          }
+          const hwParam = urlParams.get('homework') || urlParams.get('player');
+          if (hwParam) {
+            setTimeout(() => {
+              if (typeof openPlayerHomeworkHub === 'function') {
+                openPlayerHomeworkHub(ROSTER_POSITIONS[String(hwParam)] ? String(hwParam) : undefined);
+              }
+            }, 450);
           }
         } catch(e){}
 
@@ -45151,6 +45195,136 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         qBadge.innerText = `${unanswered} Q`;
         qBadge.classList.toggle('hidden', unanswered === 0);
       }
+      renderNewHomeworkBanner();
+      updateParentEmailSubUI();
+    }
+
+    function dismissHomeworkBannerSession() {
+      try { sessionStorage.setItem('tigers_hw_banner_dismissed', '1'); } catch (e) {}
+      const banner = document.getElementById('new-homework-banner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function renderNewHomeworkBanner() {
+      const banner = document.getElementById('new-homework-banner');
+      const txtEl = document.getElementById('new-homework-banner-text');
+      if (!banner || !txtEl) return;
+      try {
+        if (sessionStorage.getItem('tigers_hw_banner_dismissed') === '1') {
+          banner.classList.add('hidden');
+          return;
+        }
+      } catch (e) {}
+
+      const allClips = getCoachingTrayClips();
+      const myJersey = localStorage.getItem('tigers_my_jersey') || '';
+      if (myJersey && ROSTER_POSITIONS[myJersey]) {
+        const unwatched = allClips.filter(c => clipAssignedPlayersList(c).includes(String(myJersey)) && !isClipWatchedByPlayer(c.id, myJersey));
+        if (unwatched.length > 0) {
+          txtEl.innerText = `New video homework added for #${myJersey} ${ROSTER_POSITIONS[myJersey].name}! (${unwatched.length} unwatched clip${unwatched.length > 1 ? 's' : ''})`;
+          banner.classList.remove('hidden');
+          return;
+        }
+      } else {
+        const jerseysWithDue = Object.keys(ROSTER_POSITIONS).filter(num =>
+          allClips.some(c => clipAssignedPlayersList(c).includes(String(num)) && !isClipWatchedByPlayer(c.id, num))
+        );
+        if (jerseysWithDue.length > 0) {
+          txtEl.innerText = `New Coach video homework is ready for #${jerseysWithDue.slice(0, 6).join(', #')}${jerseysWithDue.length > 6 ? '...' : ''} — click to watch!`;
+          banner.classList.remove('hidden');
+          return;
+        }
+      }
+      banner.classList.add('hidden');
+    }
+
+    function updateParentEmailSubUI() {
+      const pNum = String(currentJersey || localStorage.getItem('tigers_my_jersey') || '23');
+      const pName = ROSTER_POSITIONS[pNum]?.name || `Player #${pNum}`;
+      const lbl = document.getElementById('parent-email-sub-label');
+      const statusEl = document.getElementById('parent-email-sub-status');
+      const inputEl = document.getElementById('parent-homework-email-input');
+      if (lbl) lbl.innerText = `Email Alert When Coach Adds Homework for #${pNum} ${pName.split(' ')[0]}`;
+      try {
+        const savedMap = JSON.parse(localStorage.getItem('tigers_parent_email_subs') || '{}');
+        const savedEmail = savedMap[pNum] || '';
+        if (statusEl) statusEl.innerText = savedEmail ? `✓ Subscribed: ${savedEmail}` : '';
+        if (inputEl && savedEmail && !inputEl.value) inputEl.value = savedEmail;
+      } catch (e) {}
+    }
+
+    async function subscribeParentHomeworkEmail() {
+      const pNum = String(currentJersey || localStorage.getItem('tigers_my_jersey') || '23');
+      const pName = ROSTER_POSITIONS[pNum]?.name || `Player #${pNum}`;
+      const inputEl = document.getElementById('parent-homework-email-input');
+      const email = (inputEl?.value || '').trim().toLowerCase();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast("⚠️ Please enter a valid email address.");
+        return;
+      }
+      try {
+        const savedMap = JSON.parse(localStorage.getItem('tigers_parent_email_subs') || '{}');
+        savedMap[pNum] = email;
+        localStorage.setItem('tigers_parent_email_subs', JSON.stringify(savedMap));
+        localStorage.setItem('tigers_my_jersey', pNum);
+      } catch (e) {}
+
+      if (db) {
+        try {
+          await db.collection("homework_subscribers").doc(pNum).set({
+            jersey: pNum,
+            playerName: pName,
+            emails: firebase.firestore.FieldValue.arrayUnion(email),
+            updated_at: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+        } catch (err) {
+          console.log("Email subscription sync notice:", err);
+        }
+      }
+      updateParentEmailSubUI();
+      showToast(`🔔 Subscribed ${email} for #${pNum} ${pName} homework alerts!`);
+    }
+
+    async function emailSubscribedParentsNow() {
+      const allClips = getCoachingTrayClips();
+      const gId = currentGame ? (currentGame.id || currentGame.youtube_video_id || '') : '';
+      const activeClips = (trayScopeCurrentGameOnly && gId) ? allClips.filter(c => c.game_id === gId) : allClips;
+      const assignedSet = new Set();
+      activeClips.forEach(c => clipAssignedPlayersList(c).forEach(n => assignedSet.add(String(n))));
+
+      if (assignedSet.size === 0) {
+        showToast("⚠️ Assign at least one clip to a player first.");
+        return;
+      }
+
+      const bccEmails = new Set();
+      if (db) {
+        try {
+          const snap = await db.collection("homework_subscribers").get();
+          snap.forEach(doc => {
+            const d = doc.data() || {};
+            if (assignedSet.has(String(doc.id)) && Array.isArray(d.emails)) {
+              d.emails.forEach(em => { if (em) bccEmails.add(em); });
+            }
+          });
+        } catch (e) {}
+      }
+
+      const portalUrl = `${window.location.origin}${window.location.pathname}?homework=1`;
+      const jerseyList = Array.from(assignedSet).sort((a, b) => Number(a) - Number(b)).map(n => `#${n}`).join(', ');
+      const subject = encodeURIComponent(`🐯 New Tigers Video Homework Posted (${currentGame?.title || 'Game Review'})`);
+      const body = encodeURIComponent(
+        `Hi Tigers Families,\n\n` +
+        `Coach has posted new personalized video homework clips (with voice feedback) for ${jerseyList}.\n\n` +
+        `Watch on your computer, iPad, or browser here:\n${portalUrl}\n\n` +
+        `1. Select your player's jersey number\n` +
+        `2. Tap "Play Coach Voice -> Video"\n` +
+        `3. Tap "I Watched This" or ask Coach any follow-up questions right below the clip!\n\n` +
+        `Go Tigers!`
+      );
+      const bccParam = bccEmails.size > 0 ? `?bcc=${encodeURIComponent(Array.from(bccEmails).join(','))}&` : `?`;
+      window.location.href = `mailto:${bccParam}subject=${subject}&body=${body}`;
+      showToast(bccEmails.size > 0 ? `📧 Opening email to ${bccEmails.size} subscribed parent(s)!` : `📧 Opening email draft with Homework web link!`);
     }
 
     function openPlayerHomeworkHub(optJersey) {

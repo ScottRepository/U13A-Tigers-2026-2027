@@ -1,36 +1,18 @@
-# Free SMS-to-Email Lineup Bridge (Zero Twilio, Zero New Email)
+# Free Automation Bridge: Parent Homework Emails + Coach Texted Lines ($0)
 
-This lets the coach text game lines directly from his phone's normal SMS/Messages app and automatically loads them into **both** the web portal and the AI video analyzer (`auto_sync.py`) for **$0**.
+This single Google Apps Script runs in your existing Google account for **$0** and handles **both**:
+1. **Automatic Parent Homework Email Alerts:** Whenever Coach assigns a new clip to a player (`#3`–`#98`), any parent/player who entered their email on that player's Homework card automatically receives a clean email with a **`▶️ Watch Homework on Web Portal`** button (`?homework=1`).
+2. **SMS-to-Email Pre-Game Lineup Importer:** Coach texts `yourgmail+lines@gmail.com` with lines (`L1: 7 9 11 ...`) and they sync straight into Firestore.
 
-## 1. No New Email Required (`+lines` Gmail Alias)
-Gmail ignores everything after a `+`, so if your email is `yourname@gmail.com`, anything sent to **`yourname+lines@gmail.com`** lands right in your normal inbox and can be matched cleanly.
+## 2-Minute Setup (`script.google.com`)
+1. Open **https://script.google.com** → **New Project**.
+2. Paste the contents of [`scripts/apps_script_lines_bridge.gs`](apps_script_lines_bridge.gs).
+3. Click **Triggers (clock icon on left)** → **Add Trigger**:
+   - Choose function to run: **`runAllFiveMinuteTasks`**
+   - Event source: **Time-driven** → **Minutes timer** → **Every 5 minutes**
+   - Save and approve Gmail + external URL permissions once.
 
-## 2. 2-Minute Setup in Google Apps Script
-1. Open **https://script.google.com** (signed into your existing Google account) → **New Project**.
-2. Copy and paste the contents of [`scripts/apps_script_lines_bridge.gs`](apps_script_lines_bridge.gs).
-3. *(Optional Pre-Game Reminder)* Set `COACH_SMS_EMAIL` to the coach's Canadian carrier SMS gateway:
-   - **Bell / Virgin**: `<10digit>@txt.bell.ca` / `@vmobile.ca`
-   - **Rogers**: `<10digit>@pcs.rogers.com`
-   - **Telus / Koodo**: `<10digit>@msg.telus.com` / `@msg.koodomobile.com`
-   - **Fido**: `<10digit>@fido.ca`
-   And set `REPLY_TO_ALIAS` to `yourname+lines@gmail.com`.
-4. Click **Triggers (clock icon)** → **Add Trigger**:
-   - Function: `syncTextedLinesToFirestore`
-   - Event source: **Time-driven** → **Minutes timer** → **Every 5 minutes**.
-   - Approve Gmail + external URL permissions once.
-
-## 3. What the Coach Texts
-He just texts `yourname+lines@gmail.com` (or replies to your reminder) with either **numbers or names**:
-```text
-L1: 7 9 11
-L2: 23 18 88
-L3: 14 19 27
-D1: 21 28
-D2: 4 12
-G: 98
-```
-
-## 4. What Happens Automatically
-1. Apps Script parses the text and writes it to Cloud Firestore (`lineups/{gameId}`).
-2. The web portal ([index.html](../index.html)) pulls it automatically when opening the game and infers missing linemates on shifts.
-3. The AI video pipeline ([auto_sync.py](../auto_sync.py)) pulls those exact `verified_lines` + `scratches` from Firestore before analyzing the YouTube film.
+## Built-In Web Fallback (Works Immediately Without Setup)
+Even before enabling the 5-minute trigger above:
+- Parents see an **In-App `🔔 New Homework` Banner** at the top of the portal whenever unwatched clips are waiting.
+- Inside **Assign Clips → Homework Watched & Player Questions**, Coach can click **`📧 Email Parents`** at any time to open a pre-filled BCC email to all subscribed parents of tonight's assigned players with the web link.

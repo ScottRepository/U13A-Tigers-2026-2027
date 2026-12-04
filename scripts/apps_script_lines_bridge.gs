@@ -1,23 +1,20 @@
 /**
- * Aurora Tigers U13A — 100% Free SMS-to-Email Lineup Bridge (Google Apps Script)
+ * Aurora Tigers U13A — 100% Free Automation Bridge (Google Apps Script)
  * -----------------------------------------------------------------------------
- * Uses your EXISTING Gmail account (with "+lines" alias, e.g. yourname+lines@gmail.com)
- * so you don't need to create a new email or pay for Twilio.
+ * 1) SMS-to-Email Lineup Importer (coach texts lines -> Cloud Firestore)
+ * 2) Automatic Parent Homework Email Notifier (new homework -> HTML email + web link!)
  *
  * Setup: https://script.google.com -> New Project -> Paste this file.
- * Add a Time-driven trigger for `syncTextedLinesToFirestore` every 5 minutes.
+ * Add a Time-driven trigger for `runAllFiveMinuteTasks` every 5 minutes.
  */
 
 const CONFIG = {
-  // Use your existing Gmail with "+lines" (e.g. "to:scott+lines@gmail.com")
   GMAIL_SEARCH_QUERY: 'is:unread (to:+lines OR subject:"Tigers Lines" OR subject:"Game Lines")',
   FIREBASE_PROJECT_ID: 'aurora-tigers-u13a',
+  PORTAL_WEB_URL: 'https://scottrepository.github.io/U13A-Tigers-2026-2027/',
   GAMES_LIBRARY_RAW_URL: 'https://raw.githubusercontent.com/ScottRepository/U13A-Tigers-2026-2027/main/games_library.json',
   GAMESHEET_RAW_URL: 'https://raw.githubusercontent.com/ScottRepository/U13A-Tigers-2026-2027/main/gamesheet_league_data.json',
-  // Optional: Coach's carrier SMS gateway email for pre-game reminders ($0 free)
-  // Rogers: @pcs.rogers.com | Bell: @txt.bell.ca | Telus: @msg.telus.com | Fido: @fido.ca | Koodo: @msg.koodomobile.com
   COACH_SMS_EMAIL: '',
-  // Optional: Reply-To alias so coach's SMS reply routes straight back to +lines
   REPLY_TO_ALIAS: ''
 };
 
@@ -30,15 +27,115 @@ const ROSTER = {
   '97': 'Hudson Millar', '98': 'Hudson Barfitt'
 };
 
+/**
+ * Single 5-minute trigger entry point: syncs texted lines AND emails parents on new homework!
+ */
+function runAllFiveMinuteTasks() {
+  syncTextedLinesToFirestore();
+  sendNewHomeworkEmailAlerts();
+}
+
+/**
+ * Automatically emails subscribed parents whenever Coach assigns a new homework clip to their player (#).
+ */
+function sendNewHomeworkEmailAlerts() {
+  const baseUrl = 'https://firestore.googleapis.com/v1/projects/' + CONFIG.FIREBASE_PROJECT_ID + '/databases/(default)/documents';
+  let trayClips = [];
+  try {
+    const trayResp = UrlFetchApp.fetch(baseUrl + '/tray/shared_coaching_tray', { muteHttpExceptions: true });
+    if (trayResp.getResponseCode() !== 200) return;
+    const trayDoc = JSON.parse(trayResp.getContentText());
+    trayClips = fromFirestoreValue(trayDoc.fields && trayDoc.fields.clips) || [];
+  } catch (e) {
+    return;
+  }
+  if (!trayClips.length) return;
+
+  // Fetch subscribed parent emails per jersey #
+  const subsByJersey = {};
+  try {
+    const subResp = UrlFetchApp.fetch(baseUrl + '/homework_subscribers', { muteHttpExceptions: true });
+    if (subResp.getResponseCode() === 200) {
+      const subData = JSON.parse(subResp.getContentText());
+      (subData.documents || []).forEach(doc => {
+        const jersey = doc.name.split('/').pop();
+        const emails = fromFirestoreValue(doc.fields && doc.fields.emails) || [];
+        if (emails.length) subsByJersey[String(jersey)] = emails;
+      });
+    }
+  } catch (e) {}
+
+  // Track already-notified clipId_jersey pairs in ScriptProperties so parents never get duplicate emails
+  const props = PropertiesService.getScriptProperties();
+  let sentMap = {};
+  try {
+    sentMap = JSON.parse(props.getProperty('SENT_HW_ALERTS_V1') || '{}');
+  } catch (e) {
+    sentMap = {};
+  }
+
+  // Group newly assigned clips by jersey #
+  const pendingByJersey = {};
+  trayClips.forEach(clip => {
+    const players = Array.isArray(clip.assigned_players) && clip.assigned_players.length
+      ? clip.assigned_players.map(String)
+      : (clip.assigned_player && clip.assigned_player !== 'none' ? [String(clip.assigned_player)] : []);
+    players.forEach(num => {
+      const key = clip.id + '_' + num;
+      if (sentMap[key]) return;
+      if (!subsByJersey[num] || !subsByJersey[num].length) return;
+      if (!pendingByJersey[num]) pendingByJersey[num] = [];
+      pendingByJersey[num].push({ clip: clip, key: key });
+    });
+  });
+
+  let updated = false;
+  Object.keys(pendingByJersey).forEach(num => {
+    const items = pendingByJersey[num];
+    const emails = subsByJersey[num] || [];
+    const pName = ROSTER[num] || ('Player #' + num);
+    const webLink = CONFIG.PORTAL_WEB_URL + '?homework=1';
+
+    const clipLinesHtml = items.map(it => {
+      const c = it.clip;
+      const note = c.coach_notes ? ('<br><em style="color:#475569;">Coach Note: "' + c.coach_notes + '"</em>') : '';
+      const audioTag = c.audio_note_id ? ' 🔊 <strong>(Includes Coach Voice Note)</strong>' : '';
+      return '<li style="margin-bottom:8px;"><strong>' + (c.title || 'Game Clip') + '</strong> (' + (c.game_title || 'Match Film') + ')' + audioTag + note + '</li>';
+    }).join('');
+
+    const htmlBody =
+      '<div style="font-family:Arial,sans-serif;max-width:560px;padding:20px;border:1px solid #e2e8f0;border-radius:12px;">' +
+      '<h2 style="margin-top:0;color:#0f172a;">🐯 New Tigers Video Homework for #' + num + ' ' + pName + '</h2>' +
+      '<p style="color:#334155;font-size:14px;">Coach just posted ' + items.length + ' new video review clip' + (items.length > 1 ? 's' : '') + ' for <strong>#' + num + ' ' + pName + '</strong>:</p>' +
+      '<ul style="color:#1e293b;font-size:14px;padding-left:20px;">' + clipLinesHtml + '</ul>' +
+      '<p style="margin:22px 0;">' +
+      '<a href="' + webLink + '" style="background:#FDBB30;color:#0f172a;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:8px;display:inline-block;">▶️ Watch Homework on Web Portal</a>' +
+      '</p>' +
+      '<p style="color:#64748b;font-size:12px;">Tip: Select #' + num + ' at the top of the Homework tab, tap <strong>Play Coach Voice → Video</strong>, and click <strong>I Watched This</strong> (or ask Coach a follow-up question right under the clip!).</p>' +
+      '</div>';
+
+    emails.forEach(email => {
+      GmailApp.sendEmail(email, '🐯 New Tigers Video Homework for #' + num + ' ' + pName, 'Watch new video homework here: ' + webLink, {
+        htmlBody: htmlBody,
+        name: 'Aurora Tigers U13A Video Hub'
+      });
+    });
+
+    items.forEach(it => { sentMap[it.key] = true; });
+    updated = true;
+  });
+
+  if (updated) {
+    props.setProperty('SENT_HW_ALERTS_V1', JSON.stringify(sentMap));
+  }
+}
+
 function syncTextedLinesToFirestore() {
   const threads = GmailApp.search(CONFIG.GMAIL_SEARCH_QUERY, 0, 10);
   if (!threads.length) return;
 
   const targetGame = getTargetGameInfo();
-  if (!targetGame || !targetGame.id) {
-    Logger.log('No target game found.');
-    return;
-  }
+  if (!targetGame || !targetGame.id) return;
 
   threads.forEach(thread => {
     const messages = thread.getMessages();
@@ -48,17 +145,13 @@ function syncTextedLinesToFirestore() {
 
     if (parsed.matchedAny) {
       writeLineupToFirestore(targetGame.id, targetGame.title, parsed.lineup, parsed.dressed);
-      Logger.log('Saved texted lines for ' + targetGame.id + ': ' + JSON.stringify(parsed.lineup));
       thread.markRead();
     }
   });
 }
 
 function sendPreGameLineupReminder() {
-  if (!CONFIG.COACH_SMS_EMAIL) {
-    Logger.log('Set CONFIG.COACH_SMS_EMAIL first (e.g. 9055551234@txt.bell.ca).');
-    return;
-  }
+  if (!CONFIG.COACH_SMS_EMAIL) return;
   const nextGame = getNextScheduledGameInfo();
   if (!nextGame) return;
 
@@ -93,7 +186,7 @@ function parseLinesText(rawText) {
       if (ROSTER[tok]) { out.push(tok); return; }
       const lower = tok.toLowerCase();
       for (const [num, name] of Object.entries(ROSTER)) {
-        if (lower.length >= 3 && name.toLowerCase().startsWith(lower)) {
+        if (lower.length >= 3 && name.toLowerCase().split(/\s+/).some(p => p.startsWith(lower))) {
           out.push(num);
           break;
         }
@@ -156,6 +249,23 @@ function getNextScheduledGameInfo() {
   } catch (e) {
     return null;
   }
+}
+
+function fromFirestoreValue(val) {
+  if (!val || typeof val !== 'object') return null;
+  if ('stringValue' in val) return val.stringValue;
+  if ('integerValue' in val) return Number(val.integerValue);
+  if ('doubleValue' in val) return Number(val.doubleValue);
+  if ('booleanValue' in val) return Boolean(val.booleanValue);
+  if ('nullValue' in val) return null;
+  if ('arrayValue' in val) return ((val.arrayValue && val.arrayValue.values) || []).map(fromFirestoreValue);
+  if ('mapValue' in val) {
+    const out = {};
+    const fields = (val.mapValue && val.mapValue.fields) || {};
+    Object.keys(fields).forEach(k => { out[k] = fromFirestoreValue(fields[k]); });
+    return out;
+  }
+  return null;
 }
 
 function toFirestoreValue(val) {
