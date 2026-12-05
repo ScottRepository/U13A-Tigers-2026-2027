@@ -5477,11 +5477,6 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
               </div>
             </div>
 
-            <!-- Floating Quick Telestration Button -->
-            <button id="floating-draw-btn" onclick="toggleTelestratorMode()" title="Freeze Video & Draw Tactical Telestration (Once Sport-style)" class="absolute bottom-3 left-3 z-30 bg-slate-900/90 hover:bg-slate-900 text-tigersGold border border-tigersGold/60 px-2.5 py-1 rounded-xl text-[11px] font-bold flex items-center gap-1.5 shadow-lg cursor-pointer transition transform hover:scale-105 active:scale-95">
-              <span>✏️</span> <span>Telestrate</span>
-            </button>
-
             <!-- Live Viewer Presence Pill (Bottom-Right of Stage) -->
             <div class="absolute bottom-3 right-3 z-30">
               <button type="button" id="live-viewers-pill" onclick="toggleLiveViewersPopover()" title="See who is watching right now" class="hidden bg-slate-950/90 hover:bg-slate-900 text-white border border-emerald-400/50 px-2.5 py-1 rounded-xl text-[11px] font-bold flex items-center gap-1.5 shadow-lg cursor-pointer transition">
@@ -5524,6 +5519,9 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
               <span id="v-special-teams" class="hidden px-1.5 py-0.5 rounded text-[9px] font-black uppercase bg-amber-500/20 text-amber-300 border border-amber-400/50">PP 1:45</span>
             </div>
             <div class="flex items-center gap-1.5">
+              <button id="floating-draw-btn" onclick="toggleTelestratorMode()" title="Freeze Video &amp; Draw Tactical Telestration" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-tigersGold border border-tigersGold/50 font-sans font-black text-[9px] uppercase cursor-pointer transition flex items-center gap-1">
+                <span>✏️</span> <span>Telestrate</span>
+              </button>
               <button id="scoreboard-sync-btn" onclick="openMasterScoreboardSyncModal()" title="Sync Clock & Score with Arena Wall Scoreboard" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/40 font-sans font-black text-[9px] uppercase cursor-pointer transition flex items-center gap-1">
                 <span>⏱️</span> <span>Sync Clock</span>
               </button>
