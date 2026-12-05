@@ -287,17 +287,23 @@ def fetch_teamsnap_events(ical_url: str) -> List[Dict[str, Any]]:
     if not ical_url:
         return []
     try:
-        raw = http_get_text(ical_url, timeout=10)
+        full_url = ical_url.replace("/filter/games/", "/")
+        raw = http_get_text(full_url, timeout=10)
         if not raw:
             return []
+        raw = re.sub(r"\r?\n[ \t]", "", raw)
         events = []
+        schedule_export = []
         for rev in raw.split("BEGIN:VEVENT")[1:]:
             ev: Dict[str, Any] = {}
+            uid = ""
             for line in rev.splitlines():
                 if line.startswith("SUMMARY:"):
                     ev["summary"] = line.replace("SUMMARY:", "").replace("\\,", ",").strip()
                 elif line.startswith("LOCATION:"):
                     ev["location"] = line.replace("LOCATION:", "").replace("\\,", ",").strip()
+                elif line.startswith("UID:"):
+                    uid = line.replace("UID:", "").strip()
                 elif line.startswith("DTSTART"):
                     m = re.search(r":(\d{8})(?:T(\d{4}))?", line)
                     if m:
@@ -306,9 +312,59 @@ def fetch_teamsnap_events(ical_url: str) -> List[Dict[str, Any]]:
                             hh, mm = int(m.group(2)[:2]), int(m.group(2)[2:4])
                             ampm = "PM" if hh >= 12 else "AM"
                             hh12 = hh % 12 or 12
-                            ev["time_str"] = f"{hh12}:{mm:02d} {ampm}"
+                            ev["time_str"] = f"{hh12}:{mm:02d} {ampm} EST"
             if "summary" in ev and "date_str" in ev:
                 events.append(ev)
+                try:
+                    dt = datetime.strptime(ev["date_str"], "%Y%m%d")
+                    date_iso = dt.strftime("%Y-%m-%d")
+                    date_disp = dt.strftime("%A, %b %-d, %Y")
+                except Exception:
+                    date_iso = ev["date_str"]
+                    date_disp = date_iso
+                summary = ev["summary"]
+                low = summary.lower()
+                is_game = (" vs " in low or " at " in low or "u13a-" in low) and "practice" not in low
+                is_tourn = "tournament" in low or "can/am" in low or "canam" in low
+                ev_type = "tournament" if is_tourn else ("league" if is_game else "practice")
+                opp = ""
+                is_home = True
+                if is_game:
+                    if " vs " in low:
+                        opp = re.split(r"\s+vs\s+", summary, flags=re.I)[-1].strip()
+                        is_home = True
+                    elif " at " in low:
+                        opp = re.split(r"\s+at\s+", summary, flags=re.I)[-1].strip()
+                        is_home = False
+                gs_m = re.search(r"(U13A-[A-Z]+-\d+)", summary, re.I)
+                gs_code = gs_m.group(1).upper() if gs_m else ""
+                loc = ev.get("location", "")
+                arena = loc.split(",")[0].strip() if loc else "Aurora Community Centre"
+                from urllib.parse import quote
+                clean_uid = re.sub(r"[^a-zA-Z0-9]", "_", uid or (date_iso + summary))[:40]
+                schedule_export.append({
+                    "id": f"ts_{clean_uid}",
+                    "eventType": ev_type,
+                    "division": "U13A",
+                    "title": summary,
+                    "opponent": opp,
+                    "date": date_disp,
+                    "dateIso": date_iso,
+                    "time": ev.get("time_str", "TBD"),
+                    "arena": arena,
+                    "mapsUrl": f"https://maps.google.com/?q={quote(loc or arena)}",
+                    "source": "TeamSnap Master",
+                    "isHome": is_home,
+                    "isTournament": is_tourn,
+                    "gameSheetCode": gs_code,
+                })
+
+        if schedule_export:
+            schedule_export.sort(key=lambda x: (x["dateIso"], x["time"]))
+            ts_path = ROOT_DIR / "teamsnap_schedule.json"
+            with open(ts_path, "w", encoding="utf-8") as f:
+                json.dump({"updated_at": datetime.utcnow().isoformat() + "Z", "events": schedule_export}, f, indent=2, ensure_ascii=False)
+            logger.info(f"[TeamSnap] Exported {len(schedule_export)} events (games + practices) to teamsnap_schedule.json")
         return events
     except Exception as e:
         logger.warning(f"[TeamSnap] iCal notice: {e}")
