@@ -15,33 +15,96 @@
       "gameSheetCode": "U13A-RS-015",
       "gameSheetUrl": "https://gamesheetstats.com/seasons/15490/teams/534275/schedule",
       "record": {
-        "gp": 13,
-        "w": 11,
+        "gp": 14,
+        "w": 12,
         "l": 1,
         "t": 1,
-        "pts": 23,
-        "winPct": ".846"
+        "pts": 25,
+        "winPct": ".857"
       },
       "stats": {
-        "gf": 62,
+        "gf": 67,
         "ga": 18,
-        "diff": "+44",
-        "gpg": "4.77",
-        "gapg": "1.38",
-        "pim": 44,
-        "pimPg": "3.4"
+        "diff": "+49",
+        "gpg": "4.79",
+        "gapg": "1.29",
+        "pim": 46,
+        "pimPg": "3.3"
       },
       "specialTeams": {
-        "ppPct": "30.8%",
-        "ppGoals": 12,
-        "ppOpps": 39,
+        "ppPct": "30.2%",
+        "ppGoals": 13,
+        "ppOpps": 43,
         "ppGpg": "0.86",
-        "pkPct": "77.3%",
+        "pkPct": "78.3%",
         "shGoals": 1,
         "shAllowed": 0,
         "tendency": "Lethal 35.3% power play and perfect 100.0% penalty kill. Dangerous transition rush with high slot support."
       },
       "last5Games": [
+        {
+          "gameId": 3212147,
+          "gameCode": "U13A-RS-017",
+          "date": "Dec 4, 2026",
+          "location": "Trisan Centre (Trisan Centre)",
+          "opp": "King Rebellion",
+          "vsAt": "@",
+          "score": "5-0",
+          "result": "W",
+          "gf": 5,
+          "ga": 0,
+          "ppGoals": 1,
+          "ppOpps": 4,
+          "pkGoalsAllowed": 0,
+          "pkOpps": 1,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 2,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "09:17",
+              "team": "self",
+              "teamName": "Caledon Hawks 13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "05:32",
+              "team": "self",
+              "teamName": "Caledon Hawks 13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "04:50",
+              "team": "self",
+              "teamName": "Caledon Hawks 13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "11:49",
+              "team": "self",
+              "teamName": "Caledon Hawks 13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "00:33",
+              "team": "self",
+              "teamName": "Caledon Hawks 13 A",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Away GameSheet regular season box score"
+        },
         {
           "gameId": 3206263,
           "gameCode": "U13A-RS-005",
@@ -341,61 +404,6 @@
           ],
           "penaltyLog": [],
           "notes": "Away GameSheet regular season box score"
-        },
-        {
-          "gameId": 3166642,
-          "gameCode": "U13A-RS-018",
-          "date": "Nov 14, 2026",
-          "location": "Caledon East (1)",
-          "opp": "Markham Waxers",
-          "vsAt": "vs",
-          "score": "4-0",
-          "result": "W",
-          "gf": 4,
-          "ga": 0,
-          "ppGoals": 1,
-          "ppOpps": 3,
-          "pkGoalsAllowed": 0,
-          "pkOpps": 2,
-          "shotsFor": 0,
-          "shotsAgainst": 0,
-          "pim": 4,
-          "goalLog": [
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "14:19",
-              "team": "self",
-              "teamName": "Caledon Hawks 13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "12:11",
-              "team": "self",
-              "teamName": "Caledon Hawks 13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "08:17",
-              "team": "self",
-              "teamName": "Caledon Hawks 13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "02:01",
-              "team": "self",
-              "teamName": "Caledon Hawks 13 A",
-              "scorer": ""
-            }
-          ],
-          "penaltyLog": [],
-          "notes": "Home GameSheet regular season box score"
         }
       ],
       "dangerPlayers": [
@@ -6946,5 +6954,5 @@
       ]
     }
   },
-  "lastSynced": "2026-12-04T23:29:53.589669Z"
+  "lastSynced": "2026-12-05T04:43:29.947930Z"
 }
