@@ -1298,15 +1298,21 @@ def download_hd_video(youtube_url: str, local_video: Path) -> bool:
         "bestvideo[height=720]+bestaudio/"
         "bestvideo[height>=720][height<=1080]+bestaudio/"
         "best[height>=720][height<=1080]/"
-        "best[height<=1080]/best"
+        "best[height<=1080]/best[ext=mp4]/bestvideo+bestaudio/best"
     )
 
-    attempts = [True, False] if COOKIE_FILE.exists() else [False]
-    for use_cookies in attempts:
+    attempts = [
+        (True, hd_format, None),
+        (True, "best[ext=mp4]/bestvideo+bestaudio/best/bv*+ba/b", {"youtube": {"player_client": ["web_safari", "tv", "web"]}}),
+        (False, hd_format, {"youtube": {"player_client": ["ios", "web", "tv"]}}),
+    ] if COOKIE_FILE.exists() else [
+        (False, hd_format, {"youtube": {"player_client": ["ios", "web", "tv"]}}),
+    ]
+    for use_cookies, fmt_str, extra_args in attempts:
         if local_video.exists():
             local_video.unlink(missing_ok=True)
         dl_opts: Dict[str, Any] = {
-            "format": hd_format,
+            "format": fmt_str,
             "merge_output_format": "mp4",
             "outtmpl": str(local_video),
             "quiet": False,
@@ -1316,8 +1322,8 @@ def download_hd_video(youtube_url: str, local_video: Path) -> bool:
         }
         if use_cookies and COOKIE_FILE.exists():
             dl_opts["cookiefile"] = str(COOKIE_FILE)
-        else:
-            dl_opts["extractor_args"] = {"youtube": {"player_client": ["ios", "web", "tv"]}}
+        if extra_args:
+            dl_opts["extractor_args"] = extra_args
 
         try:
             logger.info(f"⬇️ Downloading HD (1080p/720p) stream ({youtube_url}, cookies={use_cookies})...")
