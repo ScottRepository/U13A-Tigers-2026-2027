@@ -5274,28 +5274,35 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         </div>
       </div>
 
-      <!-- 2-Column Content: Next 5 Games (+ Practices) on Left | Scouting & Previous Matchup Analysis on Right -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <div class="lg:col-span-5 space-y-3">
-          <div class="flex items-center justify-between px-1">
-            <span id="schedule-page-list-heading" class="text-xs font-display font-black uppercase tracking-wider text-slate-800">Next 5 Upcoming Games</span>
+      <!-- SECTION 1: NEXT 5 UPCOMING GAMES (5 HORIZONTAL BLOCKS + EXPANDABLE REST OF SEASON) -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1 flex-wrap gap-2">
+          <span id="schedule-page-list-heading" class="text-xs font-display font-black uppercase tracking-wider text-slate-800">1. Next 5 Upcoming Games</span>
+          <div class="flex items-center gap-2">
             <span id="schedule-page-count-pill" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-mono font-bold text-[10px]">0 Events</span>
+            <div id="schedule-page-expand-wrap" class="hidden">
+              <button type="button" id="schedule-page-expand-btn" onclick="toggleScheduleShowAll()" class="px-3 py-1 rounded-lg bg-white hover:bg-amber-50 border border-slate-300 hover:border-amber-400 text-slate-800 font-bold text-[11px] cursor-pointer transition shadow-2xs">
+                Show Rest of Season ▾
+              </button>
+            </div>
           </div>
-          <div id="schedule-page-events-list" class="space-y-2.5">
-            <!-- Dynamically populated -->
-          </div>
-          <div id="schedule-page-expand-wrap" class="hidden pt-1">
-            <button type="button" id="schedule-page-expand-btn" onclick="toggleScheduleShowAll()" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-amber-50 border border-slate-300 hover:border-amber-400 text-slate-800 font-bold text-xs cursor-pointer transition shadow-2xs">
-              Show Rest of Season ▾
-            </button>
+        </div>
+        <div id="schedule-page-events-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <!-- Dynamically populated 5 horizontal game cards -->
+        </div>
+      </div>
+
+      <!-- SECTIONS 2, 3 & 4: PREVIEW + LAST TIME WE PLAYED THEM (LEFT) | MONTHLY CALENDAR (RIGHT) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div id="schedule-page-detail-pane" class="lg:col-span-7 space-y-4">
+          <div class="p-8 rounded-2xl bg-white border border-slate-200 text-center text-xs text-slate-500">
+            Select a game or practice to view arena directions, scouting, and past matchup analysis.
           </div>
         </div>
 
-        <div id="schedule-page-detail-pane" class="lg:col-span-7 space-y-4">
-          <div class="p-8 rounded-2xl bg-white border border-slate-200 text-center text-xs text-slate-500">
-            Select a game or practice on the left to view arena directions, scouting, and past matchup analysis.
-          </div>
-        </div>
+        <aside id="schedule-mini-calendar-card" class="lg:col-span-5 bg-white border-2 border-amber-400 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
+          <!-- Dynamically populated monthly calendar -->
+        </aside>
       </div>
     </section>
 
@@ -68519,6 +68526,143 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
     window.schedulePageFilter = 'all';
     window.schedulePageShowAll = false;
     window.schedulePageSelectedId = null;
+    window.scheduleCalendarMonth = null; // 'YYYY-MM'
+
+    function shiftScheduleCalendarMonth(delta) {
+      const base = window.scheduleCalendarMonth || ((typeof getLocalIsoDateStr === 'function') ? getLocalIsoDateStr().slice(0, 7) : '2026-12');
+      const [yStr, mStr] = base.split('-');
+      const d = new Date(parseInt(yStr, 10), parseInt(mStr, 10) - 1 + delta, 1);
+      window.scheduleCalendarMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      renderScheduleMiniCalendar();
+    }
+
+    function selectScheduleDateFromCalendar(isoDate) {
+      const rawUpcoming = (typeof SCHEDULE_UPCOMING_MATCHUPS !== 'undefined') ? SCHEDULE_UPCOMING_MATCHUPS : [];
+      const match = rawUpcoming.find(m => m.dateIso === isoDate);
+      if (match) {
+        window.schedulePageSelectedId = match.id;
+        renderSchedulePage();
+      }
+    }
+
+    function renderScheduleMiniCalendar() {
+      const calCard = document.getElementById('schedule-mini-calendar-card');
+      if (!calCard) return;
+
+      const todayStr = (typeof getLocalIsoDateStr === 'function') ? getLocalIsoDateStr() : new Date().toISOString().slice(0, 10);
+      const rawUpcoming = (typeof SCHEDULE_UPCOMING_MATCHUPS !== 'undefined') ? SCHEDULE_UPCOMING_MATCHUPS : [];
+
+      if (!window.scheduleCalendarMonth) {
+        const nextEv = rawUpcoming.find(m => !m.dateIso || m.dateIso >= todayStr);
+        window.scheduleCalendarMonth = (nextEv?.dateIso || todayStr).slice(0, 7);
+      }
+
+      const [yrStr, moStr] = window.scheduleCalendarMonth.split('-');
+      const year = parseInt(yrStr, 10);
+      const monthIdx = parseInt(moStr, 10) - 1;
+      const firstDay = new Date(year, monthIdx, 1);
+      const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+      const startDow = firstDay.getDay(); // 0=Sun
+      const monthTitle = firstDay.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+      // Map events by dateIso in this month
+      const byDate = {};
+      const monthEvents = [];
+      rawUpcoming.forEach(ev => {
+        if (!ev.dateIso || !ev.dateIso.startsWith(window.scheduleCalendarMonth)) return;
+        if (!byDate[ev.dateIso]) byDate[ev.dateIso] = [];
+        byDate[ev.dateIso].push(ev);
+        monthEvents.push(ev);
+      });
+      monthEvents.sort((a, b) => String(a.dateIso).localeCompare(String(b.dateIso)));
+
+      const dayHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+        .map(d => `<div class="text-[10px] font-mono font-bold text-slate-400 text-center py-1">${d}</div>`)
+        .join('');
+
+      let cellsHtml = '';
+      for (let i = 0; i < startDow; i++) {
+        cellsHtml += `<div class="h-10 rounded-lg bg-slate-50/40"></div>`;
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${year}-${String(monthIdx + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const evs = byDate[iso] || [];
+        const hasPractice = evs.some(e => e.eventType === 'practice' || e.eventType === 'dryland');
+        const hasTourn = evs.some(e => e.isTournament || e.eventType === 'tournament');
+        const hasGame = evs.some(e => e.eventType !== 'practice' && e.eventType !== 'dryland' && !e.isTournament);
+        const isToday = iso === todayStr;
+        const isSelectedDay = evs.some(e => e.id === window.schedulePageSelectedId);
+
+        let cellCls = 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100';
+        if (hasTourn) cellCls = 'bg-purple-50 border-purple-300 text-purple-950 font-bold hover:bg-purple-100 cursor-pointer';
+        else if (hasGame) cellCls = 'bg-amber-50 border-amber-300 text-amber-950 font-bold hover:bg-amber-100 cursor-pointer';
+        else if (hasPractice) cellCls = 'bg-emerald-50 border-emerald-300 text-emerald-950 font-bold hover:bg-emerald-100 cursor-pointer';
+
+        const ringCls = isSelectedDay ? 'ring-2 ring-slate-900' : (isToday ? 'ring-2 ring-amber-400' : '');
+        const dots = [
+          hasGame ? `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>` : '',
+          hasPractice ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>` : '',
+          hasTourn ? `<span class="w-1.5 h-1.5 rounded-full bg-purple-600"></span>` : ''
+        ].join('');
+
+        cellsHtml += `
+          <button type="button" ${evs.length ? `onclick="selectScheduleDateFromCalendar('${iso}')"` : 'disabled'} class="h-10 rounded-lg border ${cellCls} ${ringCls} flex flex-col items-center justify-center gap-0.5 transition">
+            <span class="text-[11px] font-mono leading-none">${day}</span>
+            <div class="flex items-center gap-0.5 h-1.5">${dots}</div>
+          </button>
+        `;
+      }
+
+      const monthSummaryHtml = monthEvents.length > 0
+        ? monthEvents.map(ev => {
+            const isPrac = ev.eventType === 'practice' || ev.eventType === 'dryland';
+            const dotCls = isPrac ? 'bg-emerald-500' : (ev.isTournament ? 'bg-purple-600' : 'bg-amber-500');
+            const label = isPrac ? 'Practice' : (ev.opponent ? `vs ${ev.opponent}` : ev.title);
+            const activeCls = ev.id === window.schedulePageSelectedId ? 'bg-amber-50 border-amber-400' : 'bg-slate-50 border-slate-200 hover:border-amber-300';
+            return `
+              <button type="button" onclick="window.schedulePageSelectedId='${escapeHtml(ev.id)}'; renderSchedulePage();" class="w-full text-left px-2.5 py-1.5 rounded-lg border ${activeCls} flex items-center justify-between gap-2 text-[11px] cursor-pointer transition">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2 h-2 rounded-full shrink-0 ${dotCls}"></span>
+                  <span class="font-mono font-bold text-slate-600 shrink-0">${escapeHtml((ev.dateIso || '').slice(5))}</span>
+                  <span class="font-bold text-slate-900 truncate">${escapeHtml(label)}</span>
+                </div>
+                <span class="font-mono text-[10px] text-slate-500 shrink-0">${escapeHtml(ev.time || '')}</span>
+              </button>
+            `;
+          }).join('')
+        : `<div class="text-xs text-slate-500 py-2 text-center">No games or practices scheduled in ${escapeHtml(monthTitle)}.</div>`;
+
+      calCard.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-mono font-black uppercase tracking-wider text-amber-700">4. Monthly Calendar</div>
+            <h3 class="font-display font-black text-base uppercase text-slate-950">${escapeHtml(monthTitle)}</h3>
+          </div>
+          <div class="flex items-center gap-1">
+            <button type="button" onclick="shiftScheduleCalendarMonth(-1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold text-xs cursor-pointer">◀</button>
+            <button type="button" onclick="shiftScheduleCalendarMonth(1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold text-xs cursor-pointer">▶</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 text-[10px] font-bold text-slate-600">
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Game</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Practice</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-purple-600"></span> Tournament</span>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1">
+          ${dayHeaders}
+          ${cellsHtml}
+        </div>
+
+        <div class="pt-2 border-t border-slate-100 space-y-1.5">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">${escapeHtml(monthTitle)} Schedule (${monthEvents.length})</div>
+          <div class="space-y-1 max-h-48 overflow-y-auto custom-scroll">
+            ${monthSummaryHtml}
+          </div>
+        </div>
+      `;
+    }
 
     function openSchedulePage(optEventId) {
       try {
@@ -68678,8 +68822,8 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
 
       if (headingEl) {
         headingEl.innerText = window.schedulePageShowAll
-          ? 'Full Remaining Season Schedule'
-          : (window.schedulePageFilter === 'practice' ? 'Upcoming Practices' : 'Next 5 Upcoming Games & Practices');
+          ? '1. Full Remaining Season Schedule'
+          : (window.schedulePageFilter === 'practice' ? '1. Upcoming Practices' : '1. Next 5 Upcoming Games');
       }
       if (countEl) {
         countEl.innerText = `${visibleItems.length} of ${items.length}`;
@@ -68690,15 +68834,16 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
           expandBtn.innerText = `Show Rest of Season (${hiddenCount} more) ▾`;
         } else if (window.schedulePageShowAll && items.length > 5) {
           expandWrap.classList.remove('hidden');
-          expandBtn.innerText = '▲ Show Next 5 Games Only';
+          expandBtn.innerText = '▲ Show Next 5 Only';
         } else {
           expandWrap.classList.add('hidden');
         }
       }
 
       if (!visibleItems.length) {
-        listEl.innerHTML = `<div class="p-6 rounded-2xl bg-white border border-slate-200 text-center text-xs text-slate-500">No upcoming events match your filter.</div>`;
+        listEl.innerHTML = `<div class="col-span-full p-6 rounded-2xl bg-white border border-slate-200 text-center text-xs text-slate-500">No upcoming events match your filter.</div>`;
         renderSchedulePageDetail(null);
+        renderScheduleMiniCalendar();
         return;
       }
 
@@ -68707,41 +68852,56 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         window.schedulePageSelectedId = firstGame.id;
       }
 
-      listEl.innerHTML = visibleItems.map((ev, idx) => {
+      const firstNextGameId = (items.find(i => i.eventType !== 'practice' && i.eventType !== 'dryland') || {}).id;
+
+      listEl.innerHTML = visibleItems.map((ev) => {
         const isPrac = ev.eventType === 'practice' || ev.eventType === 'dryland';
         const isSelected = ev.id === window.schedulePageSelectedId;
+        const isNextGame = !isPrac && ev.id === firstNextGameId;
         const badge = isPrac
-          ? `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-300 font-mono font-bold text-[10px]">🏒 PRACTICE</span>`
-          : (idx === 0
-              ? `<span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-mono font-black text-[10px]">🔥 NEXT GAME</span>`
+          ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-300 font-mono font-bold text-[9px]">🏒 PRACTICE</span>`
+          : (isNextGame
+              ? `<span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-mono font-black text-[9px]">🔥 NEXT GAME</span>`
               : (ev.isTournament
-                  ? `<span class="px-2 py-0.5 rounded bg-purple-100 text-purple-900 border border-purple-300 font-mono font-bold text-[10px]">🏆 TOURNAMENT</span>`
-                  : `<span class="px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300 font-mono font-bold text-[10px]">🏒 GAME</span>`));
+                  ? `<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-900 border border-purple-300 font-mono font-bold text-[9px]">🏆 TOURN</span>`
+                  : `<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300 font-mono font-bold text-[9px]">🏒 GAME</span>`));
         const prev = !isPrac ? findPreviousMatchupVsOpponent(ev.opponent || ev.title) : null;
         const prevBadge = prev?.boxscore
-          ? `<span class="text-[10px] font-mono font-bold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">Prev: ${prev.boxscore.score || ''}</span>`
+          ? `<span class="text-[9px] font-mono font-bold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">Prev ${prev.boxscore.score || ''}</span>`
           : '';
+        const cardTitle = isPrac ? (ev.title || 'Practice') : `${ev.isHome ? 'vs' : '@'} ${ev.opponent || ev.title || 'Opponent'}`;
 
         return `
-          <button type="button" onclick="window.schedulePageSelectedId='${escapeHtml(ev.id)}'; renderSchedulePage();" class="w-full text-left p-3.5 rounded-2xl bg-white border ${isSelected ? 'border-2 border-amber-400 ring-2 ring-amber-200/70 shadow-sm' : 'border-slate-200 hover:border-amber-300'} cursor-pointer transition space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5 flex-wrap">${badge}${prevBadge}</div>
-              <span class="text-[11px] font-mono font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded">${escapeHtml(ev.time || 'TBD')}</span>
+          <div onclick="window.schedulePageSelectedId='${escapeHtml(ev.id)}'; renderSchedulePage();" class="p-3 rounded-2xl bg-white border ${isSelected ? 'border-2 border-amber-400 ring-2 ring-amber-200/70 shadow-sm' : 'border-slate-200 hover:border-amber-300'} cursor-pointer transition flex flex-col justify-between gap-2">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-1 flex-wrap">
+                ${badge}
+                ${prevBadge}
+              </div>
+              <div class="font-bold text-slate-950 text-xs leading-snug line-clamp-2">${escapeHtml(cardTitle)}</div>
             </div>
-            <div class="font-bold text-slate-950 text-xs sm:text-sm leading-snug">${escapeHtml(ev.title || ev.opponent || 'Team Event')}</div>
-            <div class="flex items-center justify-between text-[11px] text-slate-500 gap-2">
-              <span>📅 ${escapeHtml(ev.date || ev.dateIso || '')}</span>
-              <span class="truncate max-w-[180px]">📍 ${escapeHtml(ev.arena || 'TBD')}</span>
+            <div class="space-y-1.5 pt-1 border-t border-slate-100">
+              <div class="text-[10px] text-slate-600 font-mono">
+                📅 ${escapeHtml((ev.date || ev.dateIso || '').replace(/^([A-Za-z]+),\s*/, '').replace(', 2026', '').replace(', 2027', ''))} • ${escapeHtml((ev.time || 'TBD').replace(' EST', ''))}
+              </div>
+              <div class="text-[10px] text-slate-500 truncate">📍 ${escapeHtml(ev.arena || 'TBD')}</div>
+              ${isNextGame ? `
+                <button type="button" onclick="event.stopPropagation(); closeWelcomeHub(); toggleLiveBroadcastMode();" class="w-full py-1 px-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-black text-[10px] uppercase tracking-wide cursor-pointer transition flex items-center justify-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                  <span>Go Live</span>
+                </button>
+              ` : ''}
             </div>
-          </button>
+          </div>
         `;
       }).join('');
 
       const selected = items.find(i => i.id === window.schedulePageSelectedId) || visibleItems[0];
-      renderSchedulePageDetail(selected);
+      renderSchedulePageDetail(selected, selected && selected.id === firstNextGameId);
+      renderScheduleMiniCalendar();
     }
 
-    function renderSchedulePageDetail(match) {
+    function renderSchedulePageDetail(match, isNextGame = false) {
       const pane = document.getElementById('schedule-page-detail-pane');
       if (!pane) return;
       if (!match) {
@@ -68900,10 +69060,11 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       }
 
       pane.innerHTML = `
-        <!-- Matchup Info + Tale of the Tape (No Video) -->
+        <!-- SECTION 2: PREVIEW OF THE NEXT / SELECTED GAME (NO VIDEO) -->
         <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="space-y-1">
+              <div class="text-[10px] font-mono font-black uppercase tracking-wider text-amber-700">${isNextGame ? '2. Next Game Preview' : '2. Selected Game Preview'}</div>
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-mono font-black text-[10px] uppercase">${escapeHtml(match.division || 'U13A')}</span>
                 <span class="text-xs font-mono font-bold text-slate-500">${escapeHtml(match.gameSheetCode || '')}</span>
@@ -68914,9 +69075,17 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
                 📅 <strong>${escapeHtml(match.date || '')}</strong> • <strong>${escapeHtml(match.time || 'TBD')}</strong> • 📍 ${escapeHtml(match.arena || 'TBD')}
               </div>
             </div>
-            <a href="${mapsHref}" target="_blank" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs transition shrink-0">
-              📍 Arena Map ↗
-            </a>
+            <div class="flex items-center gap-2 flex-wrap shrink-0">
+              ${isNextGame ? `
+                <button type="button" onclick="closeWelcomeHub(); toggleLiveBroadcastMode();" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs uppercase tracking-wide cursor-pointer transition flex items-center gap-1.5 shadow-2xs">
+                  <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                  <span>Go Live</span>
+                </button>
+              ` : ''}
+              <a href="${mapsHref}" target="_blank" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs transition">
+                📍 Arena Map ↗
+              </a>
+            </div>
           </div>
 
           <!-- Tale of the Tape -->
