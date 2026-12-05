@@ -1372,7 +1372,9 @@ def download_hd_video(youtube_url: str, local_video: Path) -> bool:
             "merge_output_format": "mp4",
             "outtmpl": str(local_video),
             "quiet": False,
-            "no_warnings": True,
+            "no_warnings": False,
+            "js_runtimes": {"node": {}},
+            "remote_components": ["ejs:github"],
             "socket_timeout": 60,
             "retries": 3,
         }
