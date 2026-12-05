@@ -4636,63 +4636,67 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       
       <!-- Left: Sidebar Toggle, Crest & Team Brand -->
       <div class="flex items-center gap-2.5 shrink-0">
-        <button id="sidebar-toggle-btn" onclick="toggleAppSidebar()" title="Toggle Sidebar (Expand/Collapse)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm cursor-pointer border border-slate-300 transition active:scale-95">
+        <button id="sidebar-toggle-btn" onclick="toggleAppSidebar()" title="Toggle Menu" class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm cursor-pointer border border-slate-300 transition active:scale-95">
           <span>☰</span>
         </button>
-        <img 
-          src="./tigers_logo.png" 
-          onerror="this.onerror=null; this.src='https://auroraminorhockey.com/public/images/common/logo.png';" 
-          alt="Aurora Tigers Logo" 
-          class="w-7 h-7 object-contain"
-        />
-        <div class="flex flex-col">
-          <div class="flex items-center gap-1.5 leading-none">
-            <span class="font-display font-black text-sm uppercase tracking-wider text-slate-900">AURORA <span class="text-amber-500">TIGERS</span></span>
-            <span class="text-[9px] px-1.5 py-0.2 bg-amber-50 border border-amber-300 text-amber-900 font-mono font-bold">U13A</span>
+        <div onclick="openWelcomeHub()" class="flex items-center gap-2 cursor-pointer hover:opacity-85 transition" title="Go to Aurora Tigers Home Hub">
+          <img 
+            src="./tigers_logo.png" 
+            onerror="this.onerror=null; this.src='https://auroraminorhockey.com/public/images/common/logo.png';" 
+            alt="Aurora Tigers Logo" 
+            class="w-7 h-7 object-contain"
+          />
+          <div class="flex flex-col">
+            <div class="flex items-center gap-1.5 leading-none">
+              <span class="font-display font-black text-sm uppercase tracking-wider text-slate-900">AURORA <span class="text-amber-500">TIGERS</span></span>
+              <span class="text-[9px] px-1.5 py-0.2 bg-amber-50 border border-amber-300 text-amber-900 font-mono font-bold">U13A</span>
+            </div>
+            <span class="text-[9px] text-slate-500 font-medium tracking-tight mt-0.5">Team Video &amp; Homework Hub</span>
           </div>
-          <span class="text-[9px] text-slate-500 font-medium tracking-tight mt-0.5">Video Breakdown &amp; Analytics Portal</span>
         </div>
       </div>
 
-      <!-- Center: Omnisearch Box (Search games, opponents, players, clips) -->
-      <div class="flex-1 max-w-md mx-2 hidden sm:block relative">
+      <!-- Center: Clean Search Box -->
+      <div class="flex-1 max-w-sm mx-2 hidden md:block relative">
         <input 
           id="app-omnisearch" 
           type="text" 
-          placeholder="Search games, opponents, players, clips... (Ctrl+K)" 
+          placeholder="Search games or player #..." 
           oninput="handleAppOmnisearch(this.value)" 
-          class="w-full bg-slate-100 border border-slate-300 text-slate-900 placeholder-slate-400 rounded-lg pl-8 pr-16 py-1.5 text-xs font-medium focus:bg-white focus:outline-none focus:border-amber-500 transition"
+          class="w-full bg-slate-100 border border-slate-300 text-slate-900 placeholder-slate-400 rounded-lg pl-8 pr-4 py-1.5 text-xs font-medium focus:bg-white focus:outline-none focus:border-amber-500 transition"
         />
         <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
-        <kbd class="absolute right-2 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 border border-slate-300 font-mono text-[9px]">Ctrl K</kbd>
       </div>
 
-      <!-- Right: User Context ("logged in as"), Theme Customizer, Alerts & Modals -->
+      <!-- Right: Clear, Focused Primary Navigation -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="toggleLiveBroadcastMode()" id="nav-btn-live" class="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-300 cursor-pointer transition flex items-center gap-1.5 shadow-2xs">
-          <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
-          <span class="hidden sm:inline">Live Games</span>
+        <button onclick="openWelcomeHub()" id="header-home-hub-btn" title="Go to Home Welcome Hub" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 cursor-pointer transition flex items-center gap-1">
+          <span>🏠</span> <span class="hidden sm:inline">Home</span>
         </button>
 
-        <button onclick="openPlayerHomeworkHub()" id="header-player-homework-btn" title="Watch Coach's Assigned Video Homework, Voice Notes &amp; Ask Follow-Up Questions" class="px-2.5 py-1 text-[11px] font-black uppercase tracking-wider text-white bg-slate-900 hover:bg-slate-800 border border-amber-400 cursor-pointer transition flex items-center gap-1.5 shadow-2xs active:scale-95">
+        <button onclick="openPlayerHomeworkHub()" id="header-player-homework-btn" title="Watch Coach's Assigned Video Homework, Voice Notes &amp; Ask Follow-Up Questions" class="px-2.5 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider text-white bg-slate-900 hover:bg-slate-800 border border-amber-400 cursor-pointer transition flex items-center gap-1.5 shadow-2xs active:scale-95">
           <span>📚</span>
-          <span>Homework</span>
+          <span>Player Homework</span>
           <span id="header-homework-badge" class="hidden px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 font-mono font-black text-[9px]">0</span>
         </button>
 
-        <button onclick="openVideoReviewPrep()" id="header-review-prep-btn" title="Coach Studio: Pick AI Clips, Record Pre-Clip Audio &amp; Track Homework" class="px-2.5 py-1 text-[11px] font-black uppercase tracking-wider text-amber-950 bg-amber-400 hover:bg-amber-300 border border-amber-500 cursor-pointer transition flex items-center gap-1.5 shadow-2xs active:scale-95">
+        <button onclick="openVideoReviewPrep()" id="header-review-prep-btn" title="Coach Studio: Pick AI Clips, Record Pre-Clip Audio &amp; Track Homework" class="px-2.5 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider text-amber-950 bg-amber-400 hover:bg-amber-300 border border-amber-500 cursor-pointer transition flex items-center gap-1.5 shadow-2xs active:scale-95">
           <span>👨‍🏫</span>
-          <span class="hidden sm:inline">Assign Clips</span>
+          <span class="hidden sm:inline">Coach Assign</span>
           <span id="header-coach-q-badge" class="hidden px-1.5 py-0.2 rounded-full bg-rose-600 text-white font-mono font-black text-[9px]" title="Unread player questions">0</span>
         </button>
 
-        <button onclick="openRoleSwitchModal()" id="role-badge" title="Click to switch role (Admin, Coach, Parent)" class="px-2.5 py-1 text-[11px] font-bold bg-slate-100 text-slate-800 border border-slate-300 cursor-pointer hover:bg-slate-200 transition flex items-center gap-1.5">
-          <span class="text-slate-500 text-[10px] hidden md:inline">Logged in as:</span>
+        <button onclick="closeWelcomeHub(); toggleLiveBroadcastMode()" id="nav-btn-live" class="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-300 cursor-pointer transition flex items-center gap-1.5 shadow-2xs">
+          <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+          <span class="hidden sm:inline">Live</span>
+        </button>
+
+        <button onclick="openRoleSwitchModal()" id="role-badge" title="Switch between Parent View and Coach Mode" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-800 border border-slate-300 cursor-pointer hover:bg-slate-200 transition flex items-center gap-1">
           <strong id="role-badge-text" class="text-amber-600">Coach Mode</strong>
         </button>
 
-        <!-- Multi-Team Theme & Surface Customizer Popover -->
-        <div class="relative">
+        <!-- Secondary Header Utilities (Hidden from everyday clutter, preserved in DOM) -->
+        <div class="hidden relative">
           <button onclick="toggleThemeCustomizerDropdown()" id="nav-btn-theme" title="Customize Team Colors &amp; Surface Brightness" class="px-2.5 py-1 text-[11px] font-bold bg-slate-100 text-slate-800 border border-slate-300 hover:bg-slate-200 cursor-pointer transition flex items-center gap-1">
             <span>🎨</span> <span class="hidden sm:inline">Theme</span>
           </button>
@@ -4778,8 +4782,8 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
           </div>
         </div>
 
-        <!-- Alerts Popover Toggle -->
-        <div class="relative shrink-0">
+        <!-- Alerts Popover Toggle (Hidden from main bar to reduce visual noise) -->
+        <div class="hidden relative shrink-0">
           <button onclick="toggleAlertsDropdown()" id="nav-btn-alerts" class="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-800 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-300 cursor-pointer transition flex items-center gap-1.5 active:scale-95">
             <span>🔔</span> <span>Alerts</span>
             <span id="alerts-unread-badge" class="px-1.5 py-0.2 bg-amber-500 text-slate-950 font-mono font-black text-[10px]">3</span>
@@ -4807,13 +4811,11 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
           </div>
         </div>
 
-        <button onclick="openFeedbackModal()" title="Send shift corrections or tactical questions to coaches" class="px-2.5 py-1 text-[11px] font-bold bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 cursor-pointer transition flex items-center gap-1">
-          <span>💬</span> <span class="hidden md:inline">Feedback</span>
+        <button onclick="openFeedbackModal()" class="hidden"></button>
+        <button onclick="openHelpModal()" title="Quick Guide: How Parents &amp; Coaches Use This Site" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 cursor-pointer transition flex items-center gap-1">
+          <span>❓</span> <span class="hidden lg:inline">Help</span>
         </button>
-        <button onclick="openHelpModal()" title="View portal user guide &amp; FAQ" class="px-2.5 py-1 text-[11px] font-bold bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 cursor-pointer transition flex items-center gap-1">
-          <span>❓</span> <span class="hidden md:inline">How to Use</span>
-        </button>
-        <button onclick="openTeamOnboardingModal()" title="Team Administration &amp; Theming Settings" class="px-2 py-1 text-[11px] font-bold bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 cursor-pointer transition flex items-center gap-1">
+        <button id="header-settings-gear-btn" onclick="openTeamOnboardingModal()" title="Team Admin &amp; Settings" class="hidden px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 cursor-pointer transition">
           <span>⚙️</span>
         </button>
       </div>
@@ -4848,36 +4850,40 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
     <!-- ================= ZAPIER SAAS BODY SHELL (RAIL + FLYOUT + VIEWPORT) ================= -->
     <div id="app-shell-container" class="flex flex-row w-full min-h-[calc(100vh-56px)] items-stretch overflow-hidden relative">
 
-      <!-- FAR-LEFT ICON RAIL (58px wide, always accessible) -->
+      <!-- FAR-LEFT ICON RAIL (Plain-English Labels) -->
       <aside id="app-nav-rail" class="w-14 sm:w-16 shrink-0 flex flex-col justify-between py-2 select-none z-30">
         <div class="space-y-1">
-          <button id="rail-btn-schedule" onclick="switchAppRail('schedule')" class="rail-btn active-rail-btn" title="Game Schedule &amp; Matchup Scout">
-            <span class="rail-btn-icon text-lg">📅</span>
-            <span class="text-[9px] uppercase tracking-tight font-black">Sched</span>
+          <button id="rail-btn-home" onclick="openWelcomeHub()" class="rail-btn active-rail-btn" title="Home Welcome Hub">
+            <span class="rail-btn-icon text-lg">🏠</span>
+            <span class="text-[9px] uppercase tracking-tight font-black">Home</span>
           </button>
-          <button id="rail-btn-film" onclick="switchAppRail('film')" class="rail-btn" title="Film Room &amp; Game Tape Archive">
+          <button id="rail-btn-passports" onclick="openPlayerHomeworkHub()" class="rail-btn" title="Player Video Homework &amp; Roster">
+            <span class="rail-btn-icon text-lg">📚</span>
+            <span class="text-[8px] uppercase tracking-tight font-black">Homework</span>
+          </button>
+          <button id="rail-btn-film" onclick="switchAppRail('film')" class="rail-btn" title="Watch Past Game Replays">
             <span class="rail-btn-icon text-lg">🎬</span>
-            <span class="text-[9px] uppercase tracking-tight font-black">Film</span>
+            <span class="text-[9px] uppercase tracking-tight font-black">Games</span>
           </button>
-          <button id="rail-btn-live" onclick="switchAppRail('live')" class="rail-btn" title="Live Broadcast Stream &amp; Tuner">
+          <button id="rail-btn-schedule" onclick="switchAppRail('schedule')" class="rail-btn" title="Upcoming Schedule &amp; Standings">
+            <span class="rail-btn-icon text-lg">📅</span>
+            <span class="text-[8px] uppercase tracking-tight font-black">Schedule</span>
+          </button>
+          <button id="rail-btn-live" onclick="switchAppRail('live')" class="rail-btn" title="Watch Live Game Stream">
             <span class="rail-btn-icon text-lg">🔴</span>
             <span class="text-[9px] uppercase tracking-tight font-black">Live</span>
           </button>
-          <button id="rail-btn-passports" onclick="switchAppRail('passports')" class="rail-btn" title="Player Passports &amp; Team Roster">
-            <span class="rail-btn-icon text-lg">🪪</span>
-            <span class="text-[9px] uppercase tracking-tight font-black">Roster</span>
-          </button>
-          <button id="rail-btn-tournaments" onclick="switchAppRail('tournaments')" class="rail-btn" title="Tournaments &amp; Showcases">
+          <button id="rail-btn-tournaments" onclick="switchAppRail('tournaments')" class="rail-btn" title="Tournaments">
             <span class="rail-btn-icon text-lg">🏆</span>
-            <span class="text-[9px] uppercase tracking-tight font-black">Tourn</span>
+            <span class="text-[9px] uppercase tracking-tight font-black">Events</span>
           </button>
           <button id="rail-btn-analytics" onclick="switchAppRail('analytics')" class="rail-btn hidden" title="Team Analytics">
             <span class="rail-btn-icon text-lg">📊</span>
             <span class="text-[9px] uppercase tracking-tight font-black">Stats</span>
           </button>
-          <button id="rail-btn-review" onclick="openVideoReviewPrep()" class="rail-btn hidden" title="Coach Film Tray">
-            <span class="rail-btn-icon text-lg">⭐</span>
-            <span class="text-[9px] uppercase tracking-tight font-black">Tray</span>
+          <button id="rail-btn-review" onclick="openVideoReviewPrep()" class="rail-btn hidden" title="Coach Assign Clips">
+            <span class="rail-btn-icon text-lg">👨‍🏫</span>
+            <span class="text-[9px] uppercase tracking-tight font-black">Assign</span>
           </button>
         </div>
 
@@ -5092,70 +5098,145 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       <!-- MAIN APP VIEWPORT (FLEX 1) -->
       <main id="app-main-viewport" class="flex-1 min-w-0 flex flex-col overflow-y-auto custom-scroll p-1.5 sm:p-2.5 space-y-2">
 
-    <!-- ================= UNIFIED MATCH SELECTOR & LIVE GAMESHEET SCOREBOARD ================= -->
-    <div id="unified-match-bar" class="bg-[var(--bg-panel)] border-x border-b border-[var(--border-color)] px-3 py-1.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+    <!-- ================= WELCOME LANDING PAGE (HOME HUB WITH CLEAR PURPOSE & TILES) ================= -->
+    <section id="welcome-hub-view" class="max-w-5xl w-full mx-auto py-4 px-2 sm:px-4 space-y-5">
+      <!-- Team Welcome & Purpose Hero -->
+      <div class="rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 border-2 border-amber-400/60 p-5 sm:p-7 text-white shadow-xl space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img src="./tigers_logo.png" onerror="this.onerror=null; this.src='https://auroraminorhockey.com/public/images/common/logo.png';" alt="Aurora Tigers" class="w-12 h-12 object-contain" />
+            <div>
+              <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-amber-400">2026–2027 York Simcoe Minor Hockey</div>
+              <h1 class="font-display font-black text-xl sm:text-2xl uppercase tracking-wide text-white">Aurora Tigers U13A Video Hub</h1>
+            </div>
+          </div>
+          <span id="welcome-next-game-pill" class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 font-mono font-bold text-xs">
+            🏒 Select a section below to get started
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
+          Welcome Tigers families and players! This hub is designed to help our team watch game replays, learn positional hockey, and review short personalized video clips and voice feedback from our coaching staff.
+        </p>
+      </div>
+
+      <!-- Main Destination Tiles -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Tile 1: Player Video Homework (Primary for Families & Players) -->
+        <button type="button" onclick="openPlayerHomeworkHub()" class="text-left p-5 rounded-2xl bg-white hover:bg-amber-50/50 border-2 border-amber-400 hover:border-amber-500 shadow-sm hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-3 group">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-xl bg-slate-900 text-tigersGold flex items-center justify-center text-xl shadow-xs">📚</span>
+              <span id="welcome-tile-hw-badge" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-mono font-bold text-[11px]">For Players &amp; Parents</span>
+            </div>
+            <h2 class="font-display font-black text-base uppercase text-slate-900 pt-1">1. Player Video Homework</h2>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Tap your jersey number to listen to Coach's voice briefing, watch your assigned clips, mark them watched, and ask Coach follow-up questions.
+            </p>
+          </div>
+          <div class="text-xs font-black text-amber-700 group-hover:translate-x-1 transition">Open My Player Homework →</div>
+        </button>
+
+        <!-- Tile 2: Watch Past Game Replays -->
+        <button type="button" onclick="openGameFilmFromHub()" class="text-left p-5 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-amber-400 shadow-sm hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-3 group">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center text-xl">🎬</span>
+              <span id="welcome-tile-games-count" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-mono font-bold text-[11px]">Full Game Library</span>
+            </div>
+            <h2 class="font-display font-black text-base uppercase text-slate-900 pt-1">2. Watch Game Replays &amp; Highlights</h2>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Watch any game from our season and jump directly to Official GameSheet Goals, Power Plays, Penalty Kills, and shifts.
+            </p>
+          </div>
+          <div class="text-xs font-black text-slate-900 group-hover:translate-x-1 transition">Browse Game Videos →</div>
+        </button>
+
+        <!-- Tile 3: Schedule & Standings -->
+        <button type="button" onclick="closeWelcomeHub(); switchAppRail('schedule');" class="text-left p-5 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-amber-400 shadow-sm hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-3 group">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-xl bg-sky-100 text-sky-900 flex items-center justify-center text-xl">📅</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200 font-mono font-bold text-[11px]">Schedule &amp; Arena Maps</span>
+            </div>
+            <h2 class="font-display font-black text-base uppercase text-slate-900 pt-1">3. Upcoming Schedule &amp; Standings</h2>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              See our upcoming York Simcoe games, puck-drop times, arena Google Maps links, and CAN/AM tournament info.
+            </p>
+          </div>
+          <div class="text-xs font-black text-sky-700 group-hover:translate-x-1 transition">View Team Schedule →</div>
+        </button>
+
+        <!-- Tile 4: Live Game Broadcast -->
+        <button type="button" onclick="closeWelcomeHub(); toggleLiveBroadcastMode();" class="text-left p-5 rounded-2xl bg-white hover:bg-rose-50/40 border border-slate-200 hover:border-rose-400 shadow-sm hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-3 group">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="w-11 h-11 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center text-xl">🔴</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 font-mono font-bold text-[11px]">Game Day Stream</span>
+            </div>
+            <h2 class="font-display font-black text-base uppercase text-slate-900 pt-1">4. Watch Live Game Broadcast</h2>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Tune into the live camera stream when the Tigers are on the ice and cheer with families in Live Team Chat.
+            </p>
+          </div>
+          <div class="text-xs font-black text-rose-700 group-hover:translate-x-1 transition">Open Live Broadcast →</div>
+        </button>
+      </div>
+
+      <!-- Coach-Only 5th Tile: Post-Game Review & Lineup Studio -->
+      <div id="welcome-coach-studio-tile" class="p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-slate-800 border-2 border-amber-400 text-white shadow-md flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1 max-w-2xl">
+          <div class="text-[10px] font-mono font-black uppercase tracking-wider text-amber-400">👨‍🏫 Coach Mode Tools</div>
+          <h3 class="font-display font-black text-base uppercase">Coach Post-Game Review &amp; Pre-Game Lines</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Review AI-shortlisted teaching clips in under 15 minutes, record pre-clip voice notes for players, check who watched their homework, or paste tonight's game lines.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" onclick="closeWelcomeHub(); switchViewMode('breakouts');" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/40 font-bold text-xs cursor-pointer transition">
+            📋 Enter Game Lines
+          </button>
+          <button type="button" onclick="openVideoReviewPrep()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase cursor-pointer transition shadow-sm">
+            👨‍🏫 Assign Homework Clips →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SIMPLIFIED GAME SELECTOR BAR ================= -->
+    <div id="unified-match-bar" class="hidden bg-[var(--bg-panel)] border border-[var(--border-color)] rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2.5 text-xs">
       
-      <!-- Left: Film Match Selector -->
-      <div class="flex items-center gap-1.5 flex-wrap">
-        <span class="text-amber-400 font-display text-[11px] font-bold uppercase tracking-wider flex items-center gap-1">
-          <span>🎬</span> Film:
-        </span>
-        <button onclick="openFilmLibraryModal()" title="Browse all 16 games in the YouTube Playlist Archive" class="px-2.5 py-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[10px] cursor-pointer transition uppercase flex items-center gap-1 shadow-xs active:scale-95">
-          <span>🎬</span> <span id="top-film-library-btn-text">Film Library (16)</span>
+      <!-- Left: Clean Game Selector -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button type="button" onclick="openWelcomeHub()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-[11px] cursor-pointer transition flex items-center gap-1">
+          <span>←</span> <span>Home</span>
         </button>
-        <select id="game-select" onchange="onGameDropdownChange(this.value)" class="bg-[var(--bg-surface)] text-white font-bold border border-[var(--border-color)] px-2 py-1 text-xs cursor-pointer max-w-[220px] sm:max-w-[280px] truncate focus:border-amber-400"></select>
-        <button onclick="openAddGameModal()" title="Add / Ingest New Game Film" class="px-2 py-1 bg-[var(--bg-surface)] hover:bg-slate-800 text-slate-300 font-bold text-[10px] border border-[var(--border-color)] cursor-pointer transition uppercase">
-          ➕ Add Film
+        <span class="text-slate-400 font-bold text-[11px] uppercase tracking-wider">Game:</span>
+        <select id="game-select" onchange="onGameDropdownChange(this.value)" class="bg-[var(--bg-surface)] text-slate-900 font-bold border border-[var(--border-color)] rounded-lg px-2.5 py-1 text-xs cursor-pointer max-w-[240px] sm:max-w-[320px] truncate focus:border-amber-400"></select>
+        <button onclick="openFilmLibraryModal()" title="Browse all games" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px] cursor-pointer transition flex items-center gap-1 shadow-2xs">
+          <span>🎬</span> <span id="top-film-library-btn-text">All Games</span>
         </button>
-        <button id="header-replace-btn" onclick="openReplaceGameVideoModal()" title="Replace choppy stream with clean camera recording" class="px-2 py-1 bg-[var(--bg-surface)] hover:bg-slate-800 text-sky-300 font-bold text-[10px] border border-[var(--border-color)] cursor-pointer transition uppercase">
-          🔄 Replace
-        </button>
-        <div class="hidden sm:flex items-center gap-1.5 text-[11px] text-slate-400 border-l border-[var(--border-color)] pl-2">
-          <span id="ts-datetime" class="font-semibold text-slate-300">Game Day</span>
-          <span class="text-slate-600">|</span>
-          <a id="ts-arena-link" href="#" target="_blank" class="text-sky-400 hover:underline flex items-center gap-1 max-w-[140px] truncate" title="Open Arena in Google Maps">
-            <span>📍</span> <span id="ts-arena" class="truncate">Arena</span> <span>↗</span>
-          </a>
-        </div>
       </div>
 
-      <!-- Center: Central Real-Time GameSheet Scoreboard with Special Teams PP/PK -->
-      <div class="live-scoreboard" id="central-live-scoreboard">
-        <div class="team-score">
-          <span class="text-amber-400 font-black">TIGERS</span>
-          <div class="score-box" id="home-score">0</div>
-          <span class="special-teams-badge" id="home-st-status"></span> 
-        </div>
-        
-        <div class="game-clock">
-          <span id="game-clock-display">P1 | 15:00</span>
-        </div>
-        
-        <div class="team-score">
-          <div class="score-box" id="away-score">0</div>
-          <span id="away-team-header-label" class="text-slate-300 font-bold">OPPONENT</span>
-          <span class="special-teams-badge" id="away-st-status"></span> 
-        </div>
+      <!-- Right: Game Date & Arena Map Link -->
+      <div class="flex items-center gap-2 text-[11px] text-slate-500">
+        <span id="ts-datetime" class="font-semibold text-slate-700">Game Day</span>
+        <span>•</span>
+        <a id="ts-arena-link" href="#" target="_blank" class="text-sky-600 hover:underline font-bold flex items-center gap-1 max-w-[180px] truncate" title="Open Arena in Google Maps">
+          <span>📍</span> <span id="ts-arena" class="truncate">Arena</span> <span>↗</span>
+        </a>
       </div>
 
-      <!-- Right: Master Sync Clock & Diagnostics -->
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button class="btn-sharp" onclick="openMasterScoreboardSyncModal()" title="Calibrate and Sync Scoreboard & Clock with Physical Arena Scoreboard">
-          <span>⏱️</span> <span>Sync Clock</span>
-        </button>
-        <button class="btn-sharp" onclick="openSystemDiagnosticsModal()" title="Run System Diagnostics &amp; Connection Audit">
-          <span>🔍</span> <span>Diagnostics</span>
-        </button>
-        <div class="flex items-center gap-1 bg-[var(--bg-surface)] p-0.5 border border-[var(--border-color)] text-[11px] font-bold">
-          <button onclick="setLayoutMode('split')" id="layout-btn-split" title="Side-by-side Video &amp; Feed" class="px-2 py-0.5 bg-[var(--bg-panel)] text-amber-400 cursor-pointer font-bold flex items-center gap-1">
-            <span>🗕</span> <span class="hidden sm:inline">Split</span>
-          </button>
-          <button onclick="setLayoutMode('expanded')" id="layout-btn-expanded" title="Full-width expanded reports" class="px-2 py-0.5 text-slate-400 hover:text-white cursor-pointer font-bold flex items-center gap-1">
-            <span>🗖</span> <span class="hidden sm:inline">Wide</span>
-          </button>
+      <!-- Preserved hidden DOM IDs for legacy JS sync compatibility -->
+      <div class="hidden">
+        <button id="header-replace-btn" onclick="openReplaceGameVideoModal()"></button>
+        <div id="central-live-scoreboard">
+          <div id="home-score">0</div><span id="home-st-status"></span>
+          <span id="game-clock-display">P1 | 10:00</span>
+          <div id="away-score">0</div><span id="away-team-header-label">OPP</span><span id="away-st-status"></span>
         </div>
+        <button id="layout-btn-split"></button>
+        <button id="layout-btn-expanded"></button>
       </div>
-
     </div>
 
     <!-- Hidden compatibility references for legacy scripts -->
@@ -5563,136 +5644,110 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
             </div>
 
               
-              <!-- Left: Faceoff Quick-Jumps & Core Transport -->
+              <!-- Left: Clear Playback Controls -->
               <div class="flex items-center gap-1.5 flex-wrap">
-                <!-- Faceoff Skips -->
                 <div class="flex items-center bg-slate-800/90 rounded-lg p-0.5 border border-slate-700/80">
-                  <button onclick="skipToAdjacentFaceoff(-1)" title="Previous Faceoff Puck Drop" class="px-2 py-1 rounded text-slate-300 hover:text-white hover:bg-slate-700 font-semibold transition text-[11px] flex items-center gap-1 cursor-pointer">
-                    <span>⏮</span> <span class="uppercase text-[10px] font-bold">Prev FO</span>
+                  <button onclick="skipToAdjacentFaceoff(-1)" title="Previous Shift" class="px-2 py-1 rounded text-slate-300 hover:text-white hover:bg-slate-700 font-semibold transition text-[11px] flex items-center gap-1 cursor-pointer">
+                    <span>⏮</span> <span class="text-[10px] font-bold">Prev Shift</span>
                   </button>
-                  <button onclick="skipToAdjacentFaceoff(1)" title="Next Faceoff Puck Drop" class="px-2.5 py-1 rounded bg-tigersGold text-slate-950 hover:bg-tigersGoldBright font-black transition text-[11px] flex items-center gap-1 cursor-pointer shadow-xs">
-                    <span class="uppercase text-[10px] font-bold">Next FO</span> <span>⏭</span>
+                  <button onclick="skipToAdjacentFaceoff(1)" title="Next Shift" class="px-2.5 py-1 rounded bg-tigersGold text-slate-950 hover:bg-tigersGoldBright font-black transition text-[11px] flex items-center gap-1 cursor-pointer shadow-xs">
+                    <span class="text-[10px] font-bold">Next Shift</span> <span>⏭</span>
                   </button>
                 </div>
 
-                <!-- Precision Transport Buttons -->
                 <div class="flex items-center bg-slate-800/90 rounded-lg p-0.5 border border-slate-700/80 text-[11px] font-mono">
-                  <button onclick="stepSeconds(-30)" title="Back 30 seconds" class="px-2 py-1 rounded hover:bg-slate-700 hover:!text-white text-slate-300 transition cursor-pointer font-bold">-30s</button>
-                  <button onclick="stepSeconds(-15)" title="Back 15 seconds" class="px-2 py-1 rounded hover:bg-slate-700 hover:!text-white text-slate-300 transition cursor-pointer font-bold">-15s</button>
-                  <button onclick="stepSeconds(-5)" title="Back 5 seconds" class="px-1.5 py-1 rounded hover:bg-slate-700 hover:!text-white text-slate-300 transition cursor-pointer font-bold">-5s</button>
+                  <button onclick="stepSeconds(-15)" title="Rewind 15 seconds" class="px-2 py-1 rounded hover:bg-slate-700 text-slate-300 transition cursor-pointer font-bold">-15s</button>
+                  <button onclick="stepSeconds(-5)" title="Rewind 5 seconds" class="px-1.5 py-1 rounded hover:bg-slate-700 text-slate-300 transition cursor-pointer font-bold">-5s</button>
                   <button onclick="togglePlayPause()" id="play-pause-btn" class="px-3.5 py-1 rounded bg-tigersGold text-slate-950 hover:bg-tigersGoldBright font-black transition cursor-pointer shadow-xs">▶️</button>
-                  <button onclick="stepSeconds(5)" title="Forward 5 seconds" class="px-1.5 py-1 rounded hover:bg-slate-700 hover:!text-white text-slate-300 transition cursor-pointer font-bold">+5s</button>
-                  <button onclick="stepSeconds(15)" title="Forward 15 seconds" class="px-2 py-1 rounded hover:bg-slate-700 hover:!text-white text-slate-300 transition cursor-pointer font-bold">+15s</button>
-                  <button onclick="stepSeconds(30)" title="Forward 30 seconds" class="px-2 py-1 rounded hover:bg-slate-700 hover:!text-white text-slate-300 transition cursor-pointer font-bold">+30s</button>
+                  <button onclick="stepSeconds(5)" title="Forward 5 seconds" class="px-1.5 py-1 rounded hover:bg-slate-700 text-slate-300 transition cursor-pointer font-bold">+5s</button>
+                  <button onclick="stepSeconds(15)" title="Forward 15 seconds" class="px-2 py-1 rounded hover:bg-slate-700 text-slate-300 transition cursor-pointer font-bold">+15s</button>
                 </div>
               </div>
 
-              <!-- Center: Period Quick Jumps -->
+              <!-- Center: Jump to Period 1 / 2 / 3 -->
               <div id="period-buttons-container" class="flex items-center gap-1 bg-slate-800/90 rounded-lg p-0.5 border border-slate-700/80">
                 <!-- Dynamically populated -->
               </div>
 
-              <!-- Right: Playback Speed, Audio & Stage Toggles -->
+              <!-- Right: Clean Speed, Full Screen & Coach Menu -->
               <div class="flex items-center gap-1.5 flex-wrap">
-                <!-- Speed Pill -->
                 <div class="flex items-center bg-slate-800/90 rounded-lg p-0.5 border border-slate-700/80 text-[11px] font-mono">
-                  <button onclick="setSpeed(0.5)" id="rate-05" title="0.5x Slow Motion" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-white cursor-pointer">0.5x</button>
-                  <button onclick="setSpeed(0.75)" id="rate-075" title="0.75x Slow Motion" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-white cursor-pointer">0.75x</button>
-                  <button onclick="setSpeed(1.0)" id="rate-1" title="1x Normal" class="px-2 py-0.5 rounded bg-tigersGold text-slate-950 font-bold cursor-pointer">1x</button>
-                  <button onclick="setSpeed(1.25)" id="rate-125" title="1.25x Fast Review" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-white cursor-pointer font-bold">1.25x</button>
-                  <button onclick="setSpeed(1.5)" id="rate-15" title="1.5x Fast Forward" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-white cursor-pointer font-bold">1.5x</button>
+                  <button onclick="setSpeed(0.5)" id="rate-05" title="Slow Motion (0.5x)" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-white cursor-pointer">0.5x</button>
+                  <button onclick="setSpeed(0.75)" id="rate-075" class="hidden">0.75x</button>
+                  <button onclick="setSpeed(1.0)" id="rate-1" title="Normal Speed (1x)" class="px-2 py-0.5 rounded bg-tigersGold text-slate-950 font-bold cursor-pointer">1x</button>
+                  <button onclick="setSpeed(1.25)" id="rate-125" class="hidden">1.25x</button>
+                  <button onclick="setSpeed(1.5)" id="rate-15" title="Fast Review (1.5x)" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-white cursor-pointer font-bold">1.5x</button>
                 </div>
 
-                <!-- Streaming Resolution Selector (1080p Default) -->
-                <div class="flex items-center bg-slate-800/90 rounded-lg p-0.5 border border-slate-700/80 text-[11px] font-mono" title="Streaming Video Resolution (1080p default)">
-                  <span class="px-1.5 text-slate-400 text-[10px] font-bold">HD</span>
-                  <select id="video-quality-select" onchange="setVideoQuality(this.value)" class="bg-slate-900 text-amber-300 font-bold text-[11px] px-1.5 py-0.5 rounded cursor-pointer border-0 focus:outline-none">
-                    <option value="hd1080" selected>1080p</option>
-                    <option value="hd720">720p</option>
-                    <option value="large">480p</option>
-                    <option value="medium">360p</option>
-                    <option value="default">Auto</option>
-                  </select>
+                <!-- Hidden advanced controls preserved in DOM -->
+                <div class="hidden">
+                  <select id="video-quality-select" onchange="setVideoQuality(this.value)"><option value="hd1080" selected>1080p</option></select>
+                  <button onclick="toggleAudioMute()" id="mute-btn">🔊</button>
+                  <input type="range" id="volume-slider" min="0" max="100" value="80" oninput="setPlayerVolume(this.value)">
+                  <button id="stage-video-btn" onclick="setStageMode('video')"></button>
+                  <button id="stage-whiteboard-btn" onclick="setStageMode('whiteboard')"></button>
+                  <button id="tag-player-btn" onclick="openTagPlayerModal()"></button>
+                  <button id="playbook-toggle-btn" onclick="toggleDrawer('playbook')"></button>
+                  <button id="draw-toggle-btn" onclick="toggleDrawer('draw')"></button>
+                  <button id="tv-mode-btn" onclick="toggleTvPresentationMode()"></button>
                 </div>
 
-                <!-- Volume -->
-                <div class="hidden sm:flex items-center gap-1 bg-slate-800/90 px-2 py-1 rounded-lg border border-slate-700/80 text-xs">
-                  <button onclick="toggleAudioMute()" id="mute-btn" class="text-slate-300 hover:text-white cursor-pointer">🔊</button>
-                  <input type="range" id="volume-slider" min="0" max="100" value="80" oninput="setPlayerVolume(this.value)" class="w-12 h-1 bg-slate-700 rounded-lg cursor-pointer accent-amber-500">
-                </div>
+                <button id="flag-clip-btn" onclick="openSaveToTrayModal()" title="Assign this moment to a player with voice/text feedback" class="px-2.5 py-1 rounded-lg bg-tigersGold hover:bg-tigersGoldBright text-slate-950 font-black cursor-pointer transition text-[11px] flex items-center gap-1">
+                  <span>📌</span> <span>Assign Clip</span>
+                </button>
 
-                <!-- Stage View Modes -->
-                <div class="flex items-center bg-slate-800/90 rounded-lg p-0.5 border border-slate-700/80 text-[11px]">
-                  <button id="stage-video-btn" onclick="setStageMode('video')" class="px-2.5 py-1 rounded bg-tigersGold text-slate-950 font-black cursor-pointer transition">
-                    🎥 Film
+                <!-- Consolidated Coach Utilities Menu (Coach Mode Only) -->
+                <div id="coach-tools-menu-wrap" class="relative">
+                  <button id="coach-tools-menu-btn" onclick="toggleCoachToolsDropdown()" title="More Coach Tools" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-[11px] cursor-pointer flex items-center gap-1">
+                    <span>🛠️</span> <span>More Tools</span> <span>▾</span>
                   </button>
-                  <button id="stage-whiteboard-btn" onclick="setStageMode('whiteboard')" class="px-2.5 py-1 rounded text-slate-300 hover:text-white font-bold cursor-pointer transition">
-                    📋 2D Rink
-                  </button>
-                </div>
-
-                <button id="flag-clip-btn" onclick="openSaveToTrayModal()" title="Flag current play as favorite into a coaching folder or film tray" class="px-2.5 py-1 bg-tigersGold hover:bg-tigersGoldBright text-slate-950 font-black cursor-pointer transition text-[11px] flex items-center gap-1">
-                  <span>⭐</span> <span>Flag Clip</span>
-                </button>
-                <button id="tag-player-btn" onclick="openTagPlayerModal()" title="Collaboratively tag a player or add a missing shift" class="btn-sharp">
-                  <span>🏷️</span> <span>Tag Shift</span>
-                </button>
-                <button id="playbook-toggle-btn" onclick="toggleDrawer('playbook')" class="btn-sharp">
-                  <span>📐</span> <span>Systems</span>
-                </button>
-                <button id="draw-toggle-btn" onclick="toggleDrawer('draw')" class="btn-sharp">
-                  <span>🎨</span> <span>Draw</span>
-                </button>
-
-                <!-- Grouped Coach & Broadcast Tools Popover -->
-                <div class="relative">
-                  <button id="coach-tools-menu-btn" onclick="toggleCoachToolsDropdown()" title="Open Coaching, GameSheet &amp; Broadcast Utilities" class="btn-sharp">
-                    <span>🛠️</span> <span>Coach Tools</span> <span>▾</span>
-                  </button>
-                  <div id="coach-tools-dropdown-menu" class="hidden absolute bottom-full mb-2 right-0 w-56 bg-[var(--bg-panel)] border border-[var(--border-color)] shadow-2xl p-2 z-50 space-y-1 text-left">
+                  <div id="coach-tools-dropdown-menu" class="hidden absolute bottom-full mb-2 right-0 w-60 bg-[var(--bg-panel)] border border-[var(--border-color)] rounded-xl shadow-2xl p-2 z-50 space-y-1 text-left text-slate-800">
                     <div class="px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-slate-400 border-b border-[var(--border-color)] mb-1">
-                      Coaching &amp; Broadcast Utilities
+                      Coach &amp; Admin Tools
                     </div>
-                    <button id="gamesheet-align-btn" onclick="openGameSheetModal(); toggleCoachToolsDropdown(false);" class="w-full px-2.5 py-1.5 text-left text-[11px] font-bold hover:bg-[var(--bg-surface)] flex items-center gap-2 cursor-pointer">
+                    <button type="button" onclick="document.getElementById('live-roster-rotation-bar')?.classList.toggle('hidden'); toggleCoachToolsDropdown(false);" class="w-full px-2.5 py-1.5 text-left text-[11px] font-bold hover:bg-slate-100 rounded flex items-center gap-2 cursor-pointer">
+                      <span>🏒</span> <span>Show / Hide Line Tagging Bar</span>
+                    </button>
+                    <button type="button" onclick="setStageMode('whiteboard'); toggleCoachToolsDropdown(false);" class="w-full px-2.5 py-1.5 text-left text-[11px] font-bold hover:bg-slate-100 rounded flex items-center gap-2 cursor-pointer">
+                      <span>📋</span> <span>2D Tactical Rink Board</span>
+                    </button>
+                    <button type="button" onclick="setStageMode('video'); toggleCoachToolsDropdown(false);" class="w-full px-2.5 py-1.5 text-left text-[11px] font-bold hover:bg-slate-100 rounded flex items-center gap-2 cursor-pointer">
+                      <span>🎥</span> <span>Return to Video Player</span>
+                    </button>
+                    <button type="button" onclick="toggleDrawer('playbook'); toggleCoachToolsDropdown(false);" class="w-full px-2.5 py-1.5 text-left text-[11px] font-bold hover:bg-slate-100 rounded flex items-center gap-2 cursor-pointer">
+                      <span>📐</span> <span>Team Systems &amp; Breakouts</span>
+                    </button>
+                    <button id="gamesheet-align-btn" onclick="openGameSheetModal(); toggleCoachToolsDropdown(false);" class="w-full px-2.5 py-1.5 text-left text-[11px] font-bold hover:bg-slate-100 rounded flex items-center gap-2 cursor-pointer">
                       <span>⚡</span> <span>Align GameSheet</span>
                     </button>
-                    <button id="xbot-bridge-btn" onclick="openXbotBridgeModal(); toggleCoachToolsDropdown(false);" class="w-full px-2.5 py-1.5 text-left text-[11px] font-bold hover:bg-[var(--bg-surface)] flex items-center gap-2 cursor-pointer">
-                      <span>📹</span> <span>Xbot Falcon Bridge</span>
+                    <button type="button" onclick="openAddGameModal(); toggleCoachToolsDropdown(false);" class="w-full px-2.5 py-1.5 text-left text-[11px] font-bold hover:bg-slate-100 rounded flex items-center gap-2 cursor-pointer">
+                      <span>➕</span> <span>Add Game Video</span>
                     </button>
-                    <button id="live-shift-logger-btn" onclick="openLiveShiftLoggerModal(); toggleCoachToolsDropdown(false);" class="w-full px-2.5 py-1.5 text-left text-[11px] font-bold hover:bg-[var(--bg-surface)] flex items-center gap-2 cursor-pointer">
-                      <span>⏱️</span> <span>Live Shift Logger</span>
-                    </button>
-                    <button id="teamsnap-recap-btn" onclick="openTeamSnapRecapModal(); toggleCoachToolsDropdown(false);" class="w-full px-2.5 py-1.5 text-left text-[11px] font-bold hover:bg-[var(--bg-surface)] flex items-center gap-2 cursor-pointer">
-                      <span>📋</span> <span>GameSheet Match Recap</span>
-                    </button>
-                    <button id="player-vs-pro-btn" onclick="openPlayerVsProModal(); toggleCoachToolsDropdown(false);" class="w-full px-2.5 py-1.5 text-left text-[11px] font-bold hover:bg-[var(--bg-surface)] flex items-center gap-2 cursor-pointer">
-                      <span>🆚</span> <span>Pro Video Compare</span>
-                    </button>
-                    <button id="player-huddle-btn" onclick="openPlayerHuddleModal(currentJersey === 'all' ? '23' : currentJersey); toggleCoachToolsDropdown(false);" class="w-full px-2.5 py-1.5 text-left text-[11px] font-bold hover:bg-[var(--bg-surface)] flex items-center gap-2 cursor-pointer">
-                      <span>👥</span> <span>1:1 Player Huddle</span>
-                    </button>
-                    <button id="practice-drills-btn" onclick="openPracticeDrillsModal(); toggleCoachToolsDropdown(false);" class="w-full px-2.5 py-1.5 text-left text-[11px] font-bold hover:bg-[var(--bg-surface)] flex items-center gap-2 cursor-pointer">
+                    <button id="xbot-bridge-btn" onclick="openXbotBridgeModal(); toggleCoachToolsDropdown(false);" class="hidden"></button>
+                    <button id="live-shift-logger-btn" onclick="openLiveShiftLoggerModal(); toggleCoachToolsDropdown(false);" class="hidden"></button>
+                    <button id="teamsnap-recap-btn" onclick="openTeamSnapRecapModal(); toggleCoachToolsDropdown(false);" class="hidden"></button>
+                    <button id="player-vs-pro-btn" onclick="openPlayerVsProModal(); toggleCoachToolsDropdown(false);" class="hidden"></button>
+                    <button id="player-huddle-btn" onclick="openPlayerHuddleModal('23'); toggleCoachToolsDropdown(false);" class="hidden"></button>
+                    <button id="practice-drills-btn" onclick="openPracticeDrillsModal(); toggleCoachToolsDropdown(false);" class="w-full px-2.5 py-1.5 text-left text-[11px] font-bold hover:bg-slate-100 rounded flex items-center gap-2 cursor-pointer">
                       <span>🏒</span> <span>Practice Drill Cards</span>
                     </button>
-                    <button id="link-part2-btn" onclick="openLinkPart2Modal(); toggleCoachToolsDropdown(false);" class="w-full px-2.5 py-1.5 text-left text-[11px] font-bold hover:bg-[var(--bg-surface)] flex items-center gap-2 cursor-pointer">
-                      <span>📹</span> <span>Link Part 2 Video</span>
+                    <button id="link-part2-btn" onclick="openLinkPart2Modal(); toggleCoachToolsDropdown(false);" class="hidden"></button>
+                    <button type="button" onclick="openSystemDiagnosticsModal(); toggleCoachToolsDropdown(false);" class="w-full px-2.5 py-1.5 text-left text-[11px] font-bold hover:bg-slate-100 rounded flex items-center gap-2 cursor-pointer text-slate-500">
+                      <span>🔍</span> <span>System Diagnostics</span>
                     </button>
                   </div>
                 </div>
 
-                <button id="tv-mode-btn" onclick="toggleTvPresentationMode()" title="Locker Room TV / Projector Fullscreen HDMI Mode" class="btn-sharp">
-                  <span>📺</span> <span>TV Mode</span>
-                </button>
-                <button id="theater-mode-btn" onclick="toggleTheaterMode()" title="Expand Video to Full Width for Big Screen Presentation" class="btn-sharp">
-                  <span>⛶</span> <span id="theater-mode-btn-text">Big Screen</span>
+                <button id="theater-mode-btn" onclick="toggleTheaterMode()" title="Expand Video Bigger" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-[11px] cursor-pointer flex items-center gap-1">
+                  <span>⛶</span> <span id="theater-mode-btn-text">Wide Video</span>
                 </button>
               </div>
 
             </div>
           </div>
 
-          <!-- REAL-TIME ROSTER CONFIRMATION & 1-2-3 LINE ROTATION BAR (Alongside Video) -->
-          <div id="live-roster-rotation-bar" class="w-full p-2 bg-slate-950 text-slate-100 rounded-xl border border-slate-800 text-[11px] space-y-1.5 shadow-sm">
+          <!-- REAL-TIME ROSTER CONFIRMATION & 1-2-3 LINE ROTATION BAR (Collapsed by default; toggleable via More Tools) -->
+          <div id="live-roster-rotation-bar" class="hidden w-full p-2 bg-slate-950 text-slate-100 rounded-xl border border-slate-800 text-[11px] space-y-1.5 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-1.5">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="font-black text-amber-400 uppercase tracking-wider text-[10px] flex items-center gap-1">
@@ -6016,17 +6071,15 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
             </div>
           </div>
 
-          <!-- UNIFIED 3-TAB RIGHT PANEL SWITCHER (Clips & Shifts | Box Score & Stats | Coach Tray) -->
+          <!-- CLEAN 2-TAB GAME VIEW SWITCHER (Video Clips & Shifts | Official Box Score) -->
           <div class="flex items-center gap-1 p-1 rounded-xl bg-slate-200/80 border border-slate-300 text-[11px] font-bold shrink-0">
             <button type="button" id="pg-subtab-btn-clips" onclick="switchPastGameSubTab('clips')" class="flex-1 py-1.5 px-2 rounded-lg bg-slate-900 text-amber-400 shadow-xs cursor-pointer transition flex items-center justify-center gap-1">
               <span>🎬</span> <span>Clips &amp; Shifts</span>
             </button>
             <button type="button" id="pg-subtab-btn-stats" onclick="switchPastGameSubTab('stats')" class="flex-1 py-1.5 px-2 rounded-lg text-slate-700 hover:bg-white cursor-pointer transition flex items-center justify-center gap-1">
-              <span>📊</span> <span>Box Score &amp; Stats</span>
+              <span>📊</span> <span>Official Box Score</span>
             </button>
-            <button type="button" id="pg-subtab-btn-tray" onclick="openVideoReviewPrep()" class="flex-1 py-1.5 px-2 rounded-lg text-slate-700 hover:bg-white cursor-pointer transition flex items-center justify-center gap-1">
-              <span>⭐</span> <span>Coach Tray</span>
-            </button>
+            <button type="button" id="pg-subtab-btn-tray" onclick="openVideoReviewPrep()" class="hidden"></button>
           </div>
 
           <!-- SUB-VIEW A: TOP CLIPS & PLAY-BY-PLAY SHIFTS -->
@@ -9127,14 +9180,22 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       const rotationBar = document.getElementById('live-roster-rotation-bar');
       const syncClockBtn = document.getElementById('scoreboard-sync-btn');
       const coachPlayerTools = document.getElementById('coach-only-player-tools-card');
+      const flagClipBtn = document.getElementById('flag-clip-btn');
+      const coachToolsMenuWrap = document.getElementById('coach-tools-menu-wrap');
+      const welcomeCoachTile = document.getElementById('welcome-coach-studio-tile');
+      const gearBtn = document.getElementById('header-settings-gear-btn');
       if (coachTelemetryWrap) coachTelemetryWrap.classList.toggle('hidden', !isCoach);
       if (coachShiftsWrap) coachShiftsWrap.classList.toggle('hidden', !isCoach);
       if (headerPrepBtn) headerPrepBtn.classList.toggle('hidden', !isCoach);
       if (modeBtnTray) modeBtnTray.classList.toggle('hidden', !isCoach);
       if (floatingDraw) floatingDraw.classList.toggle('hidden', !isCoach);
-      if (rotationBar) rotationBar.classList.toggle('hidden', !isCoach);
+      if (rotationBar && !isCoach) rotationBar.classList.add('hidden');
       if (syncClockBtn) syncClockBtn.classList.toggle('hidden', !isCoach);
       if (coachPlayerTools) coachPlayerTools.classList.toggle('hidden', !isCoach);
+      if (flagClipBtn) flagClipBtn.classList.toggle('hidden', !isCoach);
+      if (coachToolsMenuWrap) coachToolsMenuWrap.classList.toggle('hidden', !isCoach);
+      if (welcomeCoachTile) welcomeCoachTile.classList.toggle('hidden', !isCoach);
+      if (gearBtn) gearBtn.classList.toggle('hidden', !isCoach && !isAdmin);
       if (typeof updateHomeworkHeaderBadges === 'function') updateHomeworkHeaderBadges();
 
       if (notify) {
@@ -42847,6 +42908,10 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
             if (typeof renderAppFilmFlyout === 'function') renderAppFilmFlyout();
             if (typeof renderAppScheduleFlyout === 'function') renderAppScheduleFlyout('upcoming');
             loadGame(gamesLibrary[0].id || gamesLibrary[0].youtube_video_id);
+            const initParams = new URLSearchParams(window.location.search);
+            if (!initParams.get('homework') && !initParams.get('player') && !initParams.get('live') && !initParams.get('stream') && !initParams.get('v')) {
+              openWelcomeHub(true);
+            }
           })
           .catch(err => {
             console.warn("Using embedded fallback playlist games:", err);
@@ -42857,6 +42922,10 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
             if (typeof renderAppFilmFlyout === 'function') renderAppFilmFlyout();
             if (typeof renderAppScheduleFlyout === 'function') renderAppScheduleFlyout('upcoming');
             loadGame(gamesLibrary[0].id || gamesLibrary[0].youtube_video_id);
+            const initParams = new URLSearchParams(window.location.search);
+            if (!initParams.get('homework') && !initParams.get('player') && !initParams.get('live') && !initParams.get('stream') && !initParams.get('v')) {
+              openWelcomeHub(true);
+            }
           });
       } catch (err) {
         console.error("App init notice:", err);
@@ -45323,6 +45392,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
     }
 
     function openPlayerHomeworkHub(optJersey) {
+      if (typeof closeWelcomeHub === 'function') closeWelcomeHub();
       if (typeof exitLiveBroadcastModeCleanup === 'function') exitLiveBroadcastModeCleanup();
       const workspaceGrid = document.getElementById('workspace-grid');
       const tournamentWebpage = document.getElementById('tournament-webpage-view');
@@ -67668,6 +67738,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
     }
 
     function openPlayerSplitView(jersey) {
+      if (typeof closeWelcomeHub === 'function') closeWelcomeHub();
       exitLiveBroadcastModeCleanup();
       const workspaceGrid = document.getElementById('workspace-grid');
       const tournamentWebpage = document.getElementById('tournament-webpage-view');
@@ -67683,7 +67754,71 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       if (!isFlyoutPinned) toggleAppSidebar(false);
     }
 
+    function openWelcomeHub(silent) {
+      try {
+        if (!silent && typeof ytPlayer !== 'undefined' && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+          ytPlayer.pauseVideo();
+        }
+      } catch (e) {}
+      const hub = document.getElementById('welcome-hub-view');
+      const workspaceGrid = document.getElementById('workspace-grid');
+      const unifiedMatchBar = document.getElementById('unified-match-bar');
+      const tournamentWebpage = document.getElementById('tournament-webpage-view');
+      const rosterWebpage = document.getElementById('roster-webpage-view');
+      if (hub) hub.classList.remove('hidden');
+      if (workspaceGrid) workspaceGrid.classList.add('hidden');
+      if (unifiedMatchBar) unifiedMatchBar.classList.add('hidden');
+      if (tournamentWebpage) tournamentWebpage.classList.add('hidden');
+      if (rosterWebpage) rosterWebpage.classList.add('hidden');
+      toggleAppSidebar(false);
+
+      // Update dynamic counts on Welcome Hub tiles
+      const gamesCountBadge = document.getElementById('welcome-tile-games-count');
+      if (gamesCountBadge && Array.isArray(gamesLibrary) && gamesLibrary.length > 0) {
+        const vidGames = gamesLibrary.filter(g => g.youtube_video_id && !String(g.id || '').startsWith('sched_'));
+        gamesCountBadge.innerText = `${vidGames.length || gamesLibrary.length} Games Ready`;
+      }
+      const hwTileBadge = document.getElementById('welcome-tile-hw-badge');
+      if (hwTileBadge && typeof getCoachingTrayClips === 'function') {
+        const assignedTotal = getCoachingTrayClips().filter(c => clipAssignedPlayersList(c).length > 0).length;
+        hwTileBadge.innerText = assignedTotal > 0 ? `🔔 ${assignedTotal} Homework Clip${assignedTotal > 1 ? 's' : ''}` : 'For Players & Parents';
+      }
+      const nextPill = document.getElementById('welcome-next-game-pill');
+      if (nextPill && typeof GAMESHEET_LEAGUE_DATA !== 'undefined' && GAMESHEET_LEAGUE_DATA?.upcoming_games?.[0]) {
+        const ng = GAMESHEET_LEAGUE_DATA.upcoming_games[0];
+        nextPill.innerText = `🏒 Next Game: vs ${ng.opponent || 'Opponent'} • ${ng.date || ''} ${ng.time || ''}`;
+      }
+
+      ['home', 'schedule', 'film', 'live', 'passports', 'analytics', 'review', 'tournaments'].forEach(key => {
+        const btn = document.getElementById(`rail-btn-${key}`);
+        if (btn) btn.classList.toggle('active-rail-btn', key === 'home');
+      });
+    }
+
+    function closeWelcomeHub() {
+      const hub = document.getElementById('welcome-hub-view');
+      const workspaceGrid = document.getElementById('workspace-grid');
+      const unifiedMatchBar = document.getElementById('unified-match-bar');
+      if (hub) hub.classList.add('hidden');
+      if (workspaceGrid) workspaceGrid.classList.remove('hidden');
+      if (unifiedMatchBar) unifiedMatchBar.classList.remove('hidden');
+      const homeBtn = document.getElementById('rail-btn-home');
+      if (homeBtn) homeBtn.classList.remove('active-rail-btn');
+    }
+
+    function openGameFilmFromHub() {
+      closeWelcomeHub();
+      exitLiveBroadcastModeCleanup();
+      const firstRealVideo = (gamesLibrary || []).find(g => g.youtube_video_id && !String(g.id || '').startsWith('sched_'));
+      if (firstRealVideo) {
+        loadGame(firstRealVideo.id || firstRealVideo.youtube_video_id);
+      }
+      switchViewMode('coaches');
+      switchAppRail('film');
+    }
+
     function openVideoReviewPrep() {
+      closeWelcomeHub();
       exitLiveBroadcastModeCleanup();
       const workspaceGrid = document.getElementById('workspace-grid');
       const tournamentWebpage = document.getElementById('tournament-webpage-view');
@@ -67694,14 +67829,20 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       if (unifiedMatchBar) unifiedMatchBar.classList.remove('hidden');
       if (workspaceGrid) workspaceGrid.classList.remove('hidden');
 
+      const firstRealVideo = (gamesLibrary || []).find(g => g.youtube_video_id && !String(g.id || '').startsWith('sched_'));
+      if (firstRealVideo && (!currentGame || !currentGame.youtube_video_id)) {
+        loadGame(firstRealVideo.id || firstRealVideo.youtube_video_id);
+      }
+
       if (typeof setLayoutMode === 'function') setLayoutMode('split');
       if (typeof switchViewMode === 'function') switchViewMode('film_tray');
       if (typeof renderCoachTray === 'function') renderCoachTray();
       if (!isFlyoutPinned) toggleAppSidebar(false);
-      showToast("⭐ Video Review Prep (Coach Tray) Ready!");
+      showToast("👨‍🏫 Coach Clip Assignment Studio Ready!");
     }
 
     function switchAppRail(railKey) {
+      closeWelcomeHub();
       activeRailTab = railKey;
       toggleAppSidebar(true);
 
@@ -68754,6 +68895,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
 
     function selectScheduleGame(gameId) {
       if (!gameId) return;
+      if (typeof closeWelcomeHub === 'function') closeWelcomeHub();
 
       // Ensure film/scouting workspace grid is visible
       const workspaceGrid = document.getElementById('workspace-grid');
