@@ -499,6 +499,7 @@
   #workspace-grid.hidden,
   #unified-match-bar.hidden,
   #welcome-hub-view.hidden,
+  #last-game-summary-view.hidden,
   #tournament-webpage-view.hidden,
   #roster-webpage-view.hidden {
     display: none !important;
@@ -5125,6 +5126,23 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
           Welcome Tigers families and players! This hub is designed to help our team watch game replays, learn positional hockey, and review short personalized video clips and voice feedback from our coaching staff.
         </p>
+
+        <!-- Last Game Summary Quick-Action Strip -->
+        <div class="pt-2 border-t border-slate-800/90 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-amber-300 font-mono font-black text-[10px] uppercase tracking-wider">Last Game</span>
+            <span id="welcome-last-game-headline" class="text-xs sm:text-sm font-bold text-white">Loading latest game recap...</span>
+            <span id="welcome-last-game-score-pill" class="hidden px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-200 font-mono font-black text-[11px]"></span>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" onclick="openLastGameSummary()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wide cursor-pointer transition shadow-sm flex items-center gap-1.5">
+              <span>📊</span> <span>Last Game Summary →</span>
+            </button>
+            <button type="button" onclick="openGameFilmFromHub()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs cursor-pointer transition flex items-center gap-1">
+              <span>🎬</span> <span>Watch Replay</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- Main Destination Tiles -->
@@ -5206,6 +5224,35 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
           <button type="button" onclick="openVideoReviewPrep()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase cursor-pointer transition shadow-sm">
             👨‍🏫 Assign Homework Clips →
           </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STANDALONE LAST GAME SUMMARY VIEW (LIKE UPCOMING GAME SCOUTING) ================= -->
+    <section id="last-game-summary-view" class="hidden max-w-5xl w-full mx-auto py-4 px-2 sm:px-4 space-y-4">
+      <!-- Top Action Bar -->
+      <div class="bg-white border border-slate-200 rounded-2xl px-4 py-3 shadow-xs flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <button type="button" onclick="openWelcomeHub()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-xs cursor-pointer transition flex items-center gap-1">
+            <span>←</span> <span>Home</span>
+          </button>
+          <span class="font-display font-black text-sm uppercase tracking-wide text-slate-900">📊 Post-Game Summary</span>
+          <select id="last-game-summary-select" onchange="renderLastGameSummary(this.value)" class="bg-slate-50 text-slate-900 font-bold border border-slate-300 rounded-lg px-2.5 py-1 text-xs cursor-pointer max-w-[260px] sm:max-w-[340px] truncate focus:border-amber-400"></select>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" id="last-game-watch-film-btn" onclick="watchSummaryGameFilm()" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase cursor-pointer transition shadow-2xs flex items-center gap-1">
+            <span>🎬</span> <span>Watch Game Film &amp; Clips →</span>
+          </button>
+          <button type="button" onclick="openPlayerHomeworkHub()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs cursor-pointer transition flex items-center gap-1">
+            <span>📚</span> <span>Player Homework</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Summary Body (Scoreboard, Zone Time, Special Teams & Penalties, Scoring Timeline) -->
+      <div id="last-game-summary-body" class="space-y-4">
+        <div class="p-8 rounded-2xl bg-white border border-slate-200 text-center text-xs text-slate-500">
+          Loading latest game summary...
         </div>
       </div>
     </section>
@@ -9293,6 +9340,11 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       }
       updateRoleBadge();
       initAppSafe();
+      if (typeof handleInitialRouteOrWelcomeHub === 'function') {
+        handleInitialRouteOrWelcomeHub();
+      } else if (typeof openWelcomeHub === 'function') {
+        openWelcomeHub(true);
+      }
       if (typeof syncCloudData === 'function') syncCloudData();
     }
 
@@ -9351,6 +9403,9 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
     function switchUserRole(newRole) {
       applyUserRole(newRole, true);
       closeRoleSwitchModal();
+      if (typeof openWelcomeHub === 'function') {
+        openWelcomeHub(true);
+      }
       if (currentMode === 'player_analytics') {
         renderPlayerAnalyticsDossier(currentJersey);
       }
@@ -42947,7 +43002,12 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       } else if (initParams.get('v')) {
         closeWelcomeHub();
       } else {
-        openWelcomeHub(true);
+        const summaryView = document.getElementById('last-game-summary-view');
+        if (summaryView && !summaryView.classList.contains('hidden')) {
+          if (typeof openLastGameSummary === 'function') openLastGameSummary(window.currentSummaryGameId);
+        } else {
+          openWelcomeHub(true);
+        }
       }
     }
 
@@ -67816,6 +67876,482 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
     }
 
     window.isWelcomeHubActive = true;
+    window.currentSummaryGameId = null;
+
+    function getCompletedSummaryGames() {
+      const list = Array.isArray(gamesLibrary) ? gamesLibrary : [];
+      const completed = list.filter(g => g && !String(g.id || '').startsWith('sched_') && (g.youtube_video_id || g.boxscore || (Array.isArray(g.shifts) && g.shifts.length > 0)));
+      return completed.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    }
+
+    function resolveSummaryBoxscore(game) {
+      if (!game) return null;
+      if (game.boxscore && (game.boxscore.score || typeof game.boxscore.gf === 'number')) return game.boxscore;
+      if (typeof findMatchingGameSheetBoxscore === 'function') {
+        const matched = findMatchingGameSheetBoxscore(game);
+        if (matched) return matched;
+      }
+      return game.boxscore || null;
+    }
+
+    function computeGameZoneTimeStats(game) {
+      const shifts = Array.isArray(game?.shifts) ? game.shifts : [];
+      let ozSec = 0, nzSec = 0, dzSec = 0;
+      let ozShifts = 0, nzShifts = 0, dzShifts = 0;
+
+      shifts.forEach(s => {
+        const z = String(s.primary_zone || '').toLowerCase();
+        const dur = Math.max(5, Number(s.end_seconds || 0) - Number(s.start_seconds || 0));
+        if (z.includes('offens') || z.includes('o-zone')) {
+          ozSec += dur;
+          ozShifts++;
+        } else if (z.includes('neutr') || z.includes('n-zone')) {
+          nzSec += dur;
+          nzShifts++;
+        } else if (z.includes('defens') || z.includes('d-zone')) {
+          dzSec += dur;
+          dzShifts++;
+        }
+      });
+
+      const totalSec = ozSec + nzSec + dzSec;
+      if (totalSec > 0) {
+        const ozPct = Math.round((ozSec / totalSec) * 100);
+        const dzPct = Math.round((dzSec / totalSec) * 100);
+        const nzPct = Math.max(0, 100 - ozPct - dzPct);
+        return {
+          hasData: true,
+          source: `AI Film Shift Analysis (${shifts.length} shifts)`,
+          ozSec, nzSec, dzSec,
+          ozPct, nzPct, dzPct,
+          ozShifts, nzShifts, dzShifts
+        };
+      }
+
+      // Fallback to analytics summary if shift zones aren't tagged yet
+      const an = game?.analytics || {};
+      const parseMin = (v) => {
+        const m = parseInt(String(v || '0').replace(/[^0-9]/g, ''), 10);
+        return isNaN(m) ? 0 : m * 60;
+      };
+      const fOz = parseMin(an.ozone_time);
+      const fDz = parseMin(an.dzone_time);
+      const fAct = parseMin(an.active_play_time);
+      const fNz = Math.max(0, fAct - fOz - fDz);
+      const fTot = fOz + fNz + fDz;
+      if (fTot > 0) {
+        const ozPct = Math.round((fOz / fTot) * 100);
+        const dzPct = Math.round((fDz / fTot) * 100);
+        const nzPct = Math.max(0, 100 - ozPct - dzPct);
+        return {
+          hasData: true,
+          source: 'Game Film Telemetry',
+          ozSec: fOz, nzSec: fNz, dzSec: fDz,
+          ozPct, nzPct, dzPct,
+          ozShifts: 0, nzShifts: 0, dzShifts: 0
+        };
+      }
+
+      return {
+        hasData: false,
+        source: 'Pending AI Film Scan',
+        ozSec: 0, nzSec: 0, dzSec: 0,
+        ozPct: 0, nzPct: 0, dzPct: 0,
+        ozShifts: 0, nzShifts: 0, dzShifts: 0
+      };
+    }
+
+    function updateWelcomeLastGameBanner() {
+      const headlineEl = document.getElementById('welcome-last-game-headline');
+      const pillEl = document.getElementById('welcome-last-game-score-pill');
+      const completed = getCompletedSummaryGames();
+      if (!completed.length) {
+        if (headlineEl) headlineEl.innerText = 'Season game recaps will appear here after your first game.';
+        if (pillEl) pillEl.classList.add('hidden');
+        return;
+      }
+      const latest = completed[0];
+      const bx = resolveSummaryBoxscore(latest);
+      const parsed = (typeof parseGameScoreAndOpponent === 'function') ? parseGameScoreAndOpponent(latest) : {};
+      const opp = bx?.opp || latest.opponent || parsed.opponent || 'Opponent';
+      const dateStr = bx?.date || latest.date || '';
+      const gf = (typeof bx?.gf === 'number') ? bx.gf : (parsed.tigersScore ?? null);
+      const ga = (typeof bx?.ga === 'number') ? bx.ga : (parsed.opponentScore ?? null);
+
+      if (headlineEl) {
+        headlineEl.innerText = `Aurora Tigers ${bx?.vsAt || 'vs'} ${opp}${dateStr ? ' • ' + dateStr : ''}`;
+      }
+      if (pillEl) {
+        if (gf !== null && ga !== null) {
+          pillEl.innerText = `Final: Tigers ${gf} – ${ga}`;
+          pillEl.classList.remove('hidden');
+        } else {
+          pillEl.classList.add('hidden');
+        }
+      }
+    }
+
+    function openLastGameSummary(optGameId) {
+      try {
+        if (typeof ytPlayer !== 'undefined' && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+          ytPlayer.pauseVideo();
+        }
+      } catch (e) {}
+      window.isWelcomeHubActive = false;
+
+      const hub = document.getElementById('welcome-hub-view');
+      const summaryView = document.getElementById('last-game-summary-view');
+      const workspaceGrid = document.getElementById('workspace-grid');
+      const unifiedMatchBar = document.getElementById('unified-match-bar');
+      const tournamentWebpage = document.getElementById('tournament-webpage-view');
+      const rosterWebpage = document.getElementById('roster-webpage-view');
+
+      if (hub) { hub.classList.add('hidden'); hub.style.display = 'none'; }
+      if (workspaceGrid) { workspaceGrid.classList.add('hidden'); workspaceGrid.style.display = 'none'; }
+      if (unifiedMatchBar) { unifiedMatchBar.classList.add('hidden'); unifiedMatchBar.style.display = 'none'; }
+      if (tournamentWebpage) { tournamentWebpage.classList.add('hidden'); tournamentWebpage.style.display = 'none'; }
+      if (rosterWebpage) { rosterWebpage.classList.add('hidden'); rosterWebpage.style.display = 'none'; }
+      if (summaryView) { summaryView.classList.remove('hidden'); summaryView.style.display = ''; }
+      toggleAppSidebar(false);
+
+      const completed = getCompletedSummaryGames();
+      const sel = document.getElementById('last-game-summary-select');
+      if (sel) {
+        sel.innerHTML = completed.map(g => {
+          const gId = g.id || g.youtube_video_id;
+          const bx = resolveSummaryBoxscore(g);
+          const opp = bx?.opp || g.opponent || g.title || 'Game';
+          const scoreTxt = (typeof bx?.gf === 'number' && typeof bx?.ga === 'number') ? ` (${bx.gf}-${bx.ga})` : '';
+          return `<option value="${escapeHtml(gId)}">${escapeHtml(bx?.date || g.date || '')} • vs ${escapeHtml(opp)}${scoreTxt}</option>`;
+        }).join('');
+      }
+
+      const targetId = optGameId || (completed[0] ? (completed[0].id || completed[0].youtube_video_id) : null);
+      if (sel && targetId) sel.value = targetId;
+      renderLastGameSummary(targetId);
+
+      const viewport = document.getElementById('app-main-viewport');
+      if (viewport) viewport.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderLastGameSummary(gameId) {
+      const body = document.getElementById('last-game-summary-body');
+      if (!body) return;
+      const completed = getCompletedSummaryGames();
+      const game = completed.find(g => (g.id || g.youtube_video_id) === gameId) || completed[0];
+      if (!game) {
+        body.innerHTML = `<div class="p-8 rounded-2xl bg-white border border-slate-200 text-center text-sm text-slate-600">No completed game summaries available yet.</div>`;
+        return;
+      }
+
+      window.currentSummaryGameId = game.id || game.youtube_video_id;
+      const bx = resolveSummaryBoxscore(game) || {};
+      const parsed = (typeof parseGameScoreAndOpponent === 'function') ? parseGameScoreAndOpponent(game) : {};
+      const oppName = bx.opp || game.opponent || parsed.opponent || 'Opponent';
+      const dateLabel = bx.date || game.date || 'Completed Game';
+      const gameCode = bx.gameCode || '';
+      const gf = (typeof bx.gf === 'number') ? bx.gf : (parsed.tigersScore ?? '–');
+      const ga = (typeof bx.ga === 'number') ? bx.ga : (parsed.opponentScore ?? '–');
+
+      // Period-by-period scoring from goalLog
+      const goalLog = Array.isArray(bx.goalLog) ? bx.goalLog : [];
+      const pTig = { 1: 0, 2: 0, 3: 0 };
+      const pOpp = { 1: 0, 2: 0, 3: 0 };
+      goalLog.forEach(gl => {
+        const p = Number(gl.period || 1);
+        const key = (p >= 1 && p <= 3) ? p : 3;
+        if (gl.team === 'tigers') pTig[key]++;
+        else pOpp[key]++;
+      });
+
+      // Special teams & penalties
+      const ppG = Number(bx.ppGoals || 0);
+      const ppO = Number(bx.ppOpps || 0);
+      const ppPct = ppO > 0 ? ((ppG / ppO) * 100).toFixed(1) + '%' : '—';
+      const pkGA = Number(bx.pkGoalsAllowed || 0);
+      const pkO = Number(bx.pkOpps || 0);
+      const pkStops = Math.max(0, pkO - pkGA);
+      const pkPct = pkO > 0 ? ((pkStops / pkO) * 100).toFixed(1) + '%' : '100%';
+      const tigPim = Number(bx.tigersPim ?? bx.pim ?? 0);
+      const oppPim = Number(bx.oppPim ?? 0);
+      const estTigPenalties = tigPim > 0 ? Math.max(1, Math.round(tigPim / 2)) : 0;
+      const estOppPenalties = oppPim > 0 ? Math.max(1, Math.round(oppPim / 2)) : 0;
+
+      // Zone time breakdown (Offensive, Neutral, Defensive)
+      const zt = computeGameZoneTimeStats(game);
+      const fmtDur = (sec) => {
+        const m = Math.floor((sec || 0) / 60);
+        const s = Math.floor((sec || 0) % 60);
+        return `${m}:${String(s).padStart(2, '0')}`;
+      };
+
+      // Breakouts
+      const bo = game?.analytics?.breakouts || null;
+      const boHtml = (bo && bo.attempts > 0) ? `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Clean Breakout Rate</div>
+            <div class="text-xs text-slate-600 mt-0.5">${bo.successes} successful exits on ${bo.attempts} attempts</div>
+          </div>
+          <div class="font-mono font-black text-lg text-emerald-700">${escapeHtml(bo.success_pct || Math.round((bo.successes / bo.attempts) * 100) + '%')}</div>
+        </div>
+      ` : '';
+
+      // Goal log rows
+      const goalRowsHtml = goalLog.length > 0
+        ? goalLog.map((gl, idx) => {
+            const isTig = gl.team === 'tigers';
+            return `
+              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border ${isTig ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/50 border-rose-200'} text-xs">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="px-1.5 py-0.5 rounded font-mono font-black text-[10px] ${isTig ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">P${gl.period || 1}</span>
+                  <span class="font-mono font-bold text-slate-800">${escapeHtml(gl.clockTime || '--:--')}</span>
+                  <span class="font-bold ${isTig ? 'text-emerald-900' : 'text-rose-900'} truncate">${isTig ? '🚨 Aurora Tigers' : '🥅 ' + escapeHtml(oppName)}</span>
+                </div>
+                <span class="text-[11px] text-slate-600 font-semibold shrink-0">${gl.scorer ? escapeHtml(gl.scorer) : `Goal #${idx + 1}`}</span>
+              </div>
+            `;
+          }).join('')
+        : `<div class="text-xs text-slate-500 py-2">No individual goal log entries recorded in GameSheet for this matchup.</div>`;
+
+      // Penalty log rows
+      const penaltyLog = Array.isArray(bx.penaltyLog) ? bx.penaltyLog : [];
+      const penaltySectionHtml = penaltyLog.length > 0
+        ? penaltyLog.map(pl => {
+            const isTig = pl.team === 'tigers';
+            return `
+              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-mono font-bold text-[10px]">P${pl.period || 1}</span>
+                  <span class="font-mono font-bold text-slate-800">${escapeHtml(pl.clockTime || '--:--')}</span>
+                  <span class="font-bold ${isTig ? 'text-amber-800' : 'text-slate-800'}">${isTig ? 'Aurora Tigers' : escapeHtml(oppName)}</span>
+                </div>
+                <span class="text-[11px] font-mono font-bold text-rose-700">${escapeHtml(pl.infraction || 'Penalty')} (${pl.minutes || 2}m)</span>
+              </div>
+            `;
+          }).join('')
+        : `
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-amber-50/70 border border-amber-200">
+              <span class="font-bold text-slate-900">🐯 Aurora Tigers Penalties</span>
+              <span class="font-mono font-black text-rose-700">${tigPim} PIM (${estTigPenalties} ${estTigPenalties === 1 ? 'penalty' : 'penalties'})</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <span class="font-bold text-slate-900">🏒 ${escapeHtml(oppName)} Penalties</span>
+              <span class="font-mono font-black text-slate-800">${oppPim} PIM (${estOppPenalties} ${estOppPenalties === 1 ? 'penalty' : 'penalties'})</span>
+            </div>
+            <div class="text-[11px] text-slate-500 pt-1">
+              Special teams opportunities: Tigers went <strong>${ppG}/${ppO}</strong> on the Power Play and killed <strong>${pkStops}/${pkO}</strong> shorthanded situations.
+            </div>
+          </div>
+        `;
+
+      const outcomeBadge = (typeof gf === 'number' && typeof ga === 'number')
+        ? (gf > ga
+            ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-mono font-black text-[11px] uppercase">WIN</span>`
+            : (gf === ga
+                ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-400 text-amber-300 font-mono font-black text-[11px] uppercase">TIE</span>`
+                : `<span class="px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-slate-300 font-mono font-black text-[11px] uppercase">FINAL</span>`))
+        : `<span class="px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-slate-300 font-mono font-black text-[11px] uppercase">COMPLETED</span>`;
+
+      body.innerHTML = `
+        <!-- 1. OFFICIAL FINAL SCOREBOARD CARD (MATCHING UPCOMING SCOUTING STYLE) -->
+        <div class="rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 border-2 border-amber-400/60 p-5 sm:p-6 text-white shadow-xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 font-mono font-black text-[10px] uppercase">YSMHL U13A • ${escapeHtml(bx.source || 'GameSheet')}</span>
+              ${gameCode ? `<span class="text-[11px] font-mono text-slate-400">${escapeHtml(gameCode)}</span>` : ''}
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-mono text-amber-300 font-bold">📅 ${escapeHtml(dateLabel)}</span>
+              ${outcomeBadge}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 items-center gap-3 py-2 text-center">
+            <div class="flex flex-col items-center gap-1.5">
+              <img src="./tigers_logo.png" onerror="this.onerror=null; this.src='https://auroraminorhockey.com/public/images/common/logo.png';" alt="Aurora Tigers" class="w-12 h-12 sm:w-14 sm:h-14 object-contain" />
+              <div class="font-display font-black text-sm sm:text-base uppercase tracking-wide text-amber-300">Aurora Tigers</div>
+              <div class="text-[10px] font-mono text-slate-400">U13A</div>
+            </div>
+
+            <div class="flex flex-col items-center justify-center">
+              <div class="flex items-center gap-3 sm:gap-5 font-mono font-black text-4xl sm:text-5xl">
+                <span class="text-white">${gf}</span>
+                <span class="text-slate-600 text-2xl">–</span>
+                <span class="text-slate-200">${ga}</span>
+              </div>
+              <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400 mt-1">Final Score</div>
+            </div>
+
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-2xl">🏒</div>
+              <div class="font-display font-black text-sm sm:text-base uppercase tracking-wide text-white">${escapeHtml(oppName)}</div>
+              <div class="text-[10px] font-mono text-slate-400">Opponent</div>
+            </div>
+          </div>
+
+          <!-- Period-by-Period Score Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs font-mono border-t border-slate-800 pt-2">
+              <thead>
+                <tr class="text-slate-400 text-[10px] uppercase">
+                  <th class="text-left py-1.5 px-2">Team</th>
+                  <th class="text-center py-1.5 px-2">P1</th>
+                  <th class="text-center py-1.5 px-2">P2</th>
+                  <th class="text-center py-1.5 px-2">P3</th>
+                  <th class="text-center py-1.5 px-2 text-amber-300">Final</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/80">
+                <tr>
+                  <td class="py-1.5 px-2 font-bold text-amber-300">Aurora Tigers</td>
+                  <td class="text-center py-1.5 px-2">${pTig[1]}</td>
+                  <td class="text-center py-1.5 px-2">${pTig[2]}</td>
+                  <td class="text-center py-1.5 px-2">${pTig[3]}</td>
+                  <td class="text-center py-1.5 px-2 font-black text-white">${gf}</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-2 font-bold text-slate-200">${escapeHtml(oppName)}</td>
+                  <td class="text-center py-1.5 px-2">${pOpp[1]}</td>
+                  <td class="text-center py-1.5 px-2">${pOpp[2]}</td>
+                  <td class="text-center py-1.5 px-2">${pOpp[3]}</td>
+                  <td class="text-center py-1.5 px-2 font-black text-white">${ga}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. ZONE TIME BREAKDOWN (OFFENSIVE / NEUTRAL / DEFENSIVE) -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-display font-black text-sm uppercase tracking-wide text-slate-900 flex items-center gap-1.5">
+              <span>⏱️</span> <span>Zone Time Breakdown (O-Zone • N-Zone • D-Zone)</span>
+            </h2>
+            <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono font-bold text-[10px] text-slate-600">${escapeHtml(zt.source)}</span>
+          </div>
+
+          ${zt.hasData ? `
+            <!-- Visual 3-Zone Stacked Bar -->
+            <div class="w-full h-5 rounded-full overflow-hidden flex border border-slate-200 bg-slate-100 font-mono font-black text-[10px]">
+              <div style="width: ${zt.ozPct}%" class="bg-emerald-500 text-white flex items-center justify-center truncate px-1" title="Offensive Zone: ${zt.ozPct}%">
+                ${zt.ozPct >= 12 ? `O-Zone ${zt.ozPct}%` : ''}
+              </div>
+              <div style="width: ${zt.nzPct}%" class="bg-slate-400 text-white flex items-center justify-center truncate px-1" title="Neutral Zone: ${zt.nzPct}%">
+                ${zt.nzPct >= 12 ? `N-Zone ${zt.nzPct}%` : ''}
+              </div>
+              <div style="width: ${zt.dzPct}%" class="bg-rose-500 text-white flex items-center justify-center truncate px-1" title="Defensive Zone: ${zt.dzPct}%">
+                ${zt.dzPct >= 12 ? `D-Zone ${zt.dzPct}%` : ''}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-black uppercase text-emerald-900">🟢 Offensive Zone</span>
+                  <span class="font-mono font-black text-lg text-emerald-700">${zt.ozPct}%</span>
+                </div>
+                <div class="font-mono font-bold text-sm text-emerald-950">${fmtDur(zt.ozSec)}</div>
+                <div class="text-[11px] text-emerald-800">${zt.ozShifts > 0 ? `${zt.ozShifts} O-Zone shifts` : 'Attacking zone pressure'}</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-black uppercase text-slate-800">⚪ Neutral Zone</span>
+                  <span class="font-mono font-black text-lg text-slate-700">${zt.nzPct}%</span>
+                </div>
+                <div class="font-mono font-bold text-sm text-slate-900">${fmtDur(zt.nzSec)}</div>
+                <div class="text-[11px] text-slate-600">${zt.nzShifts > 0 ? `${zt.nzShifts} N-Zone shifts` : 'Transition & blue-line play'}</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-black uppercase text-rose-900">🔴 Defensive Zone</span>
+                  <span class="font-mono font-black text-lg text-rose-700">${zt.dzPct}%</span>
+                </div>
+                <div class="font-mono font-bold text-sm text-rose-950">${fmtDur(zt.dzSec)}</div>
+                <div class="text-[11px] text-rose-800">${zt.dzShifts > 0 ? `${zt.dzShifts} D-Zone shifts` : 'Defensive coverage & breakouts'}</div>
+              </div>
+            </div>
+          ` : `
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+              Zone time breakdown will appear automatically once AI film shift analysis completes for this game.
+            </div>
+          `}
+        </div>
+
+        <!-- 3. SPECIAL TEAMS & PENALTIES -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-display font-black text-sm uppercase tracking-wide text-slate-900 flex items-center gap-1.5">
+              <span>⚡</span> <span>Special Teams &amp; Penalties</span>
+            </h2>
+            <span class="px-2 py-0.5 rounded bg-amber-50 border border-amber-200 font-mono font-bold text-[10px] text-amber-800">Official GameSheet Boxscore</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
+              <div class="text-[10px] font-black uppercase tracking-wider text-amber-900">⚡ Power Play</div>
+              <div class="font-mono font-black text-xl text-slate-950 mt-1">${ppG} / ${ppO}</div>
+              <div class="text-[11px] font-mono font-bold text-amber-800 mt-0.5">${ppPct} conversion</div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200">
+              <div class="text-[10px] font-black uppercase tracking-wider text-indigo-900">🛡️ Penalty Kill</div>
+              <div class="font-mono font-black text-xl text-slate-950 mt-1">${pkStops} / ${pkO}</div>
+              <div class="text-[11px] font-mono font-bold text-indigo-800 mt-0.5">${pkPct} kill rate</div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-200">
+              <div class="text-[10px] font-black uppercase tracking-wider text-rose-900">🐯 Tigers Penalties</div>
+              <div class="font-mono font-black text-xl text-rose-700 mt-1">${tigPim} min</div>
+              <div class="text-[11px] text-rose-800 mt-0.5">${estTigPenalties} ${estTigPenalties === 1 ? 'penalty' : 'penalties'}</div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[10px] font-black uppercase tracking-wider text-slate-700">🏒 Opp Penalties</div>
+              <div class="font-mono font-black text-xl text-slate-900 mt-1">${oppPim} min</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">${estOppPenalties} ${estOppPenalties === 1 ? 'penalty' : 'penalties'}</div>
+            </div>
+          </div>
+
+          ${boHtml}
+        </div>
+
+        <!-- 4. SCORING & PENALTY SUMMARY -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs space-y-2.5">
+            <h3 class="font-display font-black text-xs uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
+              <span>🚨</span> <span>Scoring Summary (${goalLog.length})</span>
+            </h3>
+            <div class="space-y-1.5 max-h-64 overflow-y-auto custom-scroll">
+              ${goalRowsHtml}
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs space-y-2.5">
+            <h3 class="font-display font-black text-xs uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
+              <span>🟨</span> <span>Penalties &amp; Discipline</span>
+            </h3>
+            <div class="space-y-1.5 max-h-64 overflow-y-auto custom-scroll">
+              ${penaltySectionHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function watchSummaryGameFilm() {
+      const targetId = window.currentSummaryGameId;
+      closeWelcomeHub();
+      exitLiveBroadcastModeCleanup();
+      if (targetId && typeof selectScheduleGame === 'function') {
+        selectScheduleGame(targetId);
+      } else {
+        openGameFilmFromHub();
+      }
+    }
 
     function openWelcomeHub(silent) {
       window.isWelcomeHubActive = true;
@@ -67825,6 +68361,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         }
       } catch (e) {}
       const hub = document.getElementById('welcome-hub-view');
+      const summaryView = document.getElementById('last-game-summary-view');
       const workspaceGrid = document.getElementById('workspace-grid');
       const unifiedMatchBar = document.getElementById('unified-match-bar');
       const tournamentWebpage = document.getElementById('tournament-webpage-view');
@@ -67832,6 +68369,10 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       if (hub) {
         hub.classList.remove('hidden');
         hub.style.display = '';
+      }
+      if (summaryView) {
+        summaryView.classList.add('hidden');
+        summaryView.style.display = 'none';
       }
       if (workspaceGrid) {
         workspaceGrid.classList.add('hidden');
@@ -67851,7 +68392,8 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       }
       toggleAppSidebar(false);
 
-      // Update dynamic counts on Welcome Hub tiles
+      // Update Last Game Summary banner & dynamic counts on Welcome Hub tiles
+      updateWelcomeLastGameBanner();
       const gamesCountBadge = document.getElementById('welcome-tile-games-count');
       if (gamesCountBadge && Array.isArray(gamesLibrary) && gamesLibrary.length > 0) {
         const vidGames = gamesLibrary.filter(g => g.youtube_video_id && !String(g.id || '').startsWith('sched_'));
@@ -67877,6 +68419,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
     function closeWelcomeHub() {
       window.isWelcomeHubActive = false;
       const hub = document.getElementById('welcome-hub-view');
+      const summaryView = document.getElementById('last-game-summary-view');
       const workspaceGrid = document.getElementById('workspace-grid');
       const unifiedMatchBar = document.getElementById('unified-match-bar');
       const tournamentWebpage = document.getElementById('tournament-webpage-view');
@@ -67884,6 +68427,10 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       if (hub) {
         hub.classList.add('hidden');
         hub.style.display = 'none';
+      }
+      if (summaryView) {
+        summaryView.classList.add('hidden');
+        summaryView.style.display = 'none';
       }
       if (workspaceGrid) {
         workspaceGrid.classList.remove('hidden');
