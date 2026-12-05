@@ -7478,6 +7478,9 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
                 </div>
               </div>
               <div class="flex items-center gap-1.5">
+                <button id="player-hide-video-btn" type="button" onclick="hideVideoInPlayerPassport()" class="hidden px-2.5 py-0.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[10px] font-bold cursor-pointer transition">
+                  ✕ Hide Video
+                </button>
                 <span id="player-assigned-badge-count" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-100 text-amber-900 border border-amber-300">0 Plays</span>
                 <button id="coach-assign-direct-btn" onclick="openAssignModalForCurrentPlayer()" class="px-2 py-0.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[10px] font-bold cursor-pointer transition shadow-2xs">
                   + Assign Play
@@ -44664,12 +44667,19 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       const sidebarCol = document.getElementById('sidebar-column');
 
       const resizerEl = document.getElementById('workspace-resizer');
-      if (mode === 'breakouts') {
-        // Full-width layout for Team Analytics only; keep Video visible in Player Analytics so Oliver's video & stats sit side-by-side!
+      const hideVidBtn = document.getElementById('player-hide-video-btn');
+      if (mode === 'breakouts' || mode === 'player_analytics') {
+        // Player-First & Team-First Full-Width Layout: hide video until a clip is clicked!
+        try {
+          if (typeof ytPlayer !== 'undefined' && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+            ytPlayer.pauseVideo();
+          }
+        } catch (e) {}
         if (videoCol) videoCol.classList.add('hidden');
         if (resizerEl) resizerEl.classList.add('lg:hidden');
+        if (hideVidBtn) hideVidBtn.classList.add('hidden');
         if (sidebarCol) {
-          sidebarCol.className = "col-span-12 w-full bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col min-h-[calc(100vh-140px)] transition-all duration-300";
+          sidebarCol.className = "col-span-12 max-w-5xl mx-auto w-full bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col min-h-[calc(100vh-140px)] transition-all duration-300";
           const wsGrid = document.getElementById('workspace-grid'); if (wsGrid) wsGrid.classList.remove('split-mode-active');
         }
       } else {
@@ -45391,6 +45401,45 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       showToast(bccEmails.size > 0 ? `📧 Opening email to ${bccEmails.size} subscribed parent(s)!` : `📧 Opening email draft with Homework web link!`);
     }
 
+    function revealVideoForPlayerClip() {
+      const videoCol = document.getElementById('video-column');
+      const sidebarCol = document.getElementById('sidebar-column');
+      const resizerEl = document.getElementById('workspace-resizer');
+      const hideVidBtn = document.getElementById('player-hide-video-btn');
+      if (videoCol) {
+        videoCol.classList.remove('hidden');
+        videoCol.className = "lg:col-span-7 xl:col-span-8 lg:sticky lg:top-2 space-y-2.5 transition-all duration-300 relative w-full";
+      }
+      if (resizerEl) resizerEl.classList.remove('lg:hidden');
+      if (sidebarCol) {
+        sidebarCol.className = "lg:col-span-5 xl:col-span-4 bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col lg:h-[calc(100vh-88px)] overflow-hidden transition-all duration-300";
+        const wsGrid = document.getElementById('workspace-grid'); if (wsGrid) wsGrid.classList.add('split-mode-active');
+      }
+      if (hideVidBtn) hideVidBtn.classList.remove('hidden');
+      setTimeout(() => {
+        if (typeof resizeCanvas === 'function') resizeCanvas();
+      }, 80);
+    }
+
+    function hideVideoInPlayerPassport() {
+      try {
+        if (typeof ytPlayer !== 'undefined' && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+          ytPlayer.pauseVideo();
+        }
+      } catch (e) {}
+      const videoCol = document.getElementById('video-column');
+      const sidebarCol = document.getElementById('sidebar-column');
+      const resizerEl = document.getElementById('workspace-resizer');
+      const hideVidBtn = document.getElementById('player-hide-video-btn');
+      if (videoCol) videoCol.classList.add('hidden');
+      if (resizerEl) resizerEl.classList.add('lg:hidden');
+      if (hideVidBtn) hideVidBtn.classList.add('hidden');
+      if (sidebarCol) {
+        sidebarCol.className = "col-span-12 max-w-5xl mx-auto w-full bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col min-h-[calc(100vh-140px)] transition-all duration-300";
+        const wsGrid = document.getElementById('workspace-grid'); if (wsGrid) wsGrid.classList.remove('split-mode-active');
+      }
+    }
+
     function openPlayerHomeworkHub(optJersey) {
       if (typeof closeWelcomeHub === 'function') closeWelcomeHub();
       if (typeof exitLiveBroadcastModeCleanup === 'function') exitLiveBroadcastModeCleanup();
@@ -45402,7 +45451,6 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       if (rosterWebpage) rosterWebpage.classList.add('hidden');
       if (unifiedMatchBar) unifiedMatchBar.classList.remove('hidden');
       if (workspaceGrid) workspaceGrid.classList.remove('hidden');
-      if (typeof setLayoutMode === 'function') setLayoutMode('split');
 
       let targetJ = optJersey || localStorage.getItem('tigers_my_jersey') || currentJersey || '23';
       if (!ROSTER_POSITIONS[String(targetJ)]) targetJ = '23';
@@ -45506,6 +45554,8 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       const allClips = getCoachingTrayClips();
       const c = allClips.find(x => x.id === clipId);
       if (!c) return;
+      // Reveal video player side-by-side now that the player clicked to watch this homework clip!
+      revealVideoForPlayerClip();
       const noteText = c.coach_notes || c.ai_summary || "Watch this sequence closely to observe positioning and stick awareness.";
       if (typeof isTheaterMode !== 'undefined' && isTheaterMode && isFlyoutOpen) toggleFlyoutDrawer(false);
 
@@ -46081,6 +46131,9 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
     }
 
     function playShiftClip(startSec, endSec, desc, shiftId) {
+      if (currentMode === 'player_analytics' && typeof revealVideoForPlayerClip === 'function') {
+        revealVideoForPlayerClip();
+      }
       if (typeof isTheaterMode !== 'undefined' && isTheaterMode && isFlyoutOpen) {
         toggleFlyoutDrawer(false);
       }
@@ -47639,35 +47692,37 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
             const lu = resolveShiftLineup(sh);
             const nums = (lu.skaters || []).map(sk => sk.num).filter(Boolean);
             if (nums.length) {
-              onIceBadges = `<span class="text-[9px] font-mono text-slate-600 bg-white/80 border border-slate-200 px-1.5 py-0.2 rounded">On Ice: #${nums.join(' #')}</span>`;
+              onIceBadges = `<span class="text-[9px] font-bold uppercase tracking-wider text-slate-500 mr-1">Est. Players on Ice:</span> ` + nums.map(n => `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-300 font-mono font-bold text-[10px] mr-1">#${n}</span>`).join('');
             }
           }
         }
 
         return `
-          <div class="p-2.5 rounded-xl border ${borderCls} ${bgCls} space-y-1.5 shadow-2xs transition">
-            <div class="flex items-center justify-between gap-1.5 flex-wrap">
+          <div class="p-3 rounded-xl border ${borderCls} bg-white space-y-2 shadow-2xs transition">
+            <!-- Row 1: Clip #, Video Time, Period, Category + Play / Assign -->
+            <div class="flex items-center justify-between gap-2 flex-wrap">
               <div class="flex items-center gap-1.5 flex-wrap">
-                ${s.shift_id ? `<span class="px-1.5 py-0.5 rounded bg-slate-900 text-tigersGold font-mono font-black text-[9px]">SHIFT #${s.shift_id}</span>` : ''}
+                ${s.shift_id ? `<span class="px-2 py-0.5 rounded-md bg-slate-900 text-tigersGold font-mono font-black text-[10px]">CLIP #${s.shift_id}</span>` : ''}
+                <span class="text-xs font-mono font-bold text-slate-900">${formatMinSec(s.startSec)} – ${formatMinSec(s.endSec)}</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200 font-bold text-[10px]">Period ${s.period}</span>
                 ${typeBadge}
-                <span class="font-bold text-slate-900 text-xs">${s.category}</span>
-                <span class="text-[10px] font-mono text-slate-500">P${s.period} • ${formatMinSec(s.startSec)} - ${formatMinSec(s.endSec)}</span>
-                ${onIceBadges}
-                ${assignedList.length > 0 ? `<span class="px-1.5 py-0.2 rounded bg-emerald-600 text-white font-mono font-bold text-[9px]">👤 #${assignedList.join(', #')}</span>` : ''}
+                ${assignedList.length > 0 ? `<span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white font-mono font-bold text-[9px]">👤 Assigned: #${assignedList.join(', #')}</span>` : ''}
               </div>
-              <div class="flex items-center gap-1 shrink-0">
-                <button onclick="playClip(${s.startSec}, ${s.endSec}, '${s.title.replace(/'/g, "\\'")}', '${s.shift_id || s.id}'); if(typeof isTheaterMode !== 'undefined' && isTheaterMode && isFlyoutOpen) toggleFlyoutDrawer(false);" class="px-2 py-1 rounded-lg bg-white hover:bg-tigersGold hover:text-slate-950 text-slate-800 font-bold text-[10px] border border-slate-300 cursor-pointer transition shadow-2xs flex items-center gap-1">
-                  <span>▶️</span> <span>Play</span>
-                </button>
-                <button onclick="${matchedTrayClip ? `openEditTrayClipModal('${matchedTrayClip.id}')` : `assignAiSuggestionToPlayer('${s.id}')`}" title="Assign to Player Homework with Note & Voice" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-tigersGold font-black text-[10px] cursor-pointer transition shadow-2xs flex items-center gap-1">
-                  <span>📌</span> <span>${assignedList.length > 0 ? 'Edit Assign' : 'Assign'}</span>
-                </button>
-                <button onclick="addAiSuggestionToTray('${s.id}')" title="Quick-pin to Team Tray" class="px-2 py-1 rounded-lg ${alreadySaved ? 'bg-emerald-600 text-white' : 'bg-amber-500 hover:bg-amber-400 text-slate-950'} font-bold text-[10px] cursor-pointer transition shadow-2xs flex items-center gap-1">
-                  <span>${alreadySaved ? '✅' : '➕'}</span> <span>${alreadySaved ? 'Saved' : 'Tray'}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${isCoach ? `
+                  <button onclick="${matchedTrayClip ? `openEditTrayClipModal('${matchedTrayClip.id}')` : `assignAiSuggestionToPlayer('${s.id}')`}" title="Assign to Player Homework with Note & Voice" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-tigersGold font-black text-[10px] cursor-pointer transition shadow-2xs flex items-center gap-1">
+                    <span>📌</span> <span>${assignedList.length > 0 ? 'Edit Assign' : 'Assign to Player'}</span>
+                  </button>
+                ` : ''}
+                <button onclick="playClip(${s.startSec}, ${s.endSec}, '${s.title.replace(/'/g, "\\'")}', '${s.shift_id || s.id}'); if(typeof isTheaterMode !== 'undefined' && isTheaterMode && isFlyoutOpen) toggleFlyoutDrawer(false);" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[10px] uppercase cursor-pointer transition shadow-2xs">
+                  ▶ Play
                 </button>
               </div>
             </div>
-            <p class="text-[11px] text-slate-700 leading-relaxed font-medium">${s.tactical_insight}</p>
+            <!-- Row 2: Description -->
+            <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(s.tactical_insight)}</p>
+            <!-- Row 3: Estimated Players on Ice -->
+            ${onIceBadges ? `<div class="pt-1 border-t border-slate-100 text-[10px]">${onIceBadges}</div>` : ''}
           </div>
         `;
       }).join('');
@@ -48327,83 +48382,70 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
               ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase bg-rose-50 text-rose-800 border border-rose-300" title="Defensive Zone">🔴 D-Zone</span>`
               : `<span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase bg-slate-100 text-slate-700 border border-slate-300" title="Neutral Zone">⚪ N-Zone</span>`);
 
-        const centerNum = c.center_id || lineup.skaters.find(s => s.role === 'C')?.num || 9;
-        const faceoffBadge = `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-sky-50 text-sky-800 border border-sky-200" title="Faceoff Puck Drop">🎯 FO #${centerNum}</span>`;
-        const goalBadge = c.is_tigers_goal
-          ? `<span class="px-2 py-0.5 rounded text-[9px] font-black uppercase bg-emerald-500 text-white shadow-2xs">🚨 Tigers Goal #${c.goal_number || 1}</span>`
-          : (c.is_opp_goal
-              ? `<span class="px-2 py-0.5 rounded text-[9px] font-black uppercase bg-rose-500 text-white shadow-2xs">🥅 Opp Goal #${c.opp_goal_number || 1}</span>`
-              : '');
+        // Clean Clip Category Badge
+        const stStateUpper = String(c.strength_state || '5v5').toUpperCase();
+        let clipCatBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-300">🏒 Even Strength</span>`;
+        if (c.is_tigers_goal) {
+          clipCatBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-emerald-600 text-white">🚨 Tigers Goal #${c.goal_number || 1}</span>`;
+        } else if (c.is_opp_goal) {
+          clipCatBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-rose-600 text-white">🥅 Opp Goal #${c.opp_goal_number || 1}</span>`;
+        } else if (stStateUpper.includes('PP') || stStateUpper.includes('POWER')) {
+          clipCatBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-amber-100 text-amber-900 border border-amber-300">⚡ Power Play</span>`;
+        } else if (stStateUpper.includes('PK') || stStateUpper.includes('PENALTY') || stStateUpper.includes('SHORT')) {
+          clipCatBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-indigo-100 text-indigo-900 border border-indigo-300">🛡️ Penalty Kill</span>`;
+        } else if (hasBreakout && bo.successful) {
+          clipCatBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-300">🟢 Good Play (${bo.breakout_type || 'Breakout'})</span>`;
+        } else if (hasBreakout && !bo.successful) {
+          clipCatBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-50 text-rose-800 border border-rose-300">🔴 Coaching Fix (Turnover)</span>`;
+        } else if (zoneLower.includes('offensive')) {
+          clipCatBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">🟢 O-Zone Attack</span>`;
+        } else if (zoneLower.includes('defensive')) {
+          clipCatBadge = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-800 border border-slate-300">🛡️ D-Zone Coverage</span>`;
+        }
 
-        const voiceMemoData = (typeof getCoachVoiceNote === 'function') ? getCoachVoiceNote(shiftId) : null;
-        const hasVoiceMemo = Boolean(voiceMemoData);
+        const detectedSkaters = lineup.skaters.filter(sk => sk.num);
+        const estPlayersHtml = detectedSkaters.length > 0
+          ? detectedSkaters.map(sk => {
+              const isSelected = String(sk.num) === String(currentJersey);
+              const chipCls = isSelected
+                ? 'bg-tigersGold text-slate-950 font-black ring-1 ring-slate-900'
+                : 'bg-slate-100 hover:bg-amber-100 text-slate-800 border border-slate-300';
+              const clickAttr = isCoach ? `onclick="event.stopPropagation(); openPlayerShiftConfirmPopover(event, '${shiftId}', '${sk.role}', '${sk.num}', '${escapeHtml(sk.name)}')" title="Click to verify or change #${sk.num} ${escapeHtml(sk.name)}"` : '';
+              return `<span ${clickAttr} class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold ${isCoach ? 'cursor-pointer' : ''} ${chipCls}">#${sk.num}</span>`;
+            }).join('')
+          : `<span class="text-[10px] text-slate-400 italic">Line unconfirmed</span>`;
+
+        const timeRangeStr = `${Math.floor(startSec/60)}:${Math.floor(startSec%60).toString().padStart(2,'0')} – ${Math.floor(endSec/60)}:${Math.floor(endSec%60).toString().padStart(2,'0')}`;
 
         card.innerHTML = `
-          <div class="flex items-center justify-between gap-1.5 mb-1">
-            <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
-              <span class="px-1.5 py-0.5 rounded text-[9px] font-display font-bold bg-amber-100 text-amber-900 border border-amber-300 shrink-0">P${periodNum}</span>
-              <span class="text-[11px] text-slate-900 font-mono font-bold shrink-0">
-                ${Math.floor(startSec/60)}:${Math.floor(startSec%60).toString().padStart(2,'0')} - ${Math.floor(endSec/60)}:${Math.floor(endSec%60).toString().padStart(2,'0')}
-              </span>
-              <span class="text-[10px] text-slate-500 font-mono">(${duration}s)</span>
-              ${zoneBadge}
-              ${faceoffBadge}
-              ${goalBadge}
-              ${isActive ? '<span class="px-1.5 py-0.5 rounded bg-tigersGold text-slate-950 font-black text-[8px] uppercase">Active</span>' : ''}
+          <!-- Row 1: Clip #, Video Time, Period, Category + Play / Assign -->
+          <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md bg-slate-900 text-tigersGold font-mono font-black text-[10px]">CLIP #${shiftId}</span>
+              <span class="text-xs text-slate-900 font-mono font-bold">${timeRangeStr}</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-900 border border-amber-200">Period ${periodNum}</span>
+              ${clipCatBadge}
+              ${isActive ? '<span class="px-1.5 py-0.5 rounded bg-tigersGold text-slate-950 font-black text-[9px] uppercase">Playing</span>' : ''}
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              ${unconfirmedPrompt}
-              ${confBadge}
-              ${isShiftVerifiedByCommunity(currentGame.id, shiftId)
-                ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-0.5" title="Verified by Team Family"><span>✅</span> <span>Verified</span></span>`
-                : `<button onclick="quickVerifyShift(${shiftId}, event)" title="Verify player was on this shift" class="text-[9px] px-1.5 py-0.5 rounded-lg bg-slate-100 hover:bg-emerald-100 border border-slate-300 text-slate-700 hover:text-emerald-800 font-bold cursor-pointer transition flex items-center gap-1 shadow-2xs"><span>✅</span> <span>Verify</span></button>`
-              }
-              ${hasVoiceMemo 
-                ? `<button onclick="playCoachVoiceNote(${shiftId}, event)" title="Listen to Coach Voice Memo (${voiceMemoData.durationSec || ''}s)" class="text-xs px-2 py-0.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 border border-emerald-400 text-emerald-950 font-black cursor-pointer transition flex items-center gap-1 shadow-2xs"><span>🔊</span> <span>Memo</span></button>`
-                : (isCoach ? `<button onclick="toggleCoachVoiceMemoRecording(${shiftId}, event)" id="voice-memo-btn-${shiftId}" title="Record 1-Tap Coach Voice Memo for Shift" class="text-xs px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-800 font-bold cursor-pointer transition flex items-center gap-1 shadow-2xs"><span>🎙️</span> <span class="hidden sm:inline">Voice</span></button>` : '')
-              }
-              <button onclick="openSavePassportModalFromShift(${shiftId}, event)" title="Save to Player Passport" class="text-xs px-2 py-0.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-300 text-indigo-900 font-bold cursor-pointer transition flex items-center gap-1 shadow-2xs">
-                <span>🪪</span> <span class="hidden sm:inline">Passport</span>
-              </button>
-              ${isCoach ? `<button onclick="quickAssignShiftToPlayer(${shiftId}, event)" title="Assign shift + coach note to a player's homework tray" class="text-xs px-2 py-0.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-bold cursor-pointer transition flex items-center gap-1 shadow-2xs">
-                <span>📌</span> <span class="hidden sm:inline">Assign</span>
+            <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
+              ${isCoach ? `<button type="button" onclick="quickAssignShiftToPlayer('${shiftId}', event)" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-tigersGold font-black text-[10px] cursor-pointer transition shadow-2xs flex items-center gap-1">
+                <span>📌</span> <span>Assign to Player</span>
               </button>` : ''}
-              <button onclick="quickFlagShiftToTray(${shiftId}, event)" title="Save to Coaching Film Tray" class="text-xs px-2 py-0.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold cursor-pointer transition flex items-center gap-1 shadow-2xs">
-                <span>⭐</span> <span class="hidden sm:inline">Tray</span>
-              </button>
-              <button onclick="toggleStarShift(${shiftId}, event)" title="Bookmark shift" class="text-sm leading-none cursor-pointer ${starred ? 'text-amber-500' : 'text-slate-400 hover:text-amber-500'}">
-                ${starred ? '⭐' : '☆'}
+              <button type="button" onclick="playShiftClip(${startSec}, ${endSec}, '${safeDesc}', '${shiftId}')" class="px-2.5 py-1 bg-tigersGold hover:bg-tigersGoldBright text-slate-950 font-black text-[10px] uppercase rounded-lg transition cursor-pointer shadow-2xs">
+                ▶ Play
               </button>
             </div>
           </div>
 
-          <div class="text-xs font-medium text-slate-800 leading-snug mb-2">${desc}</div>
+          <!-- Row 2: Plain-English Description -->
+          <div class="text-xs text-slate-700 leading-relaxed mb-2">${escapeHtml(desc)}</div>
 
-          <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1.5 border-t border-slate-100">
-            <div class="flex flex-wrap items-center gap-1">
-              <span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase bg-amber-50 text-amber-900 border border-amber-200">
-                ${c.strength_state || '5v5'}
-              </span>
-              ${hasBreakout ? `
-                <span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase ${bo.successful ? 'bg-emerald-50 text-emerald-700 border border-emerald-300' : 'bg-rose-50 text-rose-700 border border-rose-300'}">
-                  ${bo.breakout_type || 'Exit'} (${bo.successful ? 'Clean' : 'Turnover'})
-                </span>
-              ` : ''}
-              ${playerChips}
-            </div>
-
-            <div class="flex items-center gap-1 ml-auto" onclick="event.stopPropagation()">
-              <select onchange="overrideShiftLine(${shiftId}, this.value)" title="Assign shift to Line 1, 2, or 3" class="text-[9px] py-0.5 px-1 bg-white border border-slate-300 rounded text-slate-800 focus:outline-none cursor-pointer">
-                <option value="">Line...</option>
-                <option value="Line 1">Line 1</option>
-                <option value="Line 2">Line 2</option>
-                <option value="Line 3">Line 3</option>
-                <option value="PP 1">PP 1</option>
-                <option value="PK 1">PK 1</option>
-              </select>
-              <button onclick="playShiftClip(${startSec}, ${endSec}, '${safeDesc}', ${shiftId})" class="px-2.5 py-1 bg-tigersGold hover:bg-tigersGoldBright text-slate-950 font-display font-bold text-[10px] uppercase tracking-wider rounded-lg transition cursor-pointer shadow-sm">
-                ▶ Play
-              </button>
+          <!-- Row 3: Estimated Players on Ice -->
+          <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-100 text-[10px]">
+            <div class="flex items-center gap-1 flex-wrap">
+              <span class="font-bold text-slate-500 uppercase tracking-wider text-[9px]">Est. Players on Ice:</span>
+              ${estPlayersHtml}
+              ${isCoach ? `<button type="button" onclick="event.stopPropagation(); openQuickRosterTagModal('${shiftId}', 'C')" class="px-1.5 py-0.5 rounded text-[9px] font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-300 cursor-pointer">+ Edit #</button>` : ''}
             </div>
           </div>
         `;
@@ -48986,6 +49028,9 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
     }
 
     function startContinuousReel(targetJersey) {
+      if (currentMode === 'player_analytics' && typeof revealVideoForPlayerClip === 'function') {
+        revealVideoForPlayerClip();
+      }
       if (targetJersey && targetJersey !== currentJersey) {
         selectPlayer(targetJersey);
       }
@@ -67749,8 +67794,8 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       if (unifiedMatchBar) unifiedMatchBar.classList.remove('hidden');
       if (workspaceGrid) workspaceGrid.classList.remove('hidden');
 
-      if (typeof setLayoutMode === 'function') setLayoutMode('split');
       if (typeof selectPlayer === 'function') selectPlayer(String(jersey || '23'), true);
+      if (typeof switchViewMode === 'function') switchViewMode('player_analytics');
       if (!isFlyoutPinned) toggleAppSidebar(false);
     }
 
@@ -69458,46 +69503,66 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
             const isInTray = savedClips.some(c => c.game_id === gId && Number(c.start_seconds) === startSec);
             const targetFolder = s.is_tigers_goal ? 'tigers_goals' : (s.is_opp_goal ? 'opp_goals' : (stUpper.includes('PP') ? 'powerplay' : (stUpper.includes('PK') ? 'penalty_kill' : 'teaching')));
 
+            // Unified Clean Category Badge
+            let catLabelHtml = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-300">🏒 Even Strength</span>`;
+            if (s.is_tigers_goal) {
+              catLabelHtml = `<span class="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-emerald-600 text-white">🚨 Tigers Goal #${s.goal_number || 1}</span>`;
+            } else if (s.is_opp_goal) {
+              catLabelHtml = `<span class="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-rose-600 text-white">🥅 ${escapeHtml(opp)} Goal #${s.opp_goal_number || 1}</span>`;
+            } else if (stUpper.includes('PP')) {
+              catLabelHtml = `<span class="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-amber-100 text-amber-900 border border-amber-300">⚡ Power Play</span>`;
+            } else if (stUpper.includes('PK')) {
+              catLabelHtml = `<span class="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-indigo-100 text-indigo-900 border border-indigo-300">🛡️ Penalty Kill</span>`;
+            } else if (boRes.includes('Success')) {
+              catLabelHtml = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-300">🟢 Good Play (${escapeHtml(boType)})</span>`;
+            } else if (boRes.includes('Turnover') || boRes.includes('Icing')) {
+              catLabelHtml = `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-50 text-rose-800 border border-rose-300">🔴 Coaching Fix (Turnover)</span>`;
+            }
+
+            const cleanPlayersHtml = onIceArr.length > 0
+              ? onIceArr.map(p => {
+                  const j = p.jersey || p;
+                  return `<span onclick="event.stopPropagation(); if(typeof filterByPlayer==='function') filterByPlayer('${j}');" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-amber-100 text-slate-800 font-mono font-bold text-[10px] border border-slate-300 cursor-pointer" title="Filter clips for #${j}">#${j}</span>`;
+                }).join('')
+              : `<span class="text-[10px] text-slate-400 italic">Line unconfirmed</span>`;
+
             return `
-              <div onclick="playClip(${startSec}, ${endSec}, ${s.shift_id || 1})" class="p-3 rounded-xl bg-[var(--bg-surface)] hover:bg-[var(--bg-panel)] border ${s.is_tigers_goal ? 'border-emerald-400 bg-emerald-50/20' : (s.is_opp_goal ? 'border-rose-300 bg-rose-50/20' : 'border-[var(--border-color)]')} hover:border-amber-400 cursor-pointer transition space-y-2 group shadow-2xs">
+              <div onclick="playClip(${startSec}, ${endSec}, '${safeNotes}', '${s.shift_id || 1}')" class="p-3 rounded-xl bg-white hover:bg-amber-50/30 border ${s.is_tigers_goal ? 'border-emerald-400' : (s.is_opp_goal ? 'border-rose-300' : 'border-slate-200')} hover:border-amber-400 cursor-pointer transition space-y-2 shadow-2xs">
+                <!-- Row 1: Clip #, Video Time, Period, Category + Play / Assign -->
                 <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 font-mono font-black text-xs">
-                      SHIFT #${s.shift_id || 1}
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-tigersGold font-mono font-black text-[10px]">
+                      CLIP #${s.shift_id || 1}
                     </span>
-                    <span class="font-mono font-black text-slate-900 text-sm">
-                      P${s.period || 1} • ${formatTime(startSec)} - ${formatTime(endSec)} <span class="text-slate-500 font-normal">(${durSec}s)</span>
+                    <span class="font-mono font-bold text-slate-900 text-xs">
+                      ${formatTime(startSec)} – ${formatTime(endSec)}
                     </span>
-                    <span class="px-2 py-0.5 rounded font-mono text-xs ${strengthBadgeClass}">${strength}</span>
-                    <span class="px-2 py-0.5 rounded font-mono font-bold text-xs border ${zoneBadgeClass}">${zoneShort}</span>
-                    ${goalBadgeHtml}
+                    <span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200 font-bold text-[10px]">
+                      Period ${s.period || 1}
+                    </span>
+                    ${catLabelHtml}
                   </div>
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" onclick="event.stopPropagation(); quickAddShiftToCoachTray(${startSec}, ${endSec}, '${safeTitle}', '${safeNotes}', ${s.shift_id || 1}, '${targetFolder}')" class="px-2.5 py-1 rounded-lg ${isInTray ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 hover:bg-slate-700 text-amber-300'} font-bold text-xs border border-amber-400/50 cursor-pointer transition" title="Save to Coach's Film Tray for Video Review Prep">
-                      ${isInTray ? '⭐ In Tray' : '⭐ + Tray'}
-                    </button>
-                    <button type="button" onclick="event.stopPropagation(); playClip(${startSec}, ${endSec}, ${s.shift_id || 1})" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-2xs cursor-pointer">
-                      ▶ Play Shift
+                  <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
+                    ${isCoach ? `
+                      <button type="button" onclick="quickAssignShiftToPlayer('${s.shift_id || 1}', event)" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-tigersGold font-black text-[10px] cursor-pointer transition flex items-center gap-1">
+                        <span>📌</span> <span>Assign to Player</span>
+                      </button>
+                    ` : ''}
+                    <button type="button" onclick="playClip(${startSec}, ${endSec}, '${safeNotes}', '${s.shift_id || 1}')" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[10px] uppercase shadow-2xs cursor-pointer">
+                      ▶ Play
                     </button>
                   </div>
                 </div>
 
-                <div class="flex items-center gap-1.5 flex-wrap text-xs">
-                  <span class="px-2 py-0.5 rounded font-semibold bg-indigo-50 text-indigo-900 border border-indigo-200">🏒 ${boType}</span>
-                  ${boRes ? `<span class="px-2 py-0.5 rounded font-semibold border ${boResClass}">${boRes}</span>` : ''}
-                  ${foCenter ? `<span class="px-2 py-0.5 rounded font-mono font-bold bg-purple-50 text-purple-800 border border-purple-200">${foCenter}</span>` : ''}
-                  <span class="px-2 py-0.5 rounded font-mono text-slate-600 bg-slate-100 border border-slate-200">${conf}</span>
+                <!-- Row 2: Description -->
+                <div class="text-xs text-slate-700 leading-relaxed">
+                  ${escapeHtml(notesText)}
                 </div>
 
-                ${onIceHtml ? `
-                  <div class="flex items-center gap-1.5 flex-wrap pt-0.5">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">On Ice:</span>
-                    ${onIceHtml}
-                  </div>
-                ` : ''}
-
-                <div class="text-sm text-slate-700 bg-slate-50/90 px-2.5 py-1.5 rounded-lg border border-slate-200/80 leading-snug">
-                  📋 ${notesText}
+                <!-- Row 3: Estimated Players on Ice -->
+                <div class="flex items-center gap-1 flex-wrap pt-1.5 border-t border-slate-100">
+                  <span class="text-[9px] font-bold uppercase tracking-wider text-slate-500 mr-0.5">Est. Players on Ice:</span>
+                  ${cleanPlayersHtml}
                 </div>
               </div>
             `;
