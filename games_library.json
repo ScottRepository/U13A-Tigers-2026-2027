@@ -41,6 +41,103 @@
   },
   "games": [
     {
+      "id": "game_k-oxXfdu2GU",
+      "title": "12.1.2026 Tigers Vs. Barrie",
+      "youtube_video_id": "k-oxXfdu2GU",
+      "date": "2026-12-01",
+      "opponent": "Barrie Colts",
+      "periods": {
+        "1": 60,
+        "2": 1642,
+        "3": 3150
+      },
+      "period_ends": null,
+      "period_lengths": {
+        "1": 600,
+        "2": 900,
+        "3": 900
+      },
+      "ai_engine": "Pending AI Scan",
+      "analyzed_at": null,
+      "teamsnap": {
+        "date": "2026-01-12",
+        "time": "Game Time",
+        "arena": "Aurora Community Centre - Pad 1",
+        "address": "1 Community Centre Ln, Aurora, ON L4G 7B1",
+        "maps_url": "https://maps.google.com/?q=Aurora+Community+Centre",
+        "home_away": "Home",
+        "jersey": "Home (White)",
+        "is_home": true
+      },
+      "shifts": [],
+      "players": {},
+      "coaching_clips": {
+        "powerplay": [],
+        "penalty_kill": [],
+        "offensive_zone": [],
+        "defensive_zone": [],
+        "neutral_zone": []
+      },
+      "analytics": {
+        "active_play_time": "Pending Scan",
+        "breakouts": {
+          "attempts": 0,
+          "successes": 0,
+          "success_pct": "0%"
+        }
+      },
+      "ai_verified": false,
+      "ai_confidence_avg": null,
+      "top_clips": [],
+      "boxscore": {
+        "source": "GameSheet Official",
+        "gameId": 3208427,
+        "gameCode": "U13A-RS-175",
+        "date": "Dec 1, 2026",
+        "opp": "Barrie Colts",
+        "vsAt": "vs",
+        "score": "1-2",
+        "gf": 1,
+        "ga": 2,
+        "ppGoals": 0,
+        "ppOpps": 1,
+        "pkGoalsAllowed": 0,
+        "pkOpps": 2,
+        "shotsFor": 0,
+        "shotsAgainst": 0,
+        "pim": 4,
+        "tigersPim": 4,
+        "oppPim": 2,
+        "goalLog": [
+          {
+            "type": "goal",
+            "period": 3,
+            "clockTime": "06:00",
+            "team": "opp",
+            "teamName": "Barrie Colts U13-1 A White",
+            "scorer": ""
+          },
+          {
+            "type": "goal",
+            "period": 3,
+            "clockTime": "03:32",
+            "team": "tigers",
+            "teamName": "Aurora Tigers U13 A",
+            "scorer": ""
+          },
+          {
+            "type": "goal",
+            "period": 3,
+            "clockTime": "03:18",
+            "team": "opp",
+            "teamName": "Barrie Colts U13-1 A White",
+            "scorer": ""
+          }
+        ],
+        "penaltyLog": []
+      }
+    },
+    {
       "id": "game_ncNuBQejaCY",
       "title": "11.29.2026 Tigers Vs. Richmond Hill",
       "youtube_video_id": "ncNuBQejaCY",
@@ -4347,8 +4444,8 @@
           "end_seconds": 1261,
           "verified": true,
           "align_status": "AI Visual + Clock Verified",
-          "label": "🥅 RICHMOND HILL JAGUARS GOAL #1 (P2 14:05)",
-          "description": "🥅 RICHMOND HILL JAGUARS GOAL #1 (P2 14:05) — Official GameSheet P2 @ 14:05 (AI Visual + Clock Verified)"
+          "label": "\ud83e\udd45 RICHMOND HILL JAGUARS GOAL #1 (P2 14:05)",
+          "description": "\ud83e\udd45 RICHMOND HILL JAGUARS GOAL #1 (P2 14:05) \u2014 Official GameSheet P2 @ 14:05 (AI Visual + Clock Verified)"
         },
         {
           "clip_id": "gs_goal_2",
@@ -4359,8 +4456,8 @@
           "end_seconds": 1261,
           "verified": true,
           "align_status": "AI Visual + Clock Verified",
-          "label": "🥅 RICHMOND HILL JAGUARS GOAL #2 (P2 13:15)",
-          "description": "🥅 RICHMOND HILL JAGUARS GOAL #2 (P2 13:15) — Official GameSheet P2 @ 13:15 (AI Visual + Clock Verified)"
+          "label": "\ud83e\udd45 RICHMOND HILL JAGUARS GOAL #2 (P2 13:15)",
+          "description": "\ud83e\udd45 RICHMOND HILL JAGUARS GOAL #2 (P2 13:15) \u2014 Official GameSheet P2 @ 13:15 (AI Visual + Clock Verified)"
         },
         {
           "clip_id": "gs_goal_3",
@@ -4371,8 +4468,8 @@
           "end_seconds": 1705,
           "verified": true,
           "align_status": "AI Visual + Clock Verified",
-          "label": "🥅 RICHMOND HILL JAGUARS GOAL #3 (P2 08:07)",
-          "description": "🥅 RICHMOND HILL JAGUARS GOAL #3 (P2 08:07) — Official GameSheet P2 @ 08:07 (AI Visual + Clock Verified)"
+          "label": "\ud83e\udd45 RICHMOND HILL JAGUARS GOAL #3 (P2 08:07)",
+          "description": "\ud83e\udd45 RICHMOND HILL JAGUARS GOAL #3 (P2 08:07) \u2014 Official GameSheet P2 @ 08:07 (AI Visual + Clock Verified)"
         },
         {
           "clip_id": "gs_goal_4",
@@ -4383,8 +4480,8 @@
           "end_seconds": 1705,
           "verified": true,
           "align_status": "AI Visual + Clock Verified",
-          "label": "🥅 RICHMOND HILL JAGUARS GOAL #4 (P2 07:06)",
-          "description": "🥅 RICHMOND HILL JAGUARS GOAL #4 (P2 07:06) — Official GameSheet P2 @ 07:06 (AI Visual + Clock Verified)"
+          "label": "\ud83e\udd45 RICHMOND HILL JAGUARS GOAL #4 (P2 07:06)",
+          "description": "\ud83e\udd45 RICHMOND HILL JAGUARS GOAL #4 (P2 07:06) \u2014 Official GameSheet P2 @ 07:06 (AI Visual + Clock Verified)"
         },
         {
           "clip_id": "gs_goal_5",
@@ -4395,8 +4492,8 @@
           "end_seconds": 1705,
           "verified": true,
           "align_status": "AI Visual + Clock Verified",
-          "label": "🥅 RICHMOND HILL JAGUARS GOAL #5 (P2 06:15)",
-          "description": "🥅 RICHMOND HILL JAGUARS GOAL #5 (P2 06:15) — Official GameSheet P2 @ 06:15 (AI Visual + Clock Verified)"
+          "label": "\ud83e\udd45 RICHMOND HILL JAGUARS GOAL #5 (P2 06:15)",
+          "description": "\ud83e\udd45 RICHMOND HILL JAGUARS GOAL #5 (P2 06:15) \u2014 Official GameSheet P2 @ 06:15 (AI Visual + Clock Verified)"
         },
         {
           "clip_id": "gs_goal_6",
@@ -4407,8 +4504,8 @@
           "end_seconds": 2560,
           "verified": true,
           "align_status": "AI Visual + Clock Verified",
-          "label": "🥅 RICHMOND HILL JAGUARS GOAL #6 (P3 14:21)",
-          "description": "🥅 RICHMOND HILL JAGUARS GOAL #6 (P3 14:21) — Official GameSheet P3 @ 14:21 (AI Visual + Clock Verified)"
+          "label": "\ud83e\udd45 RICHMOND HILL JAGUARS GOAL #6 (P3 14:21)",
+          "description": "\ud83e\udd45 RICHMOND HILL JAGUARS GOAL #6 (P3 14:21) \u2014 Official GameSheet P3 @ 14:21 (AI Visual + Clock Verified)"
         },
         {
           "clip_id": "gs_goal_7",
@@ -4419,8 +4516,8 @@
           "end_seconds": 2910,
           "verified": true,
           "align_status": "AI Visual + Clock Verified",
-          "label": "🥅 RICHMOND HILL JAGUARS GOAL #7 (P3 09:25)",
-          "description": "🥅 RICHMOND HILL JAGUARS GOAL #7 (P3 09:25) — Official GameSheet P3 @ 09:25 (AI Visual + Clock Verified)"
+          "label": "\ud83e\udd45 RICHMOND HILL JAGUARS GOAL #7 (P3 09:25)",
+          "description": "\ud83e\udd45 RICHMOND HILL JAGUARS GOAL #7 (P3 09:25) \u2014 Official GameSheet P3 @ 09:25 (AI Visual + Clock Verified)"
         },
         {
           "clip_id": "pk_shift_4",
@@ -4430,7 +4527,7 @@
           "end_seconds": 661,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P1 (10:16)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P1 (10:16)",
           "description": "Tigers defended an extended defensive-zone cycle after the D-zone draw before executing a controlled wall breakout at 12:40 to transition into the offensive zone."
         },
         {
@@ -4441,7 +4538,7 @@
           "end_seconds": 919,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P1 (14:34)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P1 (14:34)",
           "description": "Disciplined 4-skater penalty kill unit absorbs initial pressure off the D-zone draw, clears along the boards to generate a brief shorthanded rush, and forces a corner stoppage."
         },
         {
@@ -4452,7 +4549,7 @@
           "end_seconds": 1035,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P1 (16:30)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P1 (16:30)",
           "description": "Tigers PK unit loses the D-Zone draw and defends extended cycle pressure before breaking out through the neutral zone to kill #11 Bichay's penalty."
         },
         {
@@ -4463,7 +4560,7 @@
           "end_seconds": 1255,
           "verified": true,
           "align_status": "Verified 5v4 Power Play",
-          "label": "⚡ POWER PLAY • P2 (20:15)",
+          "label": "\u26a1 POWER PLAY \u2022 P2 (20:15)",
           "description": "Tigers execute a clean rim breakout on the power play, but get beaten along the wall at the offensive blue line and surrender a shorthanded goal off the rush."
         },
         {
@@ -4474,7 +4571,7 @@
           "end_seconds": 1993,
           "verified": true,
           "align_status": "Verified 5v4 Power Play",
-          "label": "⚡ POWER PLAY • P2 (32:41)",
+          "label": "\u26a1 POWER PLAY \u2022 P2 (32:41)",
           "description": "Simplify power play entries and win the initial board battles to establish zone setup."
         },
         {
@@ -4485,7 +4582,7 @@
           "end_seconds": 2058,
           "verified": true,
           "align_status": "Verified 5v4 Power Play",
-          "label": "⚡ POWER PLAY • P2 (34:05)",
+          "label": "\u26a1 POWER PLAY \u2022 P2 (34:05)",
           "description": "Strong power play breakout was cut short by a Tigers penalty in the offensive zone."
         },
         {
@@ -4496,7 +4593,7 @@
           "end_seconds": 2159,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P2 (35:14)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P2 (35:14)",
           "description": "Disciplined penalty kill box and timely clears down the ice kept Richmond Hill to perimeter shots."
         },
         {
@@ -4507,7 +4604,7 @@
           "end_seconds": 3024,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P3 (49:39)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P3 (49:39)",
           "description": "Disciplined four-player box cleared the zone multiple times on the penalty kill to deny Richmond Hill clean shooting lanes."
         },
         {
@@ -4518,7 +4615,7 @@
           "end_seconds": 3104,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P3 (50:59)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P3 (50:59)",
           "description": "Killed off the remaining penalty time and pushed play into the offensive zone to earn a stoppage."
         }
       ]
@@ -7879,8 +7976,8 @@
           "end_seconds": 1131,
           "verified": true,
           "align_status": "AI Visual + Clock Verified",
-          "label": "🥅 BARRIE COLTS U13-2 A BLUE GOAL #1 (P1 06:49)",
-          "description": "🥅 BARRIE COLTS U13-2 A BLUE GOAL #1 (P1 06:49) — Official GameSheet P1 @ 06:49 (AI Visual + Clock Verified)"
+          "label": "\ud83e\udd45 BARRIE COLTS U13-2 A BLUE GOAL #1 (P1 06:49)",
+          "description": "\ud83e\udd45 BARRIE COLTS U13-2 A BLUE GOAL #1 (P1 06:49) \u2014 Official GameSheet P1 @ 06:49 (AI Visual + Clock Verified)"
         },
         {
           "clip_id": "gs_goal_2",
@@ -7891,8 +7988,8 @@
           "end_seconds": 1131,
           "verified": true,
           "align_status": "AI Visual + Clock Verified",
-          "label": "🥅 BARRIE COLTS U13-2 A BLUE GOAL #2 (P1 04:44)",
-          "description": "🥅 BARRIE COLTS U13-2 A BLUE GOAL #2 (P1 04:44) — Official GameSheet P1 @ 04:44 (AI Visual + Clock Verified)"
+          "label": "\ud83e\udd45 BARRIE COLTS U13-2 A BLUE GOAL #2 (P1 04:44)",
+          "description": "\ud83e\udd45 BARRIE COLTS U13-2 A BLUE GOAL #2 (P1 04:44) \u2014 Official GameSheet P1 @ 04:44 (AI Visual + Clock Verified)"
         },
         {
           "clip_id": "gs_goal_3",
@@ -7903,8 +8000,8 @@
           "end_seconds": 1833,
           "verified": true,
           "align_status": "AI Visual + Clock Verified",
-          "label": "🥅 BARRIE COLTS U13-2 A BLUE GOAL #3 (P2 14:32)",
-          "description": "🥅 BARRIE COLTS U13-2 A BLUE GOAL #3 (P2 14:32) — Official GameSheet P2 @ 14:32 (AI Visual + Clock Verified)"
+          "label": "\ud83e\udd45 BARRIE COLTS U13-2 A BLUE GOAL #3 (P2 14:32)",
+          "description": "\ud83e\udd45 BARRIE COLTS U13-2 A BLUE GOAL #3 (P2 14:32) \u2014 Official GameSheet P2 @ 14:32 (AI Visual + Clock Verified)"
         },
         {
           "clip_id": "gs_goal_4",
@@ -7915,8 +8012,8 @@
           "end_seconds": 2574,
           "verified": true,
           "align_status": "AI Visual + Clock Verified",
-          "label": "🥅 BARRIE COLTS U13-2 A BLUE GOAL #4 (P2 06:23)",
-          "description": "🥅 BARRIE COLTS U13-2 A BLUE GOAL #4 (P2 06:23) — Official GameSheet P2 @ 06:23 (AI Visual + Clock Verified)"
+          "label": "\ud83e\udd45 BARRIE COLTS U13-2 A BLUE GOAL #4 (P2 06:23)",
+          "description": "\ud83e\udd45 BARRIE COLTS U13-2 A BLUE GOAL #4 (P2 06:23) \u2014 Official GameSheet P2 @ 06:23 (AI Visual + Clock Verified)"
         },
         {
           "clip_id": "gs_goal_5",
@@ -7927,8 +8024,8 @@
           "end_seconds": 2574,
           "verified": true,
           "align_status": "AI Visual + Clock Verified",
-          "label": "🥅 BARRIE COLTS U13-2 A BLUE GOAL #5 (P2 05:49)",
-          "description": "🥅 BARRIE COLTS U13-2 A BLUE GOAL #5 (P2 05:49) — Official GameSheet P2 @ 05:49 (AI Visual + Clock Verified)"
+          "label": "\ud83e\udd45 BARRIE COLTS U13-2 A BLUE GOAL #5 (P2 05:49)",
+          "description": "\ud83e\udd45 BARRIE COLTS U13-2 A BLUE GOAL #5 (P2 05:49) \u2014 Official GameSheet P2 @ 05:49 (AI Visual + Clock Verified)"
         },
         {
           "clip_id": "gs_goal_6",
@@ -7939,8 +8036,8 @@
           "end_seconds": 3274,
           "verified": true,
           "align_status": "AI Visual + Clock Verified",
-          "label": "🥅 BARRIE COLTS U13-2 A BLUE GOAL #6 (P3 13:32)",
-          "description": "🥅 BARRIE COLTS U13-2 A BLUE GOAL #6 (P3 13:32) — Official GameSheet P3 @ 13:32 (AI Visual + Clock Verified)"
+          "label": "\ud83e\udd45 BARRIE COLTS U13-2 A BLUE GOAL #6 (P3 13:32)",
+          "description": "\ud83e\udd45 BARRIE COLTS U13-2 A BLUE GOAL #6 (P3 13:32) \u2014 Official GameSheet P3 @ 13:32 (AI Visual + Clock Verified)"
         },
         {
           "clip_id": "gs_goal_7",
@@ -7951,8 +8048,8 @@
           "end_seconds": 3671,
           "verified": true,
           "align_status": "AI Visual + Clock Verified",
-          "label": "🥅 BARRIE COLTS U13-2 A BLUE GOAL #7 (P3 08:20)",
-          "description": "🥅 BARRIE COLTS U13-2 A BLUE GOAL #7 (P3 08:20) — Official GameSheet P3 @ 08:20 (AI Visual + Clock Verified)"
+          "label": "\ud83e\udd45 BARRIE COLTS U13-2 A BLUE GOAL #7 (P3 08:20)",
+          "description": "\ud83e\udd45 BARRIE COLTS U13-2 A BLUE GOAL #7 (P3 08:20) \u2014 Official GameSheet P3 @ 08:20 (AI Visual + Clock Verified)"
         },
         {
           "clip_id": "pk_shift_14",
@@ -7962,7 +8059,7 @@
           "end_seconds": 2404,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P2 (39:52)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P2 (39:52)",
           "description": "Tigers win the defensive-zone draw at the top dot and push up the half-wall, but play is stopped near the blue line before establishing a clean breakout."
         },
         {
@@ -7973,7 +8070,7 @@
           "end_seconds": 2447,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P2 (40:08)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P2 (40:08)",
           "description": "Strong offensive-zone forecheck and blue-line holds keep the puck alive after losing the initial O-Zone draw, generating sustained 5v5 pressure until the whistle."
         },
         {
@@ -7984,7 +8081,7 @@
           "end_seconds": 2513,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P2 (41:08)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P2 (41:08)",
           "description": "Tigers win the D-zone draw and absorb extended pressure before rimming the puck out for an offensive entry, but concede a goal on the counter-rush."
         },
         {
@@ -7995,7 +8092,7 @@
           "end_seconds": 2931,
           "verified": true,
           "align_status": "Verified 5v4 Power Play",
-          "label": "⚡ POWER PLAY • P2 (48:16)",
+          "label": "\u26a1 POWER PLAY \u2022 P2 (48:16)",
           "description": "Composed wheel breakout after an early clear allows the power-play unit to set up in the offensive zone."
         },
         {
@@ -8006,7 +8103,7 @@
           "end_seconds": 3627,
           "verified": true,
           "align_status": "Verified 5v4 Power Play",
-          "label": "⚡ POWER PLAY • P3 (59:42)",
+          "label": "\u26a1 POWER PLAY \u2022 P3 (59:42)",
           "description": "On the power play, Tigers struggle to establish zone time and allow a costly shorthanded turnover in front of the net leading to Goal #7."
         }
       ],
@@ -10941,8 +11038,8 @@
           "end_seconds": 353,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 SOUTH SIMCOE STORM GOAL #1 (P1 09:05)",
-          "description": "🥅 SOUTH SIMCOE STORM GOAL #1 (P1 09:05) — Official GameSheet P1 @ 09:05 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 SOUTH SIMCOE STORM GOAL #1 (P1 09:05)",
+          "description": "\ud83e\udd45 SOUTH SIMCOE STORM GOAL #1 (P1 09:05) \u2014 Official GameSheet P1 @ 09:05 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_2",
@@ -10953,8 +11050,8 @@
           "end_seconds": 367,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 SOUTH SIMCOE STORM GOAL #2 (P1 08:41)",
-          "description": "🥅 SOUTH SIMCOE STORM GOAL #2 (P1 08:41) — Official GameSheet P1 @ 08:41 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 SOUTH SIMCOE STORM GOAL #2 (P1 08:41)",
+          "description": "\ud83e\udd45 SOUTH SIMCOE STORM GOAL #2 (P1 08:41) \u2014 Official GameSheet P1 @ 08:41 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_3",
@@ -10965,8 +11062,8 @@
           "end_seconds": 490,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 SOUTH SIMCOE STORM GOAL #3 (P1 07:32)",
-          "description": "🥅 SOUTH SIMCOE STORM GOAL #3 (P1 07:32) — Official GameSheet P1 @ 07:32 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 SOUTH SIMCOE STORM GOAL #3 (P1 07:32)",
+          "description": "\ud83e\udd45 SOUTH SIMCOE STORM GOAL #3 (P1 07:32) \u2014 Official GameSheet P1 @ 07:32 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_4",
@@ -10977,8 +11074,8 @@
           "end_seconds": 1519,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 SOUTH SIMCOE STORM GOAL #4 (P2 14:37)",
-          "description": "🥅 SOUTH SIMCOE STORM GOAL #4 (P2 14:37) — Official GameSheet P2 @ 14:37 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 SOUTH SIMCOE STORM GOAL #4 (P2 14:37)",
+          "description": "\ud83e\udd45 SOUTH SIMCOE STORM GOAL #4 (P2 14:37) \u2014 Official GameSheet P2 @ 14:37 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_5",
@@ -10989,8 +11086,8 @@
           "end_seconds": 1600,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 SOUTH SIMCOE STORM GOAL #5 (P2 12:07)",
-          "description": "🥅 SOUTH SIMCOE STORM GOAL #5 (P2 12:07) — Official GameSheet P2 @ 12:07 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 SOUTH SIMCOE STORM GOAL #5 (P2 12:07)",
+          "description": "\ud83e\udd45 SOUTH SIMCOE STORM GOAL #5 (P2 12:07) \u2014 Official GameSheet P2 @ 12:07 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_6",
@@ -11001,8 +11098,8 @@
           "end_seconds": 1714,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 SOUTH SIMCOE STORM GOAL #6 (P2 08:54)",
-          "description": "🥅 SOUTH SIMCOE STORM GOAL #6 (P2 08:54) — Official GameSheet P2 @ 08:54 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 SOUTH SIMCOE STORM GOAL #6 (P2 08:54)",
+          "description": "\ud83e\udd45 SOUTH SIMCOE STORM GOAL #6 (P2 08:54) \u2014 Official GameSheet P2 @ 08:54 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_7",
@@ -11013,8 +11110,8 @@
           "end_seconds": 1724,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 SOUTH SIMCOE STORM GOAL #7 (P2 08:23)",
-          "description": "🥅 SOUTH SIMCOE STORM GOAL #7 (P2 08:23) — Official GameSheet P2 @ 08:23 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 SOUTH SIMCOE STORM GOAL #7 (P2 08:23)",
+          "description": "\ud83e\udd45 SOUTH SIMCOE STORM GOAL #7 (P2 08:23) \u2014 Official GameSheet P2 @ 08:23 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_8",
@@ -11025,8 +11122,8 @@
           "end_seconds": 2116,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 SOUTH SIMCOE STORM GOAL #8 (P2 03:33)",
-          "description": "🥅 SOUTH SIMCOE STORM GOAL #8 (P2 03:33) — Official GameSheet P2 @ 03:33 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 SOUTH SIMCOE STORM GOAL #8 (P2 03:33)",
+          "description": "\ud83e\udd45 SOUTH SIMCOE STORM GOAL #8 (P2 03:33) \u2014 Official GameSheet P2 @ 03:33 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_9",
@@ -11037,8 +11134,8 @@
           "end_seconds": 2651,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 SOUTH SIMCOE STORM GOAL #9 (P2 00:12)",
-          "description": "🥅 SOUTH SIMCOE STORM GOAL #9 (P2 00:12) — Official GameSheet P2 @ 00:12 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 SOUTH SIMCOE STORM GOAL #9 (P2 00:12)",
+          "description": "\ud83e\udd45 SOUTH SIMCOE STORM GOAL #9 (P2 00:12) \u2014 Official GameSheet P2 @ 00:12 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_10",
@@ -11049,8 +11146,8 @@
           "end_seconds": 3438,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 SOUTH SIMCOE STORM GOAL #10 (P3 11:40)",
-          "description": "🥅 SOUTH SIMCOE STORM GOAL #10 (P3 11:40) — Official GameSheet P3 @ 11:40 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 SOUTH SIMCOE STORM GOAL #10 (P3 11:40)",
+          "description": "\ud83e\udd45 SOUTH SIMCOE STORM GOAL #10 (P3 11:40) \u2014 Official GameSheet P3 @ 11:40 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_11",
@@ -11061,8 +11158,8 @@
           "end_seconds": 4128,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 SOUTH SIMCOE STORM GOAL #11 (P3 00:10)",
-          "description": "🥅 SOUTH SIMCOE STORM GOAL #11 (P3 00:10) — Official GameSheet P3 @ 00:10 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 SOUTH SIMCOE STORM GOAL #11 (P3 00:10)",
+          "description": "\ud83e\udd45 SOUTH SIMCOE STORM GOAL #11 (P3 00:10) \u2014 Official GameSheet P3 @ 00:10 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "pk_shift_7",
@@ -11072,7 +11169,7 @@
           "end_seconds": 903,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P1 (14:31)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P1 (14:31)",
           "description": "Effective shorthanded faceoff win and glass-and-out clear to relieve pressure and force an opponent reset."
         },
         {
@@ -11083,7 +11180,7 @@
           "end_seconds": 2374,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P2 (38:44)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P2 (38:44)",
           "description": "Disciplined penalty kill box kept shots to the perimeter before icing the puck for a fresh unit."
         }
       ],
@@ -13923,8 +14020,8 @@
           "end_seconds": 1194,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 BARRIE COLTS GOAL #1 (P1 04:50)",
-          "description": "🥅 BARRIE COLTS GOAL #1 (P1 04:50) — Official GameSheet P1 @ 04:50 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 BARRIE COLTS GOAL #1 (P1 04:50)",
+          "description": "\ud83e\udd45 BARRIE COLTS GOAL #1 (P1 04:50) \u2014 Official GameSheet P1 @ 04:50 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_2",
@@ -13935,8 +14032,8 @@
           "end_seconds": 1892,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 BARRIE COLTS GOAL #2 (P2 13:48)",
-          "description": "🥅 BARRIE COLTS GOAL #2 (P2 13:48) — Official GameSheet P2 @ 13:48 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 BARRIE COLTS GOAL #2 (P2 13:48)",
+          "description": "\ud83e\udd45 BARRIE COLTS GOAL #2 (P2 13:48) \u2014 Official GameSheet P2 @ 13:48 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_3",
@@ -13947,8 +14044,8 @@
           "end_seconds": 2037,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 BARRIE COLTS GOAL #3 (P2 08:12)",
-          "description": "🥅 BARRIE COLTS GOAL #3 (P2 08:12) — Official GameSheet P2 @ 08:12 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 BARRIE COLTS GOAL #3 (P2 08:12)",
+          "description": "\ud83e\udd45 BARRIE COLTS GOAL #3 (P2 08:12) \u2014 Official GameSheet P2 @ 08:12 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_4",
@@ -13959,8 +14056,8 @@
           "end_seconds": 2153,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 BARRIE COLTS GOAL #4 (P2 04:27)",
-          "description": "🥅 BARRIE COLTS GOAL #4 (P2 04:27) — Official GameSheet P2 @ 04:27 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 BARRIE COLTS GOAL #4 (P2 04:27)",
+          "description": "\ud83e\udd45 BARRIE COLTS GOAL #4 (P2 04:27) \u2014 Official GameSheet P2 @ 04:27 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_5",
@@ -13971,8 +14068,8 @@
           "end_seconds": 2318,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 BARRIE COLTS GOAL #5 (P2 01:07)",
-          "description": "🥅 BARRIE COLTS GOAL #5 (P2 01:07) — Official GameSheet P2 @ 01:07 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 BARRIE COLTS GOAL #5 (P2 01:07)",
+          "description": "\ud83e\udd45 BARRIE COLTS GOAL #5 (P2 01:07) \u2014 Official GameSheet P2 @ 01:07 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_6",
@@ -13983,8 +14080,8 @@
           "end_seconds": 2342,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 BARRIE COLTS GOAL #6 (P2 00:01)",
-          "description": "🥅 BARRIE COLTS GOAL #6 (P2 00:01) — Official GameSheet P2 @ 00:01 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 BARRIE COLTS GOAL #6 (P2 00:01)",
+          "description": "\ud83e\udd45 BARRIE COLTS GOAL #6 (P2 00:01) \u2014 Official GameSheet P2 @ 00:01 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_7",
@@ -13995,8 +14092,8 @@
           "end_seconds": 3547,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 BARRIE COLTS GOAL #7 (P3 10:55)",
-          "description": "🥅 BARRIE COLTS GOAL #7 (P3 10:55) — Official GameSheet P3 @ 10:55 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 BARRIE COLTS GOAL #7 (P3 10:55)",
+          "description": "\ud83e\udd45 BARRIE COLTS GOAL #7 (P3 10:55) \u2014 Official GameSheet P3 @ 10:55 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_8",
@@ -14007,8 +14104,8 @@
           "end_seconds": 3585,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 BARRIE COLTS GOAL #8 (P3 10:17)",
-          "description": "🥅 BARRIE COLTS GOAL #8 (P3 10:17) — Official GameSheet P3 @ 10:17 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 BARRIE COLTS GOAL #8 (P3 10:17)",
+          "description": "\ud83e\udd45 BARRIE COLTS GOAL #8 (P3 10:17) \u2014 Official GameSheet P3 @ 10:17 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_9",
@@ -14019,8 +14116,8 @@
           "end_seconds": 3959,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 BARRIE COLTS GOAL #9 (P3 04:03)",
-          "description": "🥅 BARRIE COLTS GOAL #9 (P3 04:03) — Official GameSheet P3 @ 04:03 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 BARRIE COLTS GOAL #9 (P3 04:03)",
+          "description": "\ud83e\udd45 BARRIE COLTS GOAL #9 (P3 04:03) \u2014 Official GameSheet P3 @ 04:03 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_10",
@@ -14031,8 +14128,8 @@
           "end_seconds": 4104,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 BARRIE COLTS GOAL #10 (P3 01:38)",
-          "description": "🥅 BARRIE COLTS GOAL #10 (P3 01:38) — Official GameSheet P3 @ 01:38 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 BARRIE COLTS GOAL #10 (P3 01:38)",
+          "description": "\ud83e\udd45 BARRIE COLTS GOAL #10 (P3 01:38) \u2014 Official GameSheet P3 @ 01:38 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_11",
@@ -14043,8 +14140,8 @@
           "end_seconds": 4157,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 BARRIE COLTS GOAL #11 (P3 00:45)",
-          "description": "🥅 BARRIE COLTS GOAL #11 (P3 00:45) — Official GameSheet P3 @ 00:45 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 BARRIE COLTS GOAL #11 (P3 00:45)",
+          "description": "\ud83e\udd45 BARRIE COLTS GOAL #11 (P3 00:45) \u2014 Official GameSheet P3 @ 00:45 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "pp_shift_17",
@@ -14054,7 +14151,7 @@
           "end_seconds": 2337,
           "verified": true,
           "align_status": "Verified 5v4 Power Play",
-          "label": "⚡ POWER PLAY • P2 (38:15)",
+          "label": "\u26a1 POWER PLAY \u2022 P2 (38:15)",
           "description": "Used speed on the power play transition to break out cleanly and attack the offensive zone for a late shot on goal."
         }
       ],
@@ -16595,8 +16692,8 @@
           "end_seconds": 584,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 MARKHAM WAXERS GOAL #1 (P1 01:44)",
-          "description": "🥅 MARKHAM WAXERS GOAL #1 (P1 01:44) — Official GameSheet P1 @ 01:44 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 MARKHAM WAXERS GOAL #1 (P1 01:44)",
+          "description": "\ud83e\udd45 MARKHAM WAXERS GOAL #1 (P1 01:44) \u2014 Official GameSheet P1 @ 01:44 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_2",
@@ -16607,8 +16704,8 @@
           "end_seconds": 1300,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 MARKHAM WAXERS GOAL #2 (P2 11:17)",
-          "description": "🥅 MARKHAM WAXERS GOAL #2 (P2 11:17) — Official GameSheet P2 @ 11:17 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 MARKHAM WAXERS GOAL #2 (P2 11:17)",
+          "description": "\ud83e\udd45 MARKHAM WAXERS GOAL #2 (P2 11:17) \u2014 Official GameSheet P2 @ 11:17 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_3",
@@ -16619,8 +16716,8 @@
           "end_seconds": 1414,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 MARKHAM WAXERS GOAL #3 (P2 09:55)",
-          "description": "🥅 MARKHAM WAXERS GOAL #3 (P2 09:55) — Official GameSheet P2 @ 09:55 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 MARKHAM WAXERS GOAL #3 (P2 09:55)",
+          "description": "\ud83e\udd45 MARKHAM WAXERS GOAL #3 (P2 09:55) \u2014 Official GameSheet P2 @ 09:55 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_4",
@@ -16631,8 +16728,8 @@
           "end_seconds": 1697,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 MARKHAM WAXERS GOAL #4 (P2 03:32)",
-          "description": "🥅 MARKHAM WAXERS GOAL #4 (P2 03:32) — Official GameSheet P2 @ 03:32 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 MARKHAM WAXERS GOAL #4 (P2 03:32)",
+          "description": "\ud83e\udd45 MARKHAM WAXERS GOAL #4 (P2 03:32) \u2014 Official GameSheet P2 @ 03:32 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_5",
@@ -16643,8 +16740,8 @@
           "end_seconds": 2551,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 MARKHAM WAXERS GOAL #5 (P3 09:54)",
-          "description": "🥅 MARKHAM WAXERS GOAL #5 (P3 09:54) — Official GameSheet P3 @ 09:54 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 MARKHAM WAXERS GOAL #5 (P3 09:54)",
+          "description": "\ud83e\udd45 MARKHAM WAXERS GOAL #5 (P3 09:54) \u2014 Official GameSheet P3 @ 09:54 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "pk_shift_12",
@@ -16654,7 +16751,7 @@
           "end_seconds": 1540,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P2 (24:55)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P2 (24:55)",
           "description": "Effective PK clear using high chip off the glass to force opponent back setup."
         }
       ],
@@ -19313,8 +19410,8 @@
           "end_seconds": 630,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 CALEDON HAWKS GOAL #1 (P1 04:16)",
-          "description": "🥅 CALEDON HAWKS GOAL #1 (P1 04:16) — Official GameSheet P1 @ 04:16 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 CALEDON HAWKS GOAL #1 (P1 04:16)",
+          "description": "\ud83e\udd45 CALEDON HAWKS GOAL #1 (P1 04:16) \u2014 Official GameSheet P1 @ 04:16 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_2",
@@ -19325,8 +19422,8 @@
           "end_seconds": 848,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 CALEDON HAWKS GOAL #2 (P1 01:00)",
-          "description": "🥅 CALEDON HAWKS GOAL #2 (P1 01:00) — Official GameSheet P1 @ 01:00 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 CALEDON HAWKS GOAL #2 (P1 01:00)",
+          "description": "\ud83e\udd45 CALEDON HAWKS GOAL #2 (P1 01:00) \u2014 Official GameSheet P1 @ 01:00 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_3",
@@ -19337,8 +19434,8 @@
           "end_seconds": 1719,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 CALEDON HAWKS GOAL #3 (P2 07:21)",
-          "description": "🥅 CALEDON HAWKS GOAL #3 (P2 07:21) — Official GameSheet P2 @ 07:21 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 CALEDON HAWKS GOAL #3 (P2 07:21)",
+          "description": "\ud83e\udd45 CALEDON HAWKS GOAL #3 (P2 07:21) \u2014 Official GameSheet P2 @ 07:21 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_4",
@@ -19349,8 +19446,8 @@
           "end_seconds": 2718,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 CALEDON HAWKS GOAL #4 (P3 14:50)",
-          "description": "🥅 CALEDON HAWKS GOAL #4 (P3 14:50) — Official GameSheet P3 @ 14:50 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 CALEDON HAWKS GOAL #4 (P3 14:50)",
+          "description": "\ud83e\udd45 CALEDON HAWKS GOAL #4 (P3 14:50) \u2014 Official GameSheet P3 @ 14:50 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_5",
@@ -19361,8 +19458,8 @@
           "end_seconds": 2759,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 CALEDON HAWKS GOAL #5 (P3 13:56)",
-          "description": "🥅 CALEDON HAWKS GOAL #5 (P3 13:56) — Official GameSheet P3 @ 13:56 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 CALEDON HAWKS GOAL #5 (P3 13:56)",
+          "description": "\ud83e\udd45 CALEDON HAWKS GOAL #5 (P3 13:56) \u2014 Official GameSheet P3 @ 13:56 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_6",
@@ -19373,8 +19470,8 @@
           "end_seconds": 2979,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 CALEDON HAWKS GOAL #6 (P3 10:16)",
-          "description": "🥅 CALEDON HAWKS GOAL #6 (P3 10:16) — Official GameSheet P3 @ 10:16 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 CALEDON HAWKS GOAL #6 (P3 10:16)",
+          "description": "\ud83e\udd45 CALEDON HAWKS GOAL #6 (P3 10:16) \u2014 Official GameSheet P3 @ 10:16 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_7",
@@ -19385,8 +19482,8 @@
           "end_seconds": 3150,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 CALEDON HAWKS GOAL #7 (P3 07:25)",
-          "description": "🥅 CALEDON HAWKS GOAL #7 (P3 07:25) — Official GameSheet P3 @ 07:25 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 CALEDON HAWKS GOAL #7 (P3 07:25)",
+          "description": "\ud83e\udd45 CALEDON HAWKS GOAL #7 (P3 07:25) \u2014 Official GameSheet P3 @ 07:25 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_8",
@@ -19397,8 +19494,8 @@
           "end_seconds": 3275,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 CALEDON HAWKS GOAL #8 (P3 05:20)",
-          "description": "🥅 CALEDON HAWKS GOAL #8 (P3 05:20) — Official GameSheet P3 @ 05:20 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 CALEDON HAWKS GOAL #8 (P3 05:20)",
+          "description": "\ud83e\udd45 CALEDON HAWKS GOAL #8 (P3 05:20) \u2014 Official GameSheet P3 @ 05:20 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "pk_shift_16",
@@ -19408,7 +19505,7 @@
           "end_seconds": 2015,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P2 (32:50)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P2 (32:50)",
           "description": "Good penalty kill structural posture, forcing wide shots and clearing puck down the boards."
         }
       ],
@@ -22263,8 +22360,8 @@
           "end_seconds": 716,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 ORILLIA TERRIERS GOAL #1 (P1 03:06)",
-          "description": "🥅 ORILLIA TERRIERS GOAL #1 (P1 03:06) — Official GameSheet P1 @ 03:06 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 ORILLIA TERRIERS GOAL #1 (P1 03:06)",
+          "description": "\ud83e\udd45 ORILLIA TERRIERS GOAL #1 (P1 03:06) \u2014 Official GameSheet P1 @ 03:06 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_2",
@@ -22275,8 +22372,8 @@
           "end_seconds": 971,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 ORILLIA TERRIERS GOAL #2 (P1 00:51)",
-          "description": "🥅 ORILLIA TERRIERS GOAL #2 (P1 00:51) — Official GameSheet P1 @ 00:51 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 ORILLIA TERRIERS GOAL #2 (P1 00:51)",
+          "description": "\ud83e\udd45 ORILLIA TERRIERS GOAL #2 (P1 00:51) \u2014 Official GameSheet P1 @ 00:51 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_3",
@@ -22287,8 +22384,8 @@
           "end_seconds": 1481,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 ORILLIA TERRIERS GOAL #3 (P2 08:45)",
-          "description": "🥅 ORILLIA TERRIERS GOAL #3 (P2 08:45) — Official GameSheet P2 @ 08:45 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 ORILLIA TERRIERS GOAL #3 (P2 08:45)",
+          "description": "\ud83e\udd45 ORILLIA TERRIERS GOAL #3 (P2 08:45) \u2014 Official GameSheet P2 @ 08:45 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_4",
@@ -22299,8 +22396,8 @@
           "end_seconds": 1490,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 ORILLIA TERRIERS GOAL #4 (P2 08:23)",
-          "description": "🥅 ORILLIA TERRIERS GOAL #4 (P2 08:23) — Official GameSheet P2 @ 08:23 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 ORILLIA TERRIERS GOAL #4 (P2 08:23)",
+          "description": "\ud83e\udd45 ORILLIA TERRIERS GOAL #4 (P2 08:23) \u2014 Official GameSheet P2 @ 08:23 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_5",
@@ -22311,8 +22408,8 @@
           "end_seconds": 1558,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 ORILLIA TERRIERS GOAL #5 (P2 06:45)",
-          "description": "🥅 ORILLIA TERRIERS GOAL #5 (P2 06:45) — Official GameSheet P2 @ 06:45 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 ORILLIA TERRIERS GOAL #5 (P2 06:45)",
+          "description": "\ud83e\udd45 ORILLIA TERRIERS GOAL #5 (P2 06:45) \u2014 Official GameSheet P2 @ 06:45 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_6",
@@ -22323,8 +22420,8 @@
           "end_seconds": 1715,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 ORILLIA TERRIERS GOAL #6 (P2 04:41)",
-          "description": "🥅 ORILLIA TERRIERS GOAL #6 (P2 04:41) — Official GameSheet P2 @ 04:41 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 ORILLIA TERRIERS GOAL #6 (P2 04:41)",
+          "description": "\ud83e\udd45 ORILLIA TERRIERS GOAL #6 (P2 04:41) \u2014 Official GameSheet P2 @ 04:41 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_7",
@@ -22335,8 +22432,8 @@
           "end_seconds": 2021,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 ORILLIA TERRIERS GOAL #7 (P2 00:52)",
-          "description": "🥅 ORILLIA TERRIERS GOAL #7 (P2 00:52) — Official GameSheet P2 @ 00:52 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 ORILLIA TERRIERS GOAL #7 (P2 00:52)",
+          "description": "\ud83e\udd45 ORILLIA TERRIERS GOAL #7 (P2 00:52) \u2014 Official GameSheet P2 @ 00:52 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_8",
@@ -22347,8 +22444,8 @@
           "end_seconds": 2261,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 ORILLIA TERRIERS GOAL #8 (P3 13:04)",
-          "description": "🥅 ORILLIA TERRIERS GOAL #8 (P3 13:04) — Official GameSheet P3 @ 13:04 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 ORILLIA TERRIERS GOAL #8 (P3 13:04)",
+          "description": "\ud83e\udd45 ORILLIA TERRIERS GOAL #8 (P3 13:04) \u2014 Official GameSheet P3 @ 13:04 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_9",
@@ -22359,8 +22456,8 @@
           "end_seconds": 2771,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 ORILLIA TERRIERS GOAL #9 (P3 04:34)",
-          "description": "🥅 ORILLIA TERRIERS GOAL #9 (P3 04:34) — Official GameSheet P3 @ 04:34 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 ORILLIA TERRIERS GOAL #9 (P3 04:34)",
+          "description": "\ud83e\udd45 ORILLIA TERRIERS GOAL #9 (P3 04:34) \u2014 Official GameSheet P3 @ 04:34 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "pk_shift_14",
@@ -22370,7 +22467,7 @@
           "end_seconds": 1497,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P2 (24:12)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P2 (24:12)",
           "description": "Shorthanded unit failed to clear the puck behind the net, yielding high-danger scoring chance."
         }
       ],
@@ -24544,7 +24641,7 @@
           "end_seconds": 3105,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P2 (51:00)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P2 (51:00)",
           "description": "Shorthanded unit struggled to clear the puck past the blue line under heavy pressure."
         }
       ],
@@ -26869,7 +26966,7 @@
           "end_seconds": 1680,
           "verified": true,
           "align_status": "Verified 5v4 Power Play",
-          "label": "⚡ POWER PLAY • P2 (27:20)",
+          "label": "\u26a1 POWER PLAY \u2022 P2 (27:20)",
           "description": "Controlled powerplay setup with crisp perimeter passing."
         },
         {
@@ -26880,7 +26977,7 @@
           "end_seconds": 2080,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P2 (34:00)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P2 (34:00)",
           "description": "Effective penalty kill clear following winning the d-zone draw."
         }
       ],
@@ -31771,7 +31868,7 @@
           "end_seconds": 2337,
           "verified": true,
           "align_status": "Verified 5v4 Power Play",
-          "label": "⚡ POWER PLAY • P2 (38:05)",
+          "label": "\u26a1 POWER PLAY \u2022 P2 (38:05)",
           "description": "Good blue-line puck movement created quality seam pass lanes during powerplay setup."
         }
       ],
@@ -36623,7 +36720,7 @@
           "end_seconds": 705,
           "verified": true,
           "align_status": "Verified 5v4 Power Play",
-          "label": "⚡ POWER PLAY • P1 (11:00)",
+          "label": "\u26a1 POWER PLAY \u2022 P1 (11:00)",
           "description": "Tigers powerplay unit establishes offensive zone cycle; Colton Carpentier (#23) generates shot from half-wall."
         },
         {
@@ -36634,7 +36731,7 @@
           "end_seconds": 878,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P1 (13:50)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P1 (13:50)",
           "description": "Penalty kill unit clears puck with a hard rim; goalie Matthew Hart (#13) makes key rebound freeze."
         },
         {
@@ -36645,7 +36742,7 @@
           "end_seconds": 2325,
           "verified": true,
           "align_status": "Verified 5v4 Power Play",
-          "label": "⚡ POWER PLAY • P2 (38:00)",
+          "label": "\u26a1 POWER PLAY \u2022 P2 (38:00)",
           "description": "Tigers powerplay unit establishes offensive zone cycle; Colton Carpentier (#23) generates shot from half-wall."
         },
         {
@@ -36656,7 +36753,7 @@
           "end_seconds": 2508,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P2 (41:00)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P2 (41:00)",
           "description": "Penalty kill unit clears puck with a hard rim; goalie Matthew Hart (#13) makes key rebound freeze."
         },
         {
@@ -36667,7 +36764,7 @@
           "end_seconds": 3935,
           "verified": true,
           "align_status": "Verified 5v4 Power Play",
-          "label": "⚡ POWER PLAY • P3 (64:50)",
+          "label": "\u26a1 POWER PLAY \u2022 P3 (64:50)",
           "description": "Tigers powerplay unit establishes offensive zone cycle; Colton Carpentier (#23) generates shot from half-wall."
         },
         {
@@ -36678,7 +36775,7 @@
           "end_seconds": 4108,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P3 (67:40)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P3 (67:40)",
           "description": "Penalty kill unit clears puck with a hard rim; goalie Matthew Hart (#13) makes key rebound freeze."
         }
       ],
@@ -39271,8 +39368,8 @@
           "end_seconds": 148,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 NEWMARKET RENEGADES GOAL #1 (P1 07:46)",
-          "description": "🥅 NEWMARKET RENEGADES GOAL #1 (P1 07:46) — Official GameSheet P1 @ 07:46 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 NEWMARKET RENEGADES GOAL #1 (P1 07:46)",
+          "description": "\ud83e\udd45 NEWMARKET RENEGADES GOAL #1 (P1 07:46) \u2014 Official GameSheet P1 @ 07:46 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_2",
@@ -39283,8 +39380,8 @@
           "end_seconds": 1464,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 NEWMARKET RENEGADES GOAL #2 (P2 10:45)",
-          "description": "🥅 NEWMARKET RENEGADES GOAL #2 (P2 10:45) — Official GameSheet P2 @ 10:45 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 NEWMARKET RENEGADES GOAL #2 (P2 10:45)",
+          "description": "\ud83e\udd45 NEWMARKET RENEGADES GOAL #2 (P2 10:45) \u2014 Official GameSheet P2 @ 10:45 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_3",
@@ -39295,8 +39392,8 @@
           "end_seconds": 1475,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 NEWMARKET RENEGADES GOAL #3 (P2 10:17)",
-          "description": "🥅 NEWMARKET RENEGADES GOAL #3 (P2 10:17) — Official GameSheet P2 @ 10:17 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 NEWMARKET RENEGADES GOAL #3 (P2 10:17)",
+          "description": "\ud83e\udd45 NEWMARKET RENEGADES GOAL #3 (P2 10:17) \u2014 Official GameSheet P2 @ 10:17 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_4",
@@ -39307,8 +39404,8 @@
           "end_seconds": 1698,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 NEWMARKET RENEGADES GOAL #4 (P2 07:51)",
-          "description": "🥅 NEWMARKET RENEGADES GOAL #4 (P2 07:51) — Official GameSheet P2 @ 07:51 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 NEWMARKET RENEGADES GOAL #4 (P2 07:51)",
+          "description": "\ud83e\udd45 NEWMARKET RENEGADES GOAL #4 (P2 07:51) \u2014 Official GameSheet P2 @ 07:51 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_5",
@@ -39319,8 +39416,8 @@
           "end_seconds": 1722,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 NEWMARKET RENEGADES GOAL #5 (P2 06:54)",
-          "description": "🥅 NEWMARKET RENEGADES GOAL #5 (P2 06:54) — Official GameSheet P2 @ 06:54 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 NEWMARKET RENEGADES GOAL #5 (P2 06:54)",
+          "description": "\ud83e\udd45 NEWMARKET RENEGADES GOAL #5 (P2 06:54) \u2014 Official GameSheet P2 @ 06:54 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_6",
@@ -39331,8 +39428,8 @@
           "end_seconds": 1913,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 NEWMARKET RENEGADES GOAL #6 (P2 05:34)",
-          "description": "🥅 NEWMARKET RENEGADES GOAL #6 (P2 05:34) — Official GameSheet P2 @ 05:34 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 NEWMARKET RENEGADES GOAL #6 (P2 05:34)",
+          "description": "\ud83e\udd45 NEWMARKET RENEGADES GOAL #6 (P2 05:34) \u2014 Official GameSheet P2 @ 05:34 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_7",
@@ -39343,8 +39440,8 @@
           "end_seconds": 2018,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🚨 TIGERS GOAL #1 (P2 04:06)",
-          "description": "🚨 TIGERS GOAL #1 (P2 04:06) — Official GameSheet P2 @ 04:06 (Stop-Time Clock Aligned)"
+          "label": "\ud83d\udea8 TIGERS GOAL #1 (P2 04:06)",
+          "description": "\ud83d\udea8 TIGERS GOAL #1 (P2 04:06) \u2014 Official GameSheet P2 @ 04:06 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_8",
@@ -39355,8 +39452,8 @@
           "end_seconds": 2424,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 NEWMARKET RENEGADES GOAL #7 (P2 00:32)",
-          "description": "🥅 NEWMARKET RENEGADES GOAL #7 (P2 00:32) — Official GameSheet P2 @ 00:32 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 NEWMARKET RENEGADES GOAL #7 (P2 00:32)",
+          "description": "\ud83e\udd45 NEWMARKET RENEGADES GOAL #7 (P2 00:32) \u2014 Official GameSheet P2 @ 00:32 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_9",
@@ -39367,8 +39464,8 @@
           "end_seconds": 3164,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 NEWMARKET RENEGADES GOAL #8 (P3 06:55)",
-          "description": "🥅 NEWMARKET RENEGADES GOAL #8 (P3 06:55) — Official GameSheet P3 @ 06:55 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 NEWMARKET RENEGADES GOAL #8 (P3 06:55)",
+          "description": "\ud83e\udd45 NEWMARKET RENEGADES GOAL #8 (P3 06:55) \u2014 Official GameSheet P3 @ 06:55 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "pk_shift_5",
@@ -39378,7 +39475,7 @@
           "end_seconds": 375,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P1 (5:35)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P1 (5:35)",
           "description": "Tigers attempt a glass-and-out clearance, but Newmarket holds the line at the offensive blue line."
         },
         {
@@ -39389,7 +39486,7 @@
           "end_seconds": 1722,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P2 (28:00)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P2 (28:00)",
           "description": "Weak clear attempt off the glass gets held at the point, leading to a quick net-front scramble and goal."
         },
         {
@@ -39400,7 +39497,7 @@
           "end_seconds": 2872,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P3 (47:10)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P3 (47:10)",
           "description": "Penalty kill unit active around the crease; failed glass chip leads to sustained Newmarket offensive pressure."
         },
         {
@@ -39411,7 +39508,7 @@
           "end_seconds": 3465,
           "verified": true,
           "align_status": "Verified 5v4 Power Play",
-          "label": "⚡ POWER PLAY • P3 (57:00)",
+          "label": "\u26a1 POWER PLAY \u2022 P3 (57:00)",
           "description": "Power play unit cycles the puck effectively along the perimeter before taking a point shot through traffic."
         }
       ],
@@ -41949,8 +42046,8 @@
           "end_seconds": 601,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 GEORGIAN BAY ISLANDERS GOAL #1 (P1 07:10)",
-          "description": "🥅 GEORGIAN BAY ISLANDERS GOAL #1 (P1 07:10) — Official GameSheet P1 @ 07:10 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 GEORGIAN BAY ISLANDERS GOAL #1 (P1 07:10)",
+          "description": "\ud83e\udd45 GEORGIAN BAY ISLANDERS GOAL #1 (P1 07:10) \u2014 Official GameSheet P1 @ 07:10 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_2",
@@ -41961,8 +42058,8 @@
           "end_seconds": 1582,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 GEORGIAN BAY ISLANDERS GOAL #2 (P2 09:00)",
-          "description": "🥅 GEORGIAN BAY ISLANDERS GOAL #2 (P2 09:00) — Official GameSheet P2 @ 09:00 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 GEORGIAN BAY ISLANDERS GOAL #2 (P2 09:00)",
+          "description": "\ud83e\udd45 GEORGIAN BAY ISLANDERS GOAL #2 (P2 09:00) \u2014 Official GameSheet P2 @ 09:00 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_3",
@@ -41973,8 +42070,8 @@
           "end_seconds": 2036,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 GEORGIAN BAY ISLANDERS GOAL #3 (P2 04:25)",
-          "description": "🥅 GEORGIAN BAY ISLANDERS GOAL #3 (P2 04:25) — Official GameSheet P2 @ 04:25 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 GEORGIAN BAY ISLANDERS GOAL #3 (P2 04:25)",
+          "description": "\ud83e\udd45 GEORGIAN BAY ISLANDERS GOAL #3 (P2 04:25) \u2014 Official GameSheet P2 @ 04:25 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_4",
@@ -41985,8 +42082,8 @@
           "end_seconds": 2192,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 GEORGIAN BAY ISLANDERS GOAL #4 (P2 02:05)",
-          "description": "🥅 GEORGIAN BAY ISLANDERS GOAL #4 (P2 02:05) — Official GameSheet P2 @ 02:05 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 GEORGIAN BAY ISLANDERS GOAL #4 (P2 02:05)",
+          "description": "\ud83e\udd45 GEORGIAN BAY ISLANDERS GOAL #4 (P2 02:05) \u2014 Official GameSheet P2 @ 02:05 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_5",
@@ -41997,8 +42094,8 @@
           "end_seconds": 2720,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 GEORGIAN BAY ISLANDERS GOAL #5 (P3 10:49)",
-          "description": "🥅 GEORGIAN BAY ISLANDERS GOAL #5 (P3 10:49) — Official GameSheet P3 @ 10:49 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 GEORGIAN BAY ISLANDERS GOAL #5 (P3 10:49)",
+          "description": "\ud83e\udd45 GEORGIAN BAY ISLANDERS GOAL #5 (P3 10:49) \u2014 Official GameSheet P3 @ 10:49 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_6",
@@ -42009,8 +42106,8 @@
           "end_seconds": 2837,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 GEORGIAN BAY ISLANDERS GOAL #6 (P3 08:52)",
-          "description": "🥅 GEORGIAN BAY ISLANDERS GOAL #6 (P3 08:52) — Official GameSheet P3 @ 08:52 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 GEORGIAN BAY ISLANDERS GOAL #6 (P3 08:52)",
+          "description": "\ud83e\udd45 GEORGIAN BAY ISLANDERS GOAL #6 (P3 08:52) \u2014 Official GameSheet P3 @ 08:52 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_7",
@@ -42021,8 +42118,8 @@
           "end_seconds": 2890,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 GEORGIAN BAY ISLANDERS GOAL #7 (P3 07:59)",
-          "description": "🥅 GEORGIAN BAY ISLANDERS GOAL #7 (P3 07:59) — Official GameSheet P3 @ 07:59 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 GEORGIAN BAY ISLANDERS GOAL #7 (P3 07:59)",
+          "description": "\ud83e\udd45 GEORGIAN BAY ISLANDERS GOAL #7 (P3 07:59) \u2014 Official GameSheet P3 @ 07:59 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_8",
@@ -42033,8 +42130,8 @@
           "end_seconds": 3029,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 GEORGIAN BAY ISLANDERS GOAL #8 (P3 05:40)",
-          "description": "🥅 GEORGIAN BAY ISLANDERS GOAL #8 (P3 05:40) — Official GameSheet P3 @ 05:40 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 GEORGIAN BAY ISLANDERS GOAL #8 (P3 05:40)",
+          "description": "\ud83e\udd45 GEORGIAN BAY ISLANDERS GOAL #8 (P3 05:40) \u2014 Official GameSheet P3 @ 05:40 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_9",
@@ -42045,8 +42142,8 @@
           "end_seconds": 3224,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 GEORGIAN BAY ISLANDERS GOAL #9 (P3 02:25)",
-          "description": "🥅 GEORGIAN BAY ISLANDERS GOAL #9 (P3 02:25) — Official GameSheet P3 @ 02:25 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 GEORGIAN BAY ISLANDERS GOAL #9 (P3 02:25)",
+          "description": "\ud83e\udd45 GEORGIAN BAY ISLANDERS GOAL #9 (P3 02:25) \u2014 Official GameSheet P3 @ 02:25 (Stop-Time Clock Aligned)"
         }
       ],
       "ai_verified": true,
@@ -44672,8 +44769,8 @@
           "end_seconds": 49,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 UPPER YORK ADMIRALS GOAL #1 (P1 10:00)",
-          "description": "🥅 UPPER YORK ADMIRALS GOAL #1 (P1 10:00) — Official GameSheet P1 @ 10:00 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 UPPER YORK ADMIRALS GOAL #1 (P1 10:00)",
+          "description": "\ud83e\udd45 UPPER YORK ADMIRALS GOAL #1 (P1 10:00) \u2014 Official GameSheet P1 @ 10:00 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_2",
@@ -44684,8 +44781,8 @@
           "end_seconds": 553,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 UPPER YORK ADMIRALS GOAL #2 (P1 04:11)",
-          "description": "🥅 UPPER YORK ADMIRALS GOAL #2 (P1 04:11) — Official GameSheet P1 @ 04:11 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 UPPER YORK ADMIRALS GOAL #2 (P1 04:11)",
+          "description": "\ud83e\udd45 UPPER YORK ADMIRALS GOAL #2 (P1 04:11) \u2014 Official GameSheet P1 @ 04:11 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_3",
@@ -44696,8 +44793,8 @@
           "end_seconds": 1177,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 UPPER YORK ADMIRALS GOAL #3 (P2 13:29)",
-          "description": "🥅 UPPER YORK ADMIRALS GOAL #3 (P2 13:29) — Official GameSheet P2 @ 13:29 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 UPPER YORK ADMIRALS GOAL #3 (P2 13:29)",
+          "description": "\ud83e\udd45 UPPER YORK ADMIRALS GOAL #3 (P2 13:29) \u2014 Official GameSheet P2 @ 13:29 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_4",
@@ -44708,8 +44805,8 @@
           "end_seconds": 1226,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 UPPER YORK ADMIRALS GOAL #4 (P2 12:34)",
-          "description": "🥅 UPPER YORK ADMIRALS GOAL #4 (P2 12:34) — Official GameSheet P2 @ 12:34 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 UPPER YORK ADMIRALS GOAL #4 (P2 12:34)",
+          "description": "\ud83e\udd45 UPPER YORK ADMIRALS GOAL #4 (P2 12:34) \u2014 Official GameSheet P2 @ 12:34 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_5",
@@ -44720,8 +44817,8 @@
           "end_seconds": 1403,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 UPPER YORK ADMIRALS GOAL #5 (P2 07:55)",
-          "description": "🥅 UPPER YORK ADMIRALS GOAL #5 (P2 07:55) — Official GameSheet P2 @ 07:55 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 UPPER YORK ADMIRALS GOAL #5 (P2 07:55)",
+          "description": "\ud83e\udd45 UPPER YORK ADMIRALS GOAL #5 (P2 07:55) \u2014 Official GameSheet P2 @ 07:55 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_6",
@@ -44732,8 +44829,8 @@
           "end_seconds": 1594,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 UPPER YORK ADMIRALS GOAL #6 (P2 06:08)",
-          "description": "🥅 UPPER YORK ADMIRALS GOAL #6 (P2 06:08) — Official GameSheet P2 @ 06:08 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 UPPER YORK ADMIRALS GOAL #6 (P2 06:08)",
+          "description": "\ud83e\udd45 UPPER YORK ADMIRALS GOAL #6 (P2 06:08) \u2014 Official GameSheet P2 @ 06:08 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_7",
@@ -44744,8 +44841,8 @@
           "end_seconds": 1602,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 UPPER YORK ADMIRALS GOAL #7 (P2 05:50)",
-          "description": "🥅 UPPER YORK ADMIRALS GOAL #7 (P2 05:50) — Official GameSheet P2 @ 05:50 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 UPPER YORK ADMIRALS GOAL #7 (P2 05:50)",
+          "description": "\ud83e\udd45 UPPER YORK ADMIRALS GOAL #7 (P2 05:50) \u2014 Official GameSheet P2 @ 05:50 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_8",
@@ -44756,8 +44853,8 @@
           "end_seconds": 2113,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🚨 TIGERS GOAL #1 (P2 02:51)",
-          "description": "🚨 TIGERS GOAL #1 (P2 02:51) — Official GameSheet P2 @ 02:51 (Stop-Time Clock Aligned)"
+          "label": "\ud83d\udea8 TIGERS GOAL #1 (P2 02:51)",
+          "description": "\ud83d\udea8 TIGERS GOAL #1 (P2 02:51) \u2014 Official GameSheet P2 @ 02:51 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_9",
@@ -44768,8 +44865,8 @@
           "end_seconds": 2230,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 UPPER YORK ADMIRALS GOAL #8 (P2 00:46)",
-          "description": "🥅 UPPER YORK ADMIRALS GOAL #8 (P2 00:46) — Official GameSheet P2 @ 00:46 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 UPPER YORK ADMIRALS GOAL #8 (P2 00:46)",
+          "description": "\ud83e\udd45 UPPER YORK ADMIRALS GOAL #8 (P2 00:46) \u2014 Official GameSheet P2 @ 00:46 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_10",
@@ -44780,8 +44877,8 @@
           "end_seconds": 2248,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 UPPER YORK ADMIRALS GOAL #9 (P2 00:05)",
-          "description": "🥅 UPPER YORK ADMIRALS GOAL #9 (P2 00:05) — Official GameSheet P2 @ 00:05 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 UPPER YORK ADMIRALS GOAL #9 (P2 00:05)",
+          "description": "\ud83e\udd45 UPPER YORK ADMIRALS GOAL #9 (P2 00:05) \u2014 Official GameSheet P2 @ 00:05 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_11",
@@ -44792,8 +44889,8 @@
           "end_seconds": 2901,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 UPPER YORK ADMIRALS GOAL #10 (P3 08:20)",
-          "description": "🥅 UPPER YORK ADMIRALS GOAL #10 (P3 08:20) — Official GameSheet P3 @ 08:20 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 UPPER YORK ADMIRALS GOAL #10 (P3 08:20)",
+          "description": "\ud83e\udd45 UPPER YORK ADMIRALS GOAL #10 (P3 08:20) \u2014 Official GameSheet P3 @ 08:20 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_12",
@@ -44804,8 +44901,8 @@
           "end_seconds": 3233,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 UPPER YORK ADMIRALS GOAL #11 (P3 02:48)",
-          "description": "🥅 UPPER YORK ADMIRALS GOAL #11 (P3 02:48) — Official GameSheet P3 @ 02:48 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 UPPER YORK ADMIRALS GOAL #11 (P3 02:48)",
+          "description": "\ud83e\udd45 UPPER YORK ADMIRALS GOAL #11 (P3 02:48) \u2014 Official GameSheet P3 @ 02:48 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "pk_shift_15",
@@ -44815,7 +44912,7 @@
           "end_seconds": 1630,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P2 (26:22)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P2 (26:22)",
           "description": "Inability to elevate pucks over opposing forecheckers leads to repeated turnovers inside the defensive line."
         },
         {
@@ -44826,7 +44923,7 @@
           "end_seconds": 2557,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P3 (41:55)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P3 (41:55)",
           "description": "On the penalty kill, Tigers fail to clear via chip off the glass, allowing Upper York to maintain zone possession."
         }
       ],
@@ -47390,8 +47487,8 @@
           "end_seconds": 126,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 CALEDON HAWKS GOAL #1 (P1 08:49)",
-          "description": "🥅 CALEDON HAWKS GOAL #1 (P1 08:49) — Official GameSheet P1 @ 08:49 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 CALEDON HAWKS GOAL #1 (P1 08:49)",
+          "description": "\ud83e\udd45 CALEDON HAWKS GOAL #1 (P1 08:49) \u2014 Official GameSheet P1 @ 08:49 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_2",
@@ -47402,8 +47499,8 @@
           "end_seconds": 204,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 CALEDON HAWKS GOAL #2 (P1 07:37)",
-          "description": "🥅 CALEDON HAWKS GOAL #2 (P1 07:37) — Official GameSheet P1 @ 07:37 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 CALEDON HAWKS GOAL #2 (P1 07:37)",
+          "description": "\ud83e\udd45 CALEDON HAWKS GOAL #2 (P1 07:37) \u2014 Official GameSheet P1 @ 07:37 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_3",
@@ -47414,8 +47511,8 @@
           "end_seconds": 1205,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 CALEDON HAWKS GOAL #3 (P2 08:23)",
-          "description": "🥅 CALEDON HAWKS GOAL #3 (P2 08:23) — Official GameSheet P2 @ 08:23 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 CALEDON HAWKS GOAL #3 (P2 08:23)",
+          "description": "\ud83e\udd45 CALEDON HAWKS GOAL #3 (P2 08:23) \u2014 Official GameSheet P2 @ 08:23 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_4",
@@ -47426,8 +47523,8 @@
           "end_seconds": 1245,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 CALEDON HAWKS GOAL #4 (P2 07:45)",
-          "description": "🥅 CALEDON HAWKS GOAL #4 (P2 07:45) — Official GameSheet P2 @ 07:45 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 CALEDON HAWKS GOAL #4 (P2 07:45)",
+          "description": "\ud83e\udd45 CALEDON HAWKS GOAL #4 (P2 07:45) \u2014 Official GameSheet P2 @ 07:45 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_5",
@@ -47438,8 +47535,8 @@
           "end_seconds": 1365,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 CALEDON HAWKS GOAL #5 (P2 05:51)",
-          "description": "🥅 CALEDON HAWKS GOAL #5 (P2 05:51) — Official GameSheet P2 @ 05:51 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 CALEDON HAWKS GOAL #5 (P2 05:51)",
+          "description": "\ud83e\udd45 CALEDON HAWKS GOAL #5 (P2 05:51) \u2014 Official GameSheet P2 @ 05:51 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_6",
@@ -47450,8 +47547,8 @@
           "end_seconds": 1373,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 CALEDON HAWKS GOAL #6 (P2 05:34)",
-          "description": "🥅 CALEDON HAWKS GOAL #6 (P2 05:34) — Official GameSheet P2 @ 05:34 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 CALEDON HAWKS GOAL #6 (P2 05:34)",
+          "description": "\ud83e\udd45 CALEDON HAWKS GOAL #6 (P2 05:34) \u2014 Official GameSheet P2 @ 05:34 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_7",
@@ -47462,8 +47559,8 @@
           "end_seconds": 1657,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 CALEDON HAWKS GOAL #7 (P2 01:09)",
-          "description": "🥅 CALEDON HAWKS GOAL #7 (P2 01:09) — Official GameSheet P2 @ 01:09 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 CALEDON HAWKS GOAL #7 (P2 01:09)",
+          "description": "\ud83e\udd45 CALEDON HAWKS GOAL #7 (P2 01:09) \u2014 Official GameSheet P2 @ 01:09 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_8",
@@ -47474,8 +47571,8 @@
           "end_seconds": 2340,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 CALEDON HAWKS GOAL #8 (P3 13:24)",
-          "description": "🥅 CALEDON HAWKS GOAL #8 (P3 13:24) — Official GameSheet P3 @ 13:24 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 CALEDON HAWKS GOAL #8 (P3 13:24)",
+          "description": "\ud83e\udd45 CALEDON HAWKS GOAL #8 (P3 13:24) \u2014 Official GameSheet P3 @ 13:24 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_9",
@@ -47486,8 +47583,8 @@
           "end_seconds": 2432,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 CALEDON HAWKS GOAL #9 (P3 11:52)",
-          "description": "🥅 CALEDON HAWKS GOAL #9 (P3 11:52) — Official GameSheet P3 @ 11:52 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 CALEDON HAWKS GOAL #9 (P3 11:52)",
+          "description": "\ud83e\udd45 CALEDON HAWKS GOAL #9 (P3 11:52) \u2014 Official GameSheet P3 @ 11:52 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_10",
@@ -47498,8 +47595,8 @@
           "end_seconds": 2762,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 CALEDON HAWKS GOAL #10 (P3 06:22)",
-          "description": "🥅 CALEDON HAWKS GOAL #10 (P3 06:22) — Official GameSheet P3 @ 06:22 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 CALEDON HAWKS GOAL #10 (P3 06:22)",
+          "description": "\ud83e\udd45 CALEDON HAWKS GOAL #10 (P3 06:22) \u2014 Official GameSheet P3 @ 06:22 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_11",
@@ -47510,8 +47607,8 @@
           "end_seconds": 2871,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 CALEDON HAWKS GOAL #11 (P3 04:33)",
-          "description": "🥅 CALEDON HAWKS GOAL #11 (P3 04:33) — Official GameSheet P3 @ 04:33 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 CALEDON HAWKS GOAL #11 (P3 04:33)",
+          "description": "\ud83e\udd45 CALEDON HAWKS GOAL #11 (P3 04:33) \u2014 Official GameSheet P3 @ 04:33 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "gs_goal_12",
@@ -47522,8 +47619,8 @@
           "end_seconds": 3013,
           "verified": false,
           "align_status": "Stop-Time Clock Aligned",
-          "label": "🥅 CALEDON HAWKS GOAL #12 (P3 02:11)",
-          "description": "🥅 CALEDON HAWKS GOAL #12 (P3 02:11) — Official GameSheet P3 @ 02:11 (Stop-Time Clock Aligned)"
+          "label": "\ud83e\udd45 CALEDON HAWKS GOAL #12 (P3 02:11)",
+          "description": "\ud83e\udd45 CALEDON HAWKS GOAL #12 (P3 02:11) \u2014 Official GameSheet P3 @ 02:11 (Stop-Time Clock Aligned)"
         },
         {
           "clip_id": "pk_shift_20",
@@ -47533,7 +47630,7 @@
           "end_seconds": 1920,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P3 (31:13)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P3 (31:13)",
           "description": "On the penalty kill, Tigers attempt a chip off the glass that is held at the blue line by Caledon's defense."
         }
       ],
@@ -49872,7 +49969,7 @@
           "end_seconds": 1172,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P2 (18:50)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P2 (18:50)",
           "description": "On the penalty kill, Tigers attempt a high chip clear off the glass but are held at the line by Welland defensemen."
         }
       ],
@@ -52288,7 +52385,7 @@
           "end_seconds": 2580,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P3 (42:12)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P3 (42:12)",
           "description": "Tigers collapse in the defensive zone on PK, failing to clear the puck past the half-wall."
         }
       ],
@@ -54616,62 +54713,12 @@
           "end_seconds": 3245,
           "verified": true,
           "align_status": "Verified 4v5 Penalty Kill",
-          "label": "🛡️ PENALTY KILL • P3 (53:21)",
+          "label": "\ud83d\udee1\ufe0f PENALTY KILL \u2022 P3 (53:21)",
           "description": "Tigers execute an effective glass chip to clear the defensive zone under intense pressure."
         }
       ],
       "ai_verified": true,
       "ai_confidence_avg": 87
-    },
-    {
-      "id": "game_k-oxXfdu2GU",
-      "title": "12.1.2026 Tigers Vs. Barrie",
-      "youtube_video_id": "k-oxXfdu2GU",
-      "date": "2026-01-12",
-      "opponent": "League Match",
-      "periods": {
-        "1": 60,
-        "2": 1642,
-        "3": 3150
-      },
-      "period_ends": null,
-      "period_lengths": {
-        "1": 600,
-        "2": 900,
-        "3": 900
-      },
-      "ai_engine": "Pending AI Scan",
-      "analyzed_at": null,
-      "teamsnap": {
-        "date": "2026-01-12",
-        "time": "Game Time",
-        "arena": "Aurora Community Centre - Pad 1",
-        "address": "1 Community Centre Ln, Aurora, ON L4G 7B1",
-        "maps_url": "https://maps.google.com/?q=Aurora+Community+Centre",
-        "home_away": "Home",
-        "jersey": "Home (White)",
-        "is_home": true
-      },
-      "shifts": [],
-      "players": {},
-      "coaching_clips": {
-        "powerplay": [],
-        "penalty_kill": [],
-        "offensive_zone": [],
-        "defensive_zone": [],
-        "neutral_zone": []
-      },
-      "analytics": {
-        "active_play_time": "Pending Scan",
-        "breakouts": {
-          "attempts": 0,
-          "successes": 0,
-          "success_pct": "0%"
-        }
-      },
-      "ai_verified": false,
-      "ai_confidence_avg": null,
-      "top_clips": []
     }
   ]
 }
