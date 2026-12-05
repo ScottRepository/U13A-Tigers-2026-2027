@@ -496,8 +496,16 @@
     --video-pane-width: 63%;
   }
 
+  #workspace-grid.hidden,
+  #unified-match-bar.hidden,
+  #welcome-hub-view.hidden,
+  #tournament-webpage-view.hidden,
+  #roster-webpage-view.hidden {
+    display: none !important;
+  }
+
   @media (min-width: 1024px) {
-    #workspace-grid.split-mode-active {
+    #workspace-grid.split-mode-active:not(.hidden) {
       display: flex !important;
       flex-direction: row !important;
       align-items: stretch !important;
@@ -5261,7 +5269,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
     </div>
 
 <!-- ================= SPLIT-SCREEN WORKSPACE ================= -->
-    <div id="workspace-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start relative split-mode-active">
+    <div id="workspace-grid" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-3 items-start relative split-mode-active">
       
       <!-- LEFT COLUMN (7/12 on lg, 8/12 on xl in split mode; floating PiP in expanded mode) -->
       <div id="video-column" class="lg:col-span-7 xl:col-span-8 lg:sticky lg:top-2 space-y-2.5 transition-all duration-300 relative w-full">
@@ -42911,10 +42919,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
             if (typeof renderAppFilmFlyout === 'function') renderAppFilmFlyout();
             if (typeof renderAppScheduleFlyout === 'function') renderAppScheduleFlyout('upcoming');
             loadGame(gamesLibrary[0].id || gamesLibrary[0].youtube_video_id);
-            const initParams = new URLSearchParams(window.location.search);
-            if (!initParams.get('homework') && !initParams.get('player') && !initParams.get('live') && !initParams.get('stream') && !initParams.get('v')) {
-              openWelcomeHub(true);
-            }
+            handleInitialRouteOrWelcomeHub();
           })
           .catch(err => {
             console.warn("Using embedded fallback playlist games:", err);
@@ -42925,13 +42930,24 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
             if (typeof renderAppFilmFlyout === 'function') renderAppFilmFlyout();
             if (typeof renderAppScheduleFlyout === 'function') renderAppScheduleFlyout('upcoming');
             loadGame(gamesLibrary[0].id || gamesLibrary[0].youtube_video_id);
-            const initParams = new URLSearchParams(window.location.search);
-            if (!initParams.get('homework') && !initParams.get('player') && !initParams.get('live') && !initParams.get('stream') && !initParams.get('v')) {
-              openWelcomeHub(true);
-            }
+            handleInitialRouteOrWelcomeHub();
           });
       } catch (err) {
         console.error("App init notice:", err);
+      }
+    }
+
+    function handleInitialRouteOrWelcomeHub() {
+      const initParams = new URLSearchParams(window.location.search);
+      if (initParams.get('homework') || initParams.get('player')) {
+        openPlayerHomeworkHub(initParams.get('player') || undefined);
+      } else if (initParams.get('live') || initParams.get('stream')) {
+        closeWelcomeHub();
+        if (typeof toggleLiveBroadcastMode === 'function') toggleLiveBroadcastMode();
+      } else if (initParams.get('v')) {
+        closeWelcomeHub();
+      } else {
+        openWelcomeHub(true);
       }
     }
 
@@ -67799,7 +67815,10 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       if (!isFlyoutPinned) toggleAppSidebar(false);
     }
 
+    window.isWelcomeHubActive = true;
+
     function openWelcomeHub(silent) {
+      window.isWelcomeHubActive = true;
       try {
         if (!silent && typeof ytPlayer !== 'undefined' && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
           ytPlayer.pauseVideo();
@@ -67810,11 +67829,26 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       const unifiedMatchBar = document.getElementById('unified-match-bar');
       const tournamentWebpage = document.getElementById('tournament-webpage-view');
       const rosterWebpage = document.getElementById('roster-webpage-view');
-      if (hub) hub.classList.remove('hidden');
-      if (workspaceGrid) workspaceGrid.classList.add('hidden');
-      if (unifiedMatchBar) unifiedMatchBar.classList.add('hidden');
-      if (tournamentWebpage) tournamentWebpage.classList.add('hidden');
-      if (rosterWebpage) rosterWebpage.classList.add('hidden');
+      if (hub) {
+        hub.classList.remove('hidden');
+        hub.style.display = '';
+      }
+      if (workspaceGrid) {
+        workspaceGrid.classList.add('hidden');
+        workspaceGrid.style.display = 'none';
+      }
+      if (unifiedMatchBar) {
+        unifiedMatchBar.classList.add('hidden');
+        unifiedMatchBar.style.display = 'none';
+      }
+      if (tournamentWebpage) {
+        tournamentWebpage.classList.add('hidden');
+        tournamentWebpage.style.display = 'none';
+      }
+      if (rosterWebpage) {
+        rosterWebpage.classList.add('hidden');
+        rosterWebpage.style.display = 'none';
+      }
       toggleAppSidebar(false);
 
       // Update dynamic counts on Welcome Hub tiles
@@ -67841,12 +67875,26 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
     }
 
     function closeWelcomeHub() {
+      window.isWelcomeHubActive = false;
       const hub = document.getElementById('welcome-hub-view');
       const workspaceGrid = document.getElementById('workspace-grid');
       const unifiedMatchBar = document.getElementById('unified-match-bar');
-      if (hub) hub.classList.add('hidden');
-      if (workspaceGrid) workspaceGrid.classList.remove('hidden');
-      if (unifiedMatchBar) unifiedMatchBar.classList.remove('hidden');
+      const tournamentWebpage = document.getElementById('tournament-webpage-view');
+      const rosterWebpage = document.getElementById('roster-webpage-view');
+      if (hub) {
+        hub.classList.add('hidden');
+        hub.style.display = 'none';
+      }
+      if (workspaceGrid) {
+        workspaceGrid.classList.remove('hidden');
+        workspaceGrid.style.display = '';
+      }
+      if (unifiedMatchBar) {
+        unifiedMatchBar.classList.remove('hidden');
+        unifiedMatchBar.style.display = '';
+      }
+      if (tournamentWebpage) tournamentWebpage.style.display = '';
+      if (rosterWebpage) rosterWebpage.style.display = '';
       const homeBtn = document.getElementById('rail-btn-home');
       if (homeBtn) homeBtn.classList.remove('active-rail-btn');
     }
@@ -67946,14 +67994,14 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         if (tournamentWebpage) tournamentWebpage.classList.remove('hidden');
         renderTournamentWebpage();
       } else if (railKey === 'passports') {
-        // Keep game video visible on the left and open Roster flyout + Player Split View on the right!
+        // Player-First Passport view: hide video until a clip's Play button is clicked
         if (tournamentWebpage) tournamentWebpage.classList.add('hidden');
         if (rosterWebpage) rosterWebpage.classList.add('hidden');
         if (unifiedMatchBar) unifiedMatchBar.classList.remove('hidden');
         if (workspaceGrid) workspaceGrid.classList.remove('hidden');
-        if (typeof setLayoutMode === 'function') setLayoutMode('split');
         renderAppPassportFlyout();
         if (typeof selectPlayer === 'function') selectPlayer((typeof currentJersey !== 'undefined' && currentJersey !== 'all') ? currentJersey : '23', true);
+        if (typeof switchViewMode === 'function') switchViewMode('player_analytics');
       } else {
         if (tournamentWebpage) tournamentWebpage.classList.add('hidden');
         if (rosterWebpage) rosterWebpage.classList.add('hidden');
@@ -69916,26 +69964,30 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
 
   <!-- ================= MOBILE BOTTOM NAVIGATION BAR ================= -->
   <nav id="mobile-bottom-nav" class="sm:hidden fixed bottom-0 inset-x-0 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 z-50 px-2 py-1.5 flex items-center justify-around text-[10px] text-slate-400 font-bold shadow-2xl">
-    <button id="mob-nav-film" onclick="switchViewMode('coaches')" class="flex flex-col items-center gap-0.5 text-tigersGold cursor-pointer py-1 px-2 rounded-lg transition">
+    <button id="mob-nav-home" onclick="openWelcomeHub()" class="flex flex-col items-center gap-0.5 text-tigersGold cursor-pointer py-1 px-2 rounded-lg transition">
+      <span class="text-base leading-none">🏠</span>
+      <span>Home</span>
+    </button>
+    <button id="mob-nav-player" onclick="openPlayerHomeworkHub()" class="flex flex-col items-center gap-0.5 text-slate-300 hover:text-white cursor-pointer py-1 px-2 rounded-lg transition">
+      <span class="text-base leading-none">📚</span>
+      <span>Homework</span>
+    </button>
+    <button id="mob-nav-film" onclick="openGameFilmFromHub()" class="flex flex-col items-center gap-0.5 text-slate-300 hover:text-white cursor-pointer py-1 px-2 rounded-lg transition">
       <span class="text-base leading-none">🎬</span>
-      <span>Film</span>
+      <span>Games</span>
     </button>
-    <button id="mob-nav-team" onclick="switchViewMode('breakouts')" class="flex flex-col items-center gap-0.5 text-slate-400 hover:text-white cursor-pointer py-1 px-2 rounded-lg transition">
-      <span class="text-base leading-none">📊</span>
-      <span>Team</span>
+    <button id="mob-nav-team" onclick="closeWelcomeHub(); switchAppRail('schedule')" class="flex flex-col items-center gap-0.5 text-slate-300 hover:text-white cursor-pointer py-1 px-2 rounded-lg transition">
+      <span class="text-base leading-none">📅</span>
+      <span>Schedule</span>
     </button>
-    <button id="mob-nav-player" onclick="switchViewMode('player_analytics')" class="flex flex-col items-center gap-0.5 text-slate-400 hover:text-white cursor-pointer py-1 px-2 rounded-lg transition">
-      <span class="text-base leading-none">👤</span>
-      <span>Player</span>
+    <button id="mob-nav-live" onclick="closeWelcomeHub(); toggleLiveBroadcastMode()" class="flex flex-col items-center gap-0.5 text-rose-400 hover:text-white cursor-pointer py-1 px-2 rounded-lg transition">
+      <span class="text-base leading-none">🔴</span>
+      <span>Live</span>
     </button>
-    <button id="mob-nav-passport" onclick="openPlayerPassportModal(currentJersey === 'all' ? '23' : currentJersey)" class="flex flex-col items-center gap-0.5 text-indigo-400 hover:text-white cursor-pointer py-1 px-2 rounded-lg transition">
-      <span class="text-base leading-none">🪪</span>
-      <span>Passport</span>
-    </button>
-    <button id="mob-nav-tag" onclick="openTagPlayerModal()" class="flex flex-col items-center gap-0.5 text-emerald-400 hover:text-white cursor-pointer py-1 px-2 rounded-lg transition">
-      <span class="text-base leading-none">🏷️</span>
-      <span>Tag</span>
-    </button>
+    <div class="hidden">
+      <button id="mob-nav-passport"></button>
+      <button id="mob-nav-tag"></button>
+    </div>
   </nav>
 </body>
 </html>
