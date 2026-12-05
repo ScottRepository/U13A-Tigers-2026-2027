@@ -181,10 +181,50 @@ def parse_date_from_title(title: str, fallback_upload_date: Optional[str] = None
                 d, m = p1, p2
             elif p2 > 12:
                 m, d = p1, p2
-            elif sep == ".":
-                d, m = p1, p2
             else:
-                m, d = p1, p2
+                # Ambiguous (both <= 12): disambiguate using upload date proximity, then 2026-2027 season bounds
+                chosen = None
+                cand_md = None
+                cand_dm = None
+                try:
+                    cand_md = datetime(y, p1, p2)
+                except ValueError:
+                    pass
+                try:
+                    cand_dm = datetime(y, p2, p1)
+                except ValueError:
+                    pass
+
+                if fallback_upload_date and cand_md and cand_dm:
+                    clean_fb = re.sub(r"[^0-9]", "", str(fallback_upload_date))[:8]
+                    if len(clean_fb) == 8:
+                        try:
+                            fb_dt = datetime.strptime(clean_fb, "%Y%m%d")
+                            chosen = (p1, p2) if abs((cand_md - fb_dt).days) <= abs((cand_dm - fb_dt).days) else (p2, p1)
+                        except ValueError:
+                            pass
+
+                if chosen is None:
+                    # 2026-2027 hockey season: 2026 games are Aug-Dec (8..12); 2027 games are Jan-May (1..5)
+                    def _in_season(yr: int, mo: int) -> bool:
+                        if yr == 2026:
+                            return 8 <= mo <= 12
+                        if yr == 2027:
+                            return 1 <= mo <= 5
+                        return True
+
+                    md_ok = _in_season(y, p1)
+                    dm_ok = _in_season(y, p2)
+                    if md_ok and not dm_ok:
+                        chosen = (p1, p2)
+                    elif dm_ok and not md_ok:
+                        chosen = (p2, p1)
+                    elif sep == ".":
+                        chosen = (p2, p1)
+                    else:
+                        chosen = (p1, p2)
+
+                m, d = chosen
             if 1 <= m <= 12 and 1 <= d <= 31:
                 return f"{y:04d}-{m:02d}-{d:02d}"
 
