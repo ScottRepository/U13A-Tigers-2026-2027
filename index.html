@@ -500,6 +500,7 @@
   #unified-match-bar.hidden,
   #welcome-hub-view.hidden,
   #last-game-summary-view.hidden,
+  #schedule-webpage-view.hidden,
   #tournament-webpage-view.hidden,
   #roster-webpage-view.hidden {
     display: none !important;
@@ -5244,6 +5245,56 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       <div id="last-game-summary-body" class="space-y-4">
         <div class="p-8 rounded-2xl bg-white border border-slate-200 text-center text-xs text-slate-500">
           Loading latest game summary...
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STANDALONE UPCOMING SCHEDULE VIEW (HOMEPAGE-STYLE, NO VIDEO) ================= -->
+    <section id="schedule-webpage-view" class="hidden max-w-7xl w-full mx-auto py-4 px-2 sm:px-4 space-y-4">
+      <!-- Top Bar -->
+      <div class="bg-white border-2 border-amber-400 rounded-3xl p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-wrap">
+          <button type="button" onclick="openWelcomeHub()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-xs cursor-pointer transition flex items-center gap-1">
+            <span>←</span> <span>Home</span>
+          </button>
+          <div>
+            <div class="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-700">2026–2027 Team Calendar</div>
+            <h1 class="font-display font-black text-lg sm:text-xl uppercase tracking-wide text-slate-950">📅 Upcoming Schedule &amp; Matchup Scouting</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 text-[11px] font-bold">
+            <button type="button" id="sched-page-filter-all" onclick="setSchedulePageFilter('all')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-300 cursor-pointer transition">All</button>
+            <button type="button" id="sched-page-filter-games" onclick="setSchedulePageFilter('games')" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white cursor-pointer transition">Games</button>
+            <button type="button" id="sched-page-filter-practice" onclick="setSchedulePageFilter('practice')" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white cursor-pointer transition">Practices</button>
+            <button type="button" id="sched-page-filter-tournaments" onclick="setSchedulePageFilter('tournaments')" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white cursor-pointer transition">Tournaments</button>
+          </div>
+          <input type="text" id="schedule-page-search" oninput="renderSchedulePage()" placeholder="Filter opponent or arena..." class="bg-slate-50 text-slate-900 border border-slate-300 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-amber-400 w-44 sm:w-52" />
+        </div>
+      </div>
+
+      <!-- 2-Column Content: Next 5 Games (+ Practices) on Left | Scouting & Previous Matchup Analysis on Right -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="lg:col-span-5 space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <span id="schedule-page-list-heading" class="text-xs font-display font-black uppercase tracking-wider text-slate-800">Next 5 Upcoming Games</span>
+            <span id="schedule-page-count-pill" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-mono font-bold text-[10px]">0 Events</span>
+          </div>
+          <div id="schedule-page-events-list" class="space-y-2.5">
+            <!-- Dynamically populated -->
+          </div>
+          <div id="schedule-page-expand-wrap" class="hidden pt-1">
+            <button type="button" id="schedule-page-expand-btn" onclick="toggleScheduleShowAll()" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-amber-50 border border-slate-300 hover:border-amber-400 text-slate-800 font-bold text-xs cursor-pointer transition shadow-2xs">
+              Show Rest of Season ▾
+            </button>
+          </div>
+        </div>
+
+        <div id="schedule-page-detail-pane" class="lg:col-span-7 space-y-4">
+          <div class="p-8 rounded-2xl bg-white border border-slate-200 text-center text-xs text-slate-500">
+            Select a game or practice on the left to view arena directions, scouting, and past matchup analysis.
+          </div>
         </div>
       </div>
     </section>
@@ -68108,12 +68159,14 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
 
       const hub = document.getElementById('welcome-hub-view');
       const summaryView = document.getElementById('last-game-summary-view');
+      const scheduleView = document.getElementById('schedule-webpage-view');
       const workspaceGrid = document.getElementById('workspace-grid');
       const unifiedMatchBar = document.getElementById('unified-match-bar');
       const tournamentWebpage = document.getElementById('tournament-webpage-view');
       const rosterWebpage = document.getElementById('roster-webpage-view');
 
       if (hub) { hub.classList.add('hidden'); hub.style.display = 'none'; }
+      if (scheduleView) { scheduleView.classList.add('hidden'); scheduleView.style.display = 'none'; }
       if (workspaceGrid) { workspaceGrid.classList.add('hidden'); workspaceGrid.style.display = 'none'; }
       if (unifiedMatchBar) { unifiedMatchBar.classList.add('hidden'); unifiedMatchBar.style.display = 'none'; }
       if (tournamentWebpage) { tournamentWebpage.classList.add('hidden'); tournamentWebpage.style.display = 'none'; }
@@ -68460,6 +68513,433 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       }
     }
 
+    // =========================================================================
+    // STANDALONE UPCOMING SCHEDULE PAGE (HOMEPAGE-STYLE, NO VIDEO)
+    // =========================================================================
+    window.schedulePageFilter = 'all';
+    window.schedulePageShowAll = false;
+    window.schedulePageSelectedId = null;
+
+    function openSchedulePage(optEventId) {
+      try {
+        if (typeof ytPlayer !== 'undefined' && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+          ytPlayer.pauseVideo();
+        }
+      } catch (e) {}
+      exitLiveBroadcastModeCleanup();
+      window.isWelcomeHubActive = false;
+
+      const hub = document.getElementById('welcome-hub-view');
+      const summaryView = document.getElementById('last-game-summary-view');
+      const scheduleView = document.getElementById('schedule-webpage-view');
+      const workspaceGrid = document.getElementById('workspace-grid');
+      const unifiedMatchBar = document.getElementById('unified-match-bar');
+      const tournamentWebpage = document.getElementById('tournament-webpage-view');
+      const rosterWebpage = document.getElementById('roster-webpage-view');
+
+      if (hub) { hub.classList.add('hidden'); hub.style.display = 'none'; }
+      if (summaryView) { summaryView.classList.add('hidden'); summaryView.style.display = 'none'; }
+      if (workspaceGrid) { workspaceGrid.classList.add('hidden'); workspaceGrid.style.display = 'none'; }
+      if (unifiedMatchBar) { unifiedMatchBar.classList.add('hidden'); unifiedMatchBar.style.display = 'none'; }
+      if (tournamentWebpage) { tournamentWebpage.classList.add('hidden'); tournamentWebpage.style.display = 'none'; }
+      if (rosterWebpage) { rosterWebpage.classList.add('hidden'); rosterWebpage.style.display = 'none'; }
+      if (scheduleView) { scheduleView.classList.remove('hidden'); scheduleView.style.display = ''; }
+      toggleAppSidebar(false);
+
+      ['home', 'schedule', 'film', 'live', 'passports', 'analytics', 'review', 'tournaments'].forEach(key => {
+        const btn = document.getElementById(`rail-btn-${key}`);
+        if (btn) btn.classList.toggle('active-rail-btn', key === 'schedule');
+      });
+
+      if (optEventId) window.schedulePageSelectedId = optEventId;
+      renderSchedulePage();
+
+      const viewport = document.getElementById('app-main-viewport');
+      if (viewport) viewport.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setSchedulePageFilter(filterKey) {
+      window.schedulePageFilter = filterKey || 'all';
+      ['all', 'games', 'practice', 'tournaments'].forEach(k => {
+        const btn = document.getElementById(`sched-page-filter-${k}`);
+        if (btn) {
+          btn.className = (k === window.schedulePageFilter)
+            ? 'px-2.5 py-1 rounded-lg bg-slate-900 text-amber-300 cursor-pointer transition'
+            : 'px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white cursor-pointer transition';
+        }
+      });
+      renderSchedulePage();
+    }
+
+    function toggleScheduleShowAll() {
+      window.schedulePageShowAll = !window.schedulePageShowAll;
+      renderSchedulePage();
+    }
+
+    function normalizeOpponentKey(name) {
+      const s = String(name || '').toLowerCase()
+        .replace(/york simcoe league:\s*/g, '')
+        .replace(/aurora tigers u13a\s*(vs\.?|at)\s*/g, '')
+        .replace(/\bu13\s*a?\b/g, '')
+        .replace(/[^a-z0-9 ]/g, ' ')
+        .trim();
+      if (s.includes('waxers') || s.includes('markham')) return 'waxers';
+      if (s.includes('barrie')) return 'barrie';
+      if (s.includes('richmond')) return 'richmond';
+      if (s.includes('orangeville')) return 'orangeville';
+      if (s.includes('south simcoe')) return 'south simcoe';
+      if (s.includes('tnt') || s.includes('tornado')) return 'tnt';
+      if (s.includes('georgian') || s.includes('islander')) return 'georgian';
+      if (s.includes('upper york')) return 'upper york';
+      if (s.includes('stouffville')) return 'stouffville';
+      if (s.includes('newmarket')) return 'newmarket';
+      if (s.includes('caledon')) return 'caledon';
+      if (s.includes('orillia')) return 'orillia';
+      if (s.includes('king')) return 'king';
+      return s.split(/\s+/)[0] || '';
+    }
+
+    function findPreviousMatchupVsOpponent(oppName) {
+      const key = normalizeOpponentKey(oppName);
+      if (!key) return null;
+
+      // 1. Prefer completed games in gamesLibrary (includes AI zone time + GameSheet boxscore)
+      const completed = (typeof getCompletedSummaryGames === 'function') ? getCompletedSummaryGames() : [];
+      for (const g of completed) {
+        const bx = (typeof resolveSummaryBoxscore === 'function') ? resolveSummaryBoxscore(g) : g.boxscore;
+        const gOpp = bx?.opp || g.opponent || g.title || '';
+        if (normalizeOpponentKey(gOpp) === key) {
+          return { game: g, boxscore: bx || null, summaryId: g.id || g.youtube_video_id };
+        }
+      }
+
+      // 2. Fallback to GameSheet allCompletedGames
+      const gsList = (typeof GAMESHEET_DATABASE !== 'undefined' && GAMESHEET_DATABASE?.teams?.tigers?.allCompletedGames)
+        ? GAMESHEET_DATABASE.teams.tigers.allCompletedGames
+        : [];
+      for (const cg of gsList) {
+        if (normalizeOpponentKey(cg.opp) === key) {
+          return { game: null, boxscore: cg, summaryId: null };
+        }
+      }
+      return null;
+    }
+
+    function renderSchedulePage() {
+      const listEl = document.getElementById('schedule-page-events-list');
+      const headingEl = document.getElementById('schedule-page-list-heading');
+      const countEl = document.getElementById('schedule-page-count-pill');
+      const expandWrap = document.getElementById('schedule-page-expand-wrap');
+      const expandBtn = document.getElementById('schedule-page-expand-btn');
+      if (!listEl) return;
+
+      const todayStr = (typeof getLocalIsoDateStr === 'function') ? getLocalIsoDateStr() : new Date().toISOString().slice(0, 10);
+      const rawUpcoming = (typeof SCHEDULE_UPCOMING_MATCHUPS !== 'undefined') ? SCHEDULE_UPCOMING_MATCHUPS : [];
+      const query = (document.getElementById('schedule-page-search')?.value || '').trim().toLowerCase();
+
+      let items = rawUpcoming
+        .filter(m => !m.dateIso || m.dateIso >= todayStr)
+        .sort((a, b) => String(a.dateIso || '').localeCompare(String(b.dateIso || '')));
+
+      if (window.schedulePageFilter === 'games') {
+        items = items.filter(m => m.eventType !== 'practice' && m.eventType !== 'dryland');
+      } else if (window.schedulePageFilter === 'practice') {
+        items = items.filter(m => m.eventType === 'practice' || m.eventType === 'dryland');
+      } else if (window.schedulePageFilter === 'tournaments') {
+        items = items.filter(m => m.isTournament || m.eventType === 'tournament');
+      }
+
+      if (query) {
+        items = items.filter(m =>
+          `${m.title || ''} ${m.opponent || ''} ${m.arena || ''} ${m.date || ''}`.toLowerCase().includes(query)
+        );
+      }
+
+      // Show first 5 upcoming games + any practices/dryland in between, unless expanded
+      let visibleItems = items;
+      let hiddenCount = 0;
+      if (!window.schedulePageShowAll && !query && window.schedulePageFilter !== 'practice') {
+        let gameCounter = 0;
+        const capped = [];
+        for (const ev of items) {
+          const isPrac = ev.eventType === 'practice' || ev.eventType === 'dryland';
+          if (!isPrac) {
+            if (gameCounter >= 5) break;
+            gameCounter++;
+          }
+          capped.push(ev);
+        }
+        visibleItems = capped;
+        hiddenCount = Math.max(0, items.length - visibleItems.length);
+      } else if (!window.schedulePageShowAll && !query && items.length > 6) {
+        visibleItems = items.slice(0, 6);
+        hiddenCount = items.length - visibleItems.length;
+      }
+
+      if (headingEl) {
+        headingEl.innerText = window.schedulePageShowAll
+          ? 'Full Remaining Season Schedule'
+          : (window.schedulePageFilter === 'practice' ? 'Upcoming Practices' : 'Next 5 Upcoming Games & Practices');
+      }
+      if (countEl) {
+        countEl.innerText = `${visibleItems.length} of ${items.length}`;
+      }
+      if (expandWrap && expandBtn) {
+        if (hiddenCount > 0) {
+          expandWrap.classList.remove('hidden');
+          expandBtn.innerText = `Show Rest of Season (${hiddenCount} more) ▾`;
+        } else if (window.schedulePageShowAll && items.length > 5) {
+          expandWrap.classList.remove('hidden');
+          expandBtn.innerText = '▲ Show Next 5 Games Only';
+        } else {
+          expandWrap.classList.add('hidden');
+        }
+      }
+
+      if (!visibleItems.length) {
+        listEl.innerHTML = `<div class="p-6 rounded-2xl bg-white border border-slate-200 text-center text-xs text-slate-500">No upcoming events match your filter.</div>`;
+        renderSchedulePageDetail(null);
+        return;
+      }
+
+      if (!window.schedulePageSelectedId || !items.some(i => i.id === window.schedulePageSelectedId)) {
+        const firstGame = visibleItems.find(i => i.eventType !== 'practice' && i.eventType !== 'dryland') || visibleItems[0];
+        window.schedulePageSelectedId = firstGame.id;
+      }
+
+      listEl.innerHTML = visibleItems.map((ev, idx) => {
+        const isPrac = ev.eventType === 'practice' || ev.eventType === 'dryland';
+        const isSelected = ev.id === window.schedulePageSelectedId;
+        const badge = isPrac
+          ? `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-300 font-mono font-bold text-[10px]">🏒 PRACTICE</span>`
+          : (idx === 0
+              ? `<span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-mono font-black text-[10px]">🔥 NEXT GAME</span>`
+              : (ev.isTournament
+                  ? `<span class="px-2 py-0.5 rounded bg-purple-100 text-purple-900 border border-purple-300 font-mono font-bold text-[10px]">🏆 TOURNAMENT</span>`
+                  : `<span class="px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300 font-mono font-bold text-[10px]">🏒 GAME</span>`));
+        const prev = !isPrac ? findPreviousMatchupVsOpponent(ev.opponent || ev.title) : null;
+        const prevBadge = prev?.boxscore
+          ? `<span class="text-[10px] font-mono font-bold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">Prev: ${prev.boxscore.score || ''}</span>`
+          : '';
+
+        return `
+          <button type="button" onclick="window.schedulePageSelectedId='${escapeHtml(ev.id)}'; renderSchedulePage();" class="w-full text-left p-3.5 rounded-2xl bg-white border ${isSelected ? 'border-2 border-amber-400 ring-2 ring-amber-200/70 shadow-sm' : 'border-slate-200 hover:border-amber-300'} cursor-pointer transition space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">${badge}${prevBadge}</div>
+              <span class="text-[11px] font-mono font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded">${escapeHtml(ev.time || 'TBD')}</span>
+            </div>
+            <div class="font-bold text-slate-950 text-xs sm:text-sm leading-snug">${escapeHtml(ev.title || ev.opponent || 'Team Event')}</div>
+            <div class="flex items-center justify-between text-[11px] text-slate-500 gap-2">
+              <span>📅 ${escapeHtml(ev.date || ev.dateIso || '')}</span>
+              <span class="truncate max-w-[180px]">📍 ${escapeHtml(ev.arena || 'TBD')}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const selected = items.find(i => i.id === window.schedulePageSelectedId) || visibleItems[0];
+      renderSchedulePageDetail(selected);
+    }
+
+    function renderSchedulePageDetail(match) {
+      const pane = document.getElementById('schedule-page-detail-pane');
+      if (!pane) return;
+      if (!match) {
+        pane.innerHTML = `<div class="p-8 rounded-2xl bg-white border border-slate-200 text-center text-xs text-slate-500">Select an upcoming game or practice to view details.</div>`;
+        return;
+      }
+
+      const isPrac = match.eventType === 'practice' || match.eventType === 'dryland';
+      const mapsHref = match.mapsUrl || `https://maps.google.com/?q=${encodeURIComponent(match.arena || 'Aurora Community Centre')}`;
+
+      if (isPrac) {
+        pane.innerHTML = `
+          <div class="bg-white border-2 border-emerald-400 rounded-2xl p-5 shadow-xs space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-300 font-mono font-black text-[10px] uppercase">Team Practice</span>
+              <span class="text-xs font-mono font-bold text-slate-600">${escapeHtml(match.time || 'TBD')}</span>
+            </div>
+            <h2 class="font-display font-black text-lg uppercase text-slate-950">${escapeHtml(match.title || 'Aurora Tigers Practice')}</h2>
+            <div class="text-xs text-slate-600 space-y-1">
+              <div>📅 <strong>${escapeHtml(match.date || match.dateIso || '')}</strong></div>
+              <div>📍 <strong>${escapeHtml(match.arena || 'Aurora Community Centre')}</strong></div>
+            </div>
+            <a href="${mapsHref}" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 text-amber-300 font-bold text-xs hover:bg-slate-800 transition">
+              <span>📍 Open Arena in Google Maps</span> <span>↗</span>
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      const oppName = match.opponent || 'Opponent';
+      const gsOppData = (typeof getOpponentGameSheetData === 'function') ? getOpponentGameSheetData(oppName || match.title) : null;
+      const tigGs = (typeof GAMESHEET_DATABASE !== 'undefined' && GAMESHEET_DATABASE?.teams?.tigers) ? GAMESHEET_DATABASE.teams.tigers : null;
+
+      const tigRecStr = tigGs?.record ? `${tigGs.record.w}-${tigGs.record.l}-${tigGs.record.t} (${tigGs.record.pts} PTS)` : '—';
+      const tigSubStr = tigGs?.record ? `${tigGs.record.winPct} Win Pct • PP: ${tigGs.specialTeams?.ppPct || '—'} • PK: ${tigGs.specialTeams?.pkPct || '—'}` : '';
+      const oppRecStr = gsOppData?.record ? `${gsOppData.record.w}-${gsOppData.record.l}-${gsOppData.record.t} (${gsOppData.record.pts} PTS)` : (match.opponentRecord || 'League Opponent');
+      const oppSubStr = gsOppData?.record ? `${gsOppData.record.winPct} Win Pct • PP: ${gsOppData.specialTeams?.ppPct || '—'} • PK: ${gsOppData.specialTeams?.pkPct || '—'}` : (match.opponentStats || '');
+
+      const last5Html = (gsOppData?.last5Games && gsOppData.last5Games.length > 0)
+        ? `
+          <div class="space-y-1.5 pt-2 border-t border-slate-100">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Opponent Recent Form (Last ${gsOppData.last5Games.length})</div>
+            <div class="grid grid-cols-5 gap-1.5 text-center">
+              ${gsOppData.last5Games.map(g => {
+                const cls = g.result === 'W' ? 'bg-emerald-600 text-white' : (g.result === 'L' ? 'bg-rose-600 text-white' : 'bg-amber-400 text-slate-950');
+                return `
+                  <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200">
+                    <span class="px-1.5 py-0.5 rounded font-mono font-black text-[10px] block ${cls}">${g.result} ${escapeHtml(g.score || '')}</span>
+                    <span class="text-[9px] text-slate-500 truncate block mt-0.5">${escapeHtml((g.opp || '').split(' ')[0])}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `
+        : '';
+
+      // Previous Matchup Analysis against this same opponent
+      const prev = findPreviousMatchupVsOpponent(oppName);
+      let prevHtml = '';
+      if (prev && prev.boxscore) {
+        const bx = prev.boxscore;
+        const pGame = prev.game;
+        const gf = typeof bx.gf === 'number' ? bx.gf : '–';
+        const ga = typeof bx.ga === 'number' ? bx.ga : '–';
+        const ppG = Number(bx.ppGoals || 0), ppO = Number(bx.ppOpps || 0);
+        const pkGA = Number(bx.pkGoalsAllowed || 0), pkO = Number(bx.pkOpps || 0);
+        const pkStops = Math.max(0, pkO - pkGA);
+        const tigPim = Number(bx.tigersPim ?? bx.pim ?? 0);
+        const oppPim = Number(bx.oppPim ?? 0);
+        const zt = pGame ? computeGameZoneTimeStats(pGame) : { hasData: false };
+        const goalLog = Array.isArray(bx.goalLog) ? bx.goalLog : [];
+
+        const goalEventsHtml = goalLog.length > 0
+          ? goalLog.map((gl, i) => {
+              const isTig = gl.team === 'tigers';
+              return `
+                <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border ${isTig ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50/70 border-rose-200'} text-xs">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="px-1.5 py-0.5 rounded font-mono font-black text-[10px] ${isTig ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">P${gl.period || 1}</span>
+                    <span class="font-mono font-bold text-slate-800">${escapeHtml(gl.clockTime || '--:--')}</span>
+                    <span class="font-bold ${isTig ? 'text-emerald-900' : 'text-rose-900'} truncate">${isTig ? '🚨 Tigers Goal' : '🥅 ' + escapeHtml(oppName) + ' Goal'}</span>
+                  </div>
+                  <span class="text-[10px] text-slate-600 font-semibold shrink-0">${gl.scorer ? escapeHtml(gl.scorer) : `#${i + 1}`}</span>
+                </div>
+              `;
+            }).join('')
+          : `<div class="text-xs text-slate-500">Final score ${gf}–${ga} recorded on GameSheet.</div>`;
+
+        prevHtml = `
+          <div class="bg-white border-2 border-amber-400 rounded-2xl p-5 shadow-xs space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] font-mono font-black uppercase tracking-wider text-amber-700">📊 Previous Matchup Analysis</div>
+                <h3 class="font-display font-black text-base uppercase text-slate-950">Last Time We Played ${escapeHtml(oppName)}</h3>
+                <div class="text-xs text-slate-500">📅 ${escapeHtml(bx.date || pGame?.date || '')} • ${escapeHtml(bx.source || 'GameSheet')}</div>
+              </div>
+              <div class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-center">
+                <div class="text-[9px] font-mono uppercase text-amber-300">Final</div>
+                <div class="font-mono font-black text-xl">${gf} – ${ga}</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+                <div class="text-[9px] font-black uppercase text-amber-900">Power Play</div>
+                <div class="font-mono font-black text-sm text-slate-950 mt-0.5">${ppG} / ${ppO}</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200">
+                <div class="text-[9px] font-black uppercase text-indigo-900">Penalty Kill</div>
+                <div class="font-mono font-black text-sm text-slate-950 mt-0.5">${pkStops} / ${pkO}</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200">
+                <div class="text-[9px] font-black uppercase text-rose-900">Penalties (PIM)</div>
+                <div class="font-mono font-black text-xs text-rose-800 mt-1">TIG ${tigPim}m • OPP ${oppPim}m</div>
+              </div>
+            </div>
+
+            ${zt.hasData ? `
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-[10px] font-bold uppercase text-slate-600">
+                  <span>Zone Time Breakdown</span>
+                  <span class="font-mono">O ${zt.ozPct}% • N ${zt.nzPct}% • D ${zt.dzPct}%</span>
+                </div>
+                <div class="w-full h-3 rounded-full overflow-hidden flex border border-slate-200 bg-slate-100">
+                  <div style="width: ${zt.ozPct}%" class="bg-emerald-500"></div>
+                  <div style="width: ${zt.nzPct}%" class="bg-slate-400"></div>
+                  <div style="width: ${zt.dzPct}%" class="bg-rose-500"></div>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="space-y-1.5">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-600">What Happened in That Game (${goalLog.length} Goals)</div>
+              <div class="space-y-1.5 max-h-48 overflow-y-auto custom-scroll">
+                ${goalEventsHtml}
+              </div>
+            </div>
+
+            ${prev.summaryId ? `
+              <button type="button" onclick="openLastGameSummary('${escapeHtml(prev.summaryId)}')" class="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wide cursor-pointer transition">
+                📊 Open Full Game Analysis →
+              </button>
+            ` : ''}
+          </div>
+        `;
+      } else {
+        prevHtml = `
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-1.5">
+            <div class="text-[10px] font-mono font-black uppercase tracking-wider text-slate-500">📊 Previous Matchup Analysis</div>
+            <div class="text-sm font-bold text-slate-900">First Matchup This Season vs ${escapeHtml(oppName)}</div>
+            <div class="text-xs text-slate-500">No prior head-to-head game is recorded yet in GameSheet for this opponent.</div>
+          </div>
+        `;
+      }
+
+      pane.innerHTML = `
+        <!-- Matchup Info + Tale of the Tape (No Video) -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-mono font-black text-[10px] uppercase">${escapeHtml(match.division || 'U13A')}</span>
+                <span class="text-xs font-mono font-bold text-slate-500">${escapeHtml(match.gameSheetCode || '')}</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono font-bold text-[10px]">${match.isHome ? '🏠 Home' : '🚌 Away'}</span>
+              </div>
+              <h2 class="font-display font-black text-lg uppercase text-slate-950">${escapeHtml(match.title || `Aurora Tigers vs ${oppName}`)}</h2>
+              <div class="text-xs text-slate-600">
+                📅 <strong>${escapeHtml(match.date || '')}</strong> • <strong>${escapeHtml(match.time || 'TBD')}</strong> • 📍 ${escapeHtml(match.arena || 'TBD')}
+              </div>
+            </div>
+            <a href="${mapsHref}" target="_blank" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs transition shrink-0">
+              📍 Arena Map ↗
+            </a>
+          </div>
+
+          <!-- Tale of the Tape -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1">
+              <div class="text-[10px] font-black uppercase text-amber-900">🐯 Aurora Tigers</div>
+              <div class="font-mono font-black text-base text-slate-950">${escapeHtml(tigRecStr)}</div>
+              <div class="text-[11px] text-slate-600 font-mono">${escapeHtml(tigSubStr)}</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="text-[10px] font-black uppercase text-slate-700">🏒 ${escapeHtml(oppName)}</div>
+              <div class="font-mono font-black text-base text-slate-950">${escapeHtml(oppRecStr)}</div>
+              <div class="text-[11px] text-slate-600 font-mono">${escapeHtml(oppSubStr)}</div>
+            </div>
+          </div>
+
+          ${last5Html}
+        </div>
+
+        ${prevHtml}
+      `;
+    }
+
     function openWelcomeHub(silent) {
       window.isWelcomeHubActive = true;
       try {
@@ -68469,6 +68949,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       } catch (e) {}
       const hub = document.getElementById('welcome-hub-view');
       const summaryView = document.getElementById('last-game-summary-view');
+      const scheduleView = document.getElementById('schedule-webpage-view');
       const workspaceGrid = document.getElementById('workspace-grid');
       const unifiedMatchBar = document.getElementById('unified-match-bar');
       const tournamentWebpage = document.getElementById('tournament-webpage-view');
@@ -68480,6 +68961,10 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       if (summaryView) {
         summaryView.classList.add('hidden');
         summaryView.style.display = 'none';
+      }
+      if (scheduleView) {
+        scheduleView.classList.add('hidden');
+        scheduleView.style.display = 'none';
       }
       if (workspaceGrid) {
         workspaceGrid.classList.add('hidden');
@@ -68527,6 +69012,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       window.isWelcomeHubActive = false;
       const hub = document.getElementById('welcome-hub-view');
       const summaryView = document.getElementById('last-game-summary-view');
+      const scheduleView = document.getElementById('schedule-webpage-view');
       const workspaceGrid = document.getElementById('workspace-grid');
       const unifiedMatchBar = document.getElementById('unified-match-bar');
       const tournamentWebpage = document.getElementById('tournament-webpage-view');
@@ -68538,6 +69024,10 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       if (summaryView) {
         summaryView.classList.add('hidden');
         summaryView.style.display = 'none';
+      }
+      if (scheduleView) {
+        scheduleView.classList.add('hidden');
+        scheduleView.style.display = 'none';
       }
       if (workspaceGrid) {
         workspaceGrid.classList.remove('hidden');
@@ -68640,6 +69130,11 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       const tournamentWebpage = document.getElementById('tournament-webpage-view');
       const rosterWebpage = document.getElementById('roster-webpage-view');
       const unifiedMatchBar = document.getElementById('unified-match-bar');
+
+      if (railKey === 'schedule') {
+        openSchedulePage();
+        return;
+      }
 
       if (railKey === 'tournaments') {
         if (workspaceGrid) workspaceGrid.classList.add('hidden');
