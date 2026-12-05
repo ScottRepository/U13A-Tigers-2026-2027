@@ -9481,6 +9481,45 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       }
     }
 
+    async function refreshTeamSnapScheduleFromSource() {
+      try {
+        const res = await fetch('./teamsnap_schedule.json?t=' + Date.now());
+        if (!res.ok) return;
+        const data = await res.json();
+        const events = Array.isArray(data?.events) ? data.events : [];
+        if (!events.length || typeof SCHEDULE_UPCOMING_MATCHUPS === 'undefined') return;
+
+        let added = 0;
+        events.forEach(ev => {
+          if (!ev || !ev.dateIso) return;
+          const isPrac = ev.eventType === 'practice' || ev.eventType === 'dryland';
+          // Avoid duplicating existing games (match by gameSheetCode or dateIso + game)
+          const exists = SCHEDULE_UPCOMING_MATCHUPS.some(m => {
+            if (m.id === ev.id) return true;
+            if (ev.gameSheetCode && m.gameSheetCode && ev.gameSheetCode === m.gameSheetCode) return true;
+            if (!isPrac && m.eventType !== 'practice' && m.dateIso === ev.dateIso) return true;
+            if (isPrac && m.eventType === 'practice' && m.dateIso === ev.dateIso && m.time === ev.time) return true;
+            return false;
+          });
+          if (!exists) {
+            SCHEDULE_UPCOMING_MATCHUPS.push(ev);
+            added++;
+          }
+        });
+
+        if (added > 0) {
+          SCHEDULE_UPCOMING_MATCHUPS.sort((a, b) => String(a.dateIso || '').localeCompare(String(b.dateIso || '')));
+          if (typeof renderAppScheduleFlyout === 'function') renderAppScheduleFlyout('upcoming');
+          const schedView = document.getElementById('schedule-webpage-view');
+          if (schedView && !schedView.classList.contains('hidden') && typeof renderSchedulePage === 'function') {
+            renderSchedulePage();
+          }
+        }
+      } catch (e) {
+        console.warn('TeamSnap schedule sync notice:', e);
+      }
+    }
+
     function promptSwitchRole() {
       openRoleSwitchModal();
     }
@@ -9499,6 +9538,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         if (typeof initPassportPlayerDropdown === 'function') initPassportPlayerDropdown();
         if (typeof updatePassportCounters === 'function') updatePassportCounters();
         if (typeof refreshGameSheetDataFromSource === 'function') refreshGameSheetDataFromSource();
+        if (typeof refreshTeamSnapScheduleFromSource === 'function') refreshTeamSnapScheduleFromSource();
 
         // Restore saved theme colors & sharp geometry
         try {
@@ -68785,7 +68825,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         .filter(m => !m.dateIso || m.dateIso >= todayStr)
         .sort((a, b) => String(a.dateIso || '').localeCompare(String(b.dateIso || '')));
 
-      if (window.schedulePageFilter === 'games') {
+      if (window.schedulePageFilter === 'games' || (window.schedulePageFilter === 'all' && !window.schedulePageShowAll)) {
         items = items.filter(m => m.eventType !== 'practice' && m.eventType !== 'dryland');
       } else if (window.schedulePageFilter === 'practice') {
         items = items.filter(m => m.eventType === 'practice' || m.eventType === 'dryland');
