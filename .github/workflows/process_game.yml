@@ -25,10 +25,15 @@ jobs:
         with:
           python-version: '3.10'
 
+      - name: Set up Node.js (for yt-dlp YouTube JS runtime)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
       - name: Install Dependencies
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
-          pip install --upgrade yt-dlp google-genai requests opencv-python-headless numpy ultralytics
+          pip install --upgrade "yt-dlp[default]" google-genai requests opencv-python-headless numpy ultralytics
 
       - name: Sync Live GameSheet Data (York Simcoe U13A Season #15490)
         run: python sync_gamesheet.py || true
