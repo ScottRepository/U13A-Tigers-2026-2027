@@ -1750,6 +1750,67 @@ def fetch_firestore_lineups() -> Dict[str, Dict[str, Any]]:
         logger.info(f"ℹ️ Firestore lineups fetch skipped/empty: {e}")
     return out
 
+def get_youtube_oauth_access_token() -> Optional[str]:
+    cid = (os.environ.get("YOUTUBE_CLIENT_ID") or "").strip()
+    csec = (os.environ.get("YOUTUBE_CLIENT_SECRET") or "").strip()
+    rtok = (os.environ.get("YOUTUBE_REFRESH_TOKEN") or "").strip()
+    if not (cid and csec and rtok):
+        return None
+    try:
+        resp = requests.post(
+            "https://oauth2.googleapis.com/token",
+            data={
+                "client_id": cid,
+                "client_secret": csec,
+                "refresh_token": rtok,
+                "grant_type": "refresh_token",
+            },
+            timeout=15,
+        )
+        if resp.status_code == 200:
+            return resp.json().get("access_token")
+        logger.warning(f"[YouTube OAuth] Token refresh failed ({resp.status_code}): {resp.text[:200]}")
+    except Exception as e:
+        logger.warning(f"[YouTube OAuth] Token refresh error: {e}")
+    return None
+
+def get_youtube_video_privacy(vid_id: str, access_token: str) -> Optional[str]:
+    try:
+        resp = requests.get(
+            "https://www.googleapis.com/youtube/v3/videos",
+            params={"part": "status", "id": vid_id},
+            headers={"Authorization": f"Bearer {access_token}"},
+            timeout=15,
+        )
+        if resp.status_code == 200:
+            items = resp.json().get("items") or []
+            if items:
+                return items[0].get("status", {}).get("privacyStatus")
+        logger.warning(f"[YouTube API] Get status failed ({resp.status_code}): {resp.text[:200]}")
+    except Exception as e:
+        logger.warning(f"[YouTube API] Get status error: {e}")
+    return None
+
+def set_youtube_video_privacy(vid_id: str, access_token: str, privacy_status: str) -> bool:
+    try:
+        resp = requests.put(
+            "https://www.googleapis.com/youtube/v3/videos",
+            params={"part": "status"},
+            headers={
+                "Authorization": f"Bearer {access_token}",
+                "Content-Type": "application/json",
+            },
+            json={"id": vid_id, "status": {"privacyStatus": privacy_status}},
+            timeout=15,
+        )
+        if resp.status_code == 200:
+            logger.info(f"🔒 YouTube video {vid_id} privacy set to '{privacy_status}'.")
+            return True
+        logger.warning(f"[YouTube API] Set privacy '{privacy_status}' failed ({resp.status_code}): {resp.text[:200]}")
+    except Exception as e:
+        logger.warning(f"[YouTube API] Set privacy error: {e}")
+    return False
+
 def run_sync():
     logger.info(f"🔍 Reading playlist: {SOURCE_URL}")
     setup_cookies()
@@ -1861,6 +1922,30 @@ def run_sync():
                 verified_lines=known_lines,
                 gs_game=gs_match,
             )
+
+            # Option 1 Auto-Toggle: If unlisted/private blocked direct Gemini URL scan,
+            # temporarily flip to 'public' via YouTube Data API, scan directly, and restore in finally!
+            if not (gemini_result and gemini_result.get("shifts")):
+                yt_token = get_youtube_oauth_access_token()
+                if yt_token:
+                    orig_privacy = get_youtube_video_privacy(vid_id, yt_token)
+                    if orig_privacy in ("unlisted", "private"):
+                        if set_youtube_video_privacy(vid_id, yt_token, "public"):
+                            try:
+                                time.sleep(4)
+                                gemini_result = process_video_with_gemini(
+                                    None,
+                                    youtube_url=youtube_url,
+                                    duration_sec=true_duration,
+                                    is_home=ts_data.get("is_home", True),
+                                    game_title=real_title,
+                                    scratches=known_scratches,
+                                    verified_lines=known_lines,
+                                    gs_game=gs_match,
+                                )
+                            finally:
+                                set_youtube_video_privacy(vid_id, yt_token, orig_privacy)
+
             if not (gemini_result and gemini_result.get("shifts")):
                 downloaded = download_hd_video(youtube_url, local_video)
                 if downloaded:
