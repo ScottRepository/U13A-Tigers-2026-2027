@@ -61,7 +61,7 @@
       "analyzed_at": null,
       "teamsnap": {
         "date": "2026-12-01",
-        "time": "7:30 PM",
+        "time": "7:30 PM EST",
         "arena": "1400 Wellington St E, Aurora, ON",
         "address": "1400 Wellington St E, Aurora, ON",
         "maps_url": "https://maps.google.com/?q=1400%20Wellington%20St%20E%2C%20Aurora%2C%20ON",
@@ -162,7 +162,7 @@
       "analyzed_at": "2026-11-30 22:32 UTC",
       "teamsnap": {
         "date": "2026-11-29",
-        "time": "6:45 PM",
+        "time": "6:45 PM EST",
         "arena": "1 Community Centre Lane, Aurora, ON",
         "address": "1 Community Centre Lane, Aurora, ON",
         "maps_url": "https://maps.google.com/?q=1%20Community%20Centre%20Lane%2C%20Aurora%2C%20ON",
@@ -4645,7 +4645,7 @@
       "analyzed_at": "2026-11-26 03:28 UTC",
       "teamsnap": {
         "date": "2026-11-24",
-        "time": "7:30 PM",
+        "time": "7:30 PM EST",
         "arena": "1400 Wellington St E, Aurora, ON",
         "address": "1400 Wellington St E, Aurora, ON",
         "maps_url": "https://maps.google.com/?q=1400%20Wellington%20St%20E%2C%20Aurora%2C%20ON",
@@ -8129,7 +8129,7 @@
       "ai_engine": "Google Gemini 4 (gemini-4-hydrogen - Visual Anchored)",
       "teamsnap": {
         "date": "2026-11-21",
-        "time": "5:00 PM",
+        "time": "5:00 PM EST",
         "arena": "471 West Park Ave., Bradford, ON, L3Z 0J3, Canada",
         "address": "471 West Park Ave., Bradford, ON, L3Z 0J3, Canada",
         "maps_url": "https://maps.google.com/?q=471%20West%20Park%20Ave.%2C%20Bradford%2C%20ON%2C%20L3Z%200J3%2C%20Canada",
@@ -11208,7 +11208,7 @@
       "ai_engine": "Google Gemini 4 (gemini-4-hydrogen - Visual Anchored)",
       "teamsnap": {
         "date": "2026-11-16",
-        "time": "6:20 PM",
+        "time": "6:20 PM EST",
         "arena": "171 Mapleton Ave., Barrie, ON, L5N9B4, Canada",
         "address": "171 Mapleton Ave., Barrie, ON, L5N9B4, Canada",
         "maps_url": "https://maps.google.com/?q=171%20Mapleton%20Ave.%2C%20Barrie%2C%20ON%2C%20L5N9B4%2C%20Canada",
@@ -14174,7 +14174,7 @@
       "ai_engine": "Google Gemini 3 (gemini-3.5-flash - Visual Anchored)",
       "teamsnap": {
         "date": "2026-11-11",
-        "time": "6:00 PM",
+        "time": "6:00 PM EST",
         "arena": "8600 McCowan Rd., Markham, ON, L3P3M2, Canada",
         "address": "8600 McCowan Rd., Markham, ON, L3P3M2, Canada",
         "maps_url": "https://maps.google.com/?q=8600%20McCowan%20Rd.%2C%20Markham%2C%20ON%2C%20L3P3M2%2C%20Canada",
@@ -16774,7 +16774,7 @@
       "ai_engine": "Google Gemini 3 (gemini-3.5-flash - Visual Anchored)",
       "teamsnap": {
         "date": "2026-11-10",
-        "time": "7:30 PM",
+        "time": "7:30 PM EST",
         "arena": "1400 Wellington St E, Aurora, ON",
         "address": "1400 Wellington St E, Aurora, ON",
         "maps_url": "https://maps.google.com/?q=1400%20Wellington%20St%20E%2C%20Aurora%2C%20ON",
@@ -19528,7 +19528,7 @@
       "ai_engine": "Google Gemini 3 (gemini-3.5-flash - Visual Anchored)",
       "teamsnap": {
         "date": "2026-11-06",
-        "time": "8:20 PM",
+        "time": "8:20 PM EST",
         "arena": "100 University Avenue, Orillia, ON, Canada",
         "address": "100 University Avenue, Orillia, ON, Canada",
         "maps_url": "https://maps.google.com/?q=100%20University%20Avenue%2C%20Orillia%2C%20ON%2C%20Canada",
@@ -22490,13 +22490,13 @@
       "ai_engine": "Google Gemini 3 (gemini-3.5-flash - Visual Anchored)",
       "teamsnap": {
         "date": "2026-11-01",
-        "time": "12:20 PM",
-        "arena": "Olympic Center 1980 rink",
-        "address": "Olympic Center 1980 rink",
-        "maps_url": "https://maps.google.com/?q=Olympic%20Center%201980%20rink",
-        "home_away": "Away",
-        "jersey": "Away (Black)",
-        "is_home": false
+        "time": "12:00 AM EST",
+        "arena": "Lake Placid, NY",
+        "address": "Lake Placid, NY",
+        "maps_url": "https://maps.google.com/?q=Lake%20Placid%2C%20NY",
+        "home_away": "Home",
+        "jersey": "Home (White)",
+        "is_home": true
       },
       "shifts": [
         {
@@ -24662,10 +24662,10 @@
       "ai_engine": "Google Gemini 3 (gemini-3.5-flash - Visual Anchored)",
       "teamsnap": {
         "date": "2026-10-31",
-        "time": "2:15 PM",
-        "arena": "Olympic Center ('32 rink)",
-        "address": "Olympic Center ('32 rink)",
-        "maps_url": "https://maps.google.com/?q=Olympic%20Center%20%28%2732%20rink%29",
+        "time": "12:00 AM EST",
+        "arena": "Lake Placid, NY",
+        "address": "Lake Placid, NY",
+        "maps_url": "https://maps.google.com/?q=Lake%20Placid%2C%20NY",
         "home_away": "Home",
         "jersey": "Home (White)",
         "is_home": true
@@ -26998,10 +26998,10 @@
       "ai_engine": "Google Gemini 3 (gemini-3.5-flash - Visual Anchored)",
       "teamsnap": {
         "date": "2026-10-31",
-        "time": "2:15 PM",
-        "arena": "Olympic Center ('32 rink)",
-        "address": "Olympic Center ('32 rink)",
-        "maps_url": "https://maps.google.com/?q=Olympic%20Center%20%28%2732%20rink%29",
+        "time": "12:00 AM EST",
+        "arena": "Lake Placid, NY",
+        "address": "Lake Placid, NY",
+        "maps_url": "https://maps.google.com/?q=Lake%20Placid%2C%20NY",
         "home_away": "Home",
         "jersey": "Home (White)",
         "is_home": true
@@ -29437,13 +29437,13 @@
       "ai_engine": "Google Gemini 3 (gemini-3.5-flash - Visual Anchored)",
       "teamsnap": {
         "date": "2026-10-30",
-        "time": "11:00 AM",
-        "arena": "Olympic Center ('80 rink)",
-        "address": "Olympic Center ('80 rink)",
-        "maps_url": "https://maps.google.com/?q=Olympic%20Center%20%28%2780%20rink%29",
-        "home_away": "Away",
-        "jersey": "Away (Black)",
-        "is_home": false
+        "time": "12:00 AM EST",
+        "arena": "Lake Placid, NY",
+        "address": "Lake Placid, NY",
+        "maps_url": "https://maps.google.com/?q=Lake%20Placid%2C%20NY",
+        "home_away": "Home",
+        "jersey": "Home (White)",
+        "is_home": true
       },
       "shifts": [
         {
@@ -31889,13 +31889,13 @@
       "ai_engine": "Google Gemini 3 (gemini-3.5-flash - Visual Anchored)",
       "teamsnap": {
         "date": "2026-10-30",
-        "time": "11:00 AM",
-        "arena": "Olympic Center ('80 rink)",
-        "address": "Olympic Center ('80 rink)",
-        "maps_url": "https://maps.google.com/?q=Olympic%20Center%20%28%2780%20rink%29",
-        "home_away": "Away",
-        "jersey": "Away (Black)",
-        "is_home": false
+        "time": "12:00 AM EST",
+        "arena": "Lake Placid, NY",
+        "address": "Lake Placid, NY",
+        "maps_url": "https://maps.google.com/?q=Lake%20Placid%2C%20NY",
+        "home_away": "Home",
+        "jersey": "Home (White)",
+        "is_home": true
       },
       "shifts": [
         {
@@ -34329,13 +34329,13 @@
       "ai_engine": "Google Gemini 3.5 Flash (Visual Anchored)",
       "teamsnap": {
         "date": "2026-10-30",
-        "time": "11:00 AM",
-        "arena": "Olympic Center ('80 rink)",
-        "address": "Olympic Center ('80 rink)",
-        "maps_url": "https://maps.google.com/?q=Olympic%20Center%20%28%2780%20rink%29",
-        "home_away": "Away",
-        "jersey": "Away (Black)",
-        "is_home": false
+        "time": "12:00 AM EST",
+        "arena": "Lake Placid, NY",
+        "address": "Lake Placid, NY",
+        "maps_url": "https://maps.google.com/?q=Lake%20Placid%2C%20NY",
+        "home_away": "Home",
+        "jersey": "Home (White)",
+        "is_home": true
       },
       "shifts": [
         {
@@ -36796,7 +36796,7 @@
       "ai_engine": "Google Gemini 3.5 Flash (Visual Anchored)",
       "teamsnap": {
         "date": "2026-10-20",
-        "time": "7:15 PM",
+        "time": "7:15 PM EST",
         "arena": "800 Mulock Drive, Newmarket, ON, Canada",
         "address": "800 Mulock Drive, Newmarket, ON, Canada",
         "maps_url": "https://maps.google.com/?q=800%20Mulock%20Drive%2C%20Newmarket%2C%20ON%2C%20Canada",
@@ -39531,7 +39531,7 @@
       "ai_engine": "Google Gemini 3.5 Flash (Visual Anchored)",
       "teamsnap": {
         "date": "2026-10-10",
-        "time": "6:15 PM",
+        "time": "6:15 PM EST",
         "arena": "1 Community Centre Lane, Aurora, ON",
         "address": "1 Community Centre Lane, Aurora, ON",
         "maps_url": "https://maps.google.com/?q=1%20Community%20Centre%20Lane%2C%20Aurora%2C%20ON",
@@ -42165,7 +42165,7 @@
       "ai_engine": "Google Gemini 3.5 Flash (Visual Anchored)",
       "teamsnap": {
         "date": "2026-10-04",
-        "time": "3:45 PM",
+        "time": "3:45 PM EST",
         "arena": "50 Hawkins St, Sutton, ON, L0E1R0, Canada",
         "address": "50 Hawkins St, Sutton, ON, L0E1R0, Canada",
         "maps_url": "https://maps.google.com/?q=50%20Hawkins%20St%2C%20Sutton%2C%20ON%2C%20L0E1R0%2C%20Canada",
@@ -44946,7 +44946,7 @@
       "ai_engine": "Google Gemini 3.5 Flash (Visual Anchored)",
       "teamsnap": {
         "date": "2026-10-03",
-        "time": "3:00 PM",
+        "time": "3:00 PM EST",
         "arena": "6215 Old Church Rd, Caledon East, ON, L7C 1J7, Canada",
         "address": "6215 Old Church Rd, Caledon East, ON, L7C 1J7, Canada",
         "maps_url": "https://maps.google.com/?q=6215%20Old%20Church%20Rd%2C%20Caledon%20East%2C%20ON%2C%20L7C%201J7%2C%20Canada",
@@ -47653,10 +47653,10 @@
       "ai_engine": "Google Gemini 3.5 Flash (Visual Anchored)",
       "teamsnap": {
         "date": "2026-09-26",
-        "time": "12:55 PM",
-        "arena": "1 Community Centre Lane, Aurora, ON",
-        "address": "1 Community Centre Lane, Aurora, ON",
-        "maps_url": "https://maps.google.com/?q=1%20Community%20Centre%20Lane%2C%20Aurora%2C%20ON",
+        "time": "12:00 AM EST",
+        "arena": "Aurora, ON",
+        "address": "Aurora, ON",
+        "maps_url": "https://maps.google.com/?q=Aurora%2C%20ON",
         "home_away": "Home",
         "jersey": "Home (White)",
         "is_home": true
@@ -49990,13 +49990,13 @@
       "ai_engine": "Google Gemini 3.5 Flash (Visual Anchored)",
       "teamsnap": {
         "date": "2026-09-25",
-        "time": "9:10 AM",
-        "arena": "1 Community Centre Lane, Aurora, ON",
-        "address": "1 Community Centre Lane, Aurora, ON",
-        "maps_url": "https://maps.google.com/?q=1%20Community%20Centre%20Lane%2C%20Aurora%2C%20ON",
-        "home_away": "Away",
-        "jersey": "Away (Black)",
-        "is_home": false
+        "time": "12:00 AM EST",
+        "arena": "Aurora, ON",
+        "address": "Aurora, ON",
+        "maps_url": "https://maps.google.com/?q=Aurora%2C%20ON",
+        "home_away": "Home",
+        "jersey": "Home (White)",
+        "is_home": true
       },
       "shifts": [
         {
@@ -52406,7 +52406,7 @@
       "ai_engine": "Google Gemini 3.5 Flash (Visual Anchored)",
       "teamsnap": {
         "date": "2026-09-19",
-        "time": "12:15 PM",
+        "time": "12:15 PM EST",
         "arena": "1655 Reach St, Port Perry, ON L9L 0C2",
         "address": "1655 Reach St, Port Perry, ON L9L 0C2",
         "maps_url": "https://maps.google.com/?q=1655%20Reach%20St%2C%20Port%20Perry%2C%20ON%20L9L%200C2",
