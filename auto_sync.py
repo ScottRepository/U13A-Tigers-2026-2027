@@ -1373,7 +1373,7 @@ def download_hd_video(youtube_url: str, local_video: Path) -> bool:
             "outtmpl": str(local_video),
             "quiet": False,
             "no_warnings": False,
-            "js_runtimes": {"node": {}},
+            "js_runtimes": {"deno": {}, "node": {}},
             "remote_components": ["ejs:github"],
             "socket_timeout": 60,
             "retries": 3,
