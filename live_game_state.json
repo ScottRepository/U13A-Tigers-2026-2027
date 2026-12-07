@@ -1,19 +1,19 @@
 {
-  "gameCode": "U13A-RS-043",
-  "gameId": 3216376,
-  "date": "Dec 6, 2026",
-  "time": "5:15 PM",
+  "gameCode": "U13A-RS-092",
+  "gameId": 3229633,
+  "date": "Dec 12, 2026",
+  "time": "3:15 PM",
   "location": "Aurora CC (2 - Lincoln)",
   "status": "scheduled",
   "isLive": false,
   "homeTeam": "Aurora Tigers U13 A",
   "homeScore": 0,
   "homeShots": 0,
-  "awayTeam": "Orangeville Flyers U13 A",
+  "awayTeam": "TNT Tornados U13 A",
   "awayScore": 0,
   "awayShots": 0,
   "period": "1",
   "clock": "15:00",
   "events": [],
-  "lastUpdated": "2026-12-06T20:39:31.046830Z"
+  "lastUpdated": "2026-12-07T02:07:49.724609Z"
 }
