@@ -1307,11 +1307,9 @@ def discover_playlist_entries(source_url: str) -> List[Dict[str, Any]]:
                         if title in ("[Deleted video]", "[Private video]"):
                             continue
                         oembed_t = fetch_oembed_title(vid_id)
-                        if not oembed_t:
-                            logger.info(f"⏭️ Skipping unavailable/deleted playlist video: {vid_id}")
-                            continue
-                        # Always prefer fresh YouTube oEmbed title so YouTube renames propagate immediately!
-                        title = oembed_t or title
+                        # Always prefer fresh YouTube oEmbed title when available, but NEVER skip valid
+                        # playlist videos if oEmbed returns 401/None (e.g., when Allow Embedding is OFF).
+                        title = oembed_t or title or f"Aurora Tigers Match - {vid_id}"
                         entries_by_id[vid_id] = {
                             "id": vid_id,
                             "title": title,
