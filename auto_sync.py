@@ -174,6 +174,12 @@ def parse_date_from_title(title: str, fallback_upload_date: Optional[str] = None
             if 1 <= m <= 12 and 1 <= d <= 31:
                 return f"{y:04d}-{m:02d}-{d:02d}"
 
+        m_compact = re.search(r"\b(202\d)(\d{2})(\d{2})\b", title)
+        if m_compact:
+            y, m, d = int(m_compact.group(1)), int(m_compact.group(2)), int(m_compact.group(3))
+            if 1 <= m <= 12 and 1 <= d <= 31:
+                return f"{y:04d}-{m:02d}-{d:02d}"
+
         m_dmy = re.search(r"(?:^|\s)(\d{1,2})([.\s/-])(\d{1,2})\2(202\d)\b", title)
         if m_dmy:
             p1, sep, p2, y = int(m_dmy.group(1)), m_dmy.group(2), int(m_dmy.group(3)), int(m_dmy.group(4))

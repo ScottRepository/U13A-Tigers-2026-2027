@@ -5315,7 +5315,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
           <span>←</span> <span>Home</span>
         </button>
         <span class="text-slate-400 font-bold text-[11px] uppercase tracking-wider">Game:</span>
-        <select id="game-select" onchange="onGameDropdownChange(this.value)" class="bg-[var(--bg-surface)] text-slate-900 font-bold border border-[var(--border-color)] rounded-lg px-2.5 py-1 text-xs cursor-pointer max-w-[240px] sm:max-w-[320px] truncate focus:border-amber-400"></select>
+        <select id="game-select" onchange="onGameDropdownChange(this.value)" class="bg-[var(--bg-surface)] text-slate-900 font-bold border border-[var(--border-color)] rounded-lg px-2.5 py-1 text-xs cursor-pointer max-w-[300px] sm:max-w-[460px] truncate focus:border-amber-400"></select>
         <button onclick="openFilmLibraryModal()" title="Browse all games" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px] cursor-pointer transition flex items-center gap-1 shadow-2xs">
           <span>🎬</span> <span id="top-film-library-btn-text">All Games</span>
         </button>
@@ -49754,12 +49754,15 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
 
           <!-- Confirmation & Save Actions -->
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200">
-            <div class="text-[10px] text-slate-500 font-medium">
-              Saving removes scratches from this game's shifts and syncs to team cloud.
+            <div class="text-[10px] text-slate-600 font-medium max-w-md">
+              <strong>Confirming</strong> saves to cloud and updates linemate/scratch stats immediately in your browser (without re-running the full video AI scan). Want Gemini to re-watch the tape using these lines? Click <strong>Re-Scan Video</strong>.
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
               <button onclick="resetLineupToDiscovered()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer transition">
                 ↺ Auto Discovered
+              </button>
+              <button onclick="triggerReanalyzeWithConfirmedLines()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-bold cursor-pointer transition flex items-center gap-1">
+                <span>🤖</span> <span>Re-Scan Video</span>
               </button>
               <button onclick="saveCustomLineupForGame()" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-tigersGold to-amber-500 hover:brightness-105 text-slate-950 font-display font-black text-xs uppercase tracking-wider cursor-pointer transition shadow-md shadow-amber-500/20 active:scale-95 flex items-center gap-1.5">
                 <span>💾</span> <span>Confirm Lineup &amp; Calibrate AI</span>
@@ -49917,6 +49920,17 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       } catch(e) {
         showToast("Saved locally.");
       }
+    }
+
+    function triggerReanalyzeWithConfirmedLines() {
+      if (!currentGame) return;
+      saveCustomLineupForGame();
+      const ytId = currentGame.youtube_video_id || String(currentGame.id || '').replace(/^game_/, '');
+      if (ytId && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ytId).catch(() => {});
+      }
+      showToast(`📋 Saved lines & copied video ID (${ytId})! Paste it into 'Run workflow' on GitHub Actions.`);
+      window.open('https://github.com/ScottRepository/U13A-Tigers-2026-2027/actions/workflows/process_game.yml', '_blank');
     }
 
     function resetLineupToDiscovered() {
