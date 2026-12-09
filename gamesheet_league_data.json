@@ -15,33 +15,72 @@
       "gameSheetCode": "U13A-RS-015",
       "gameSheetUrl": "https://gamesheetstats.com/seasons/15490/teams/534275/schedule",
       "record": {
-        "gp": 14,
+        "gp": 15,
         "w": 12,
         "l": 1,
-        "t": 1,
-        "pts": 25,
-        "winPct": ".857"
+        "t": 2,
+        "pts": 26,
+        "winPct": ".800"
       },
       "stats": {
-        "gf": 67,
-        "ga": 18,
+        "gf": 68,
+        "ga": 19,
         "diff": "+49",
-        "gpg": "4.79",
-        "gapg": "1.29",
-        "pim": 46,
-        "pimPg": "3.3"
+        "gpg": "4.53",
+        "gapg": "1.27",
+        "pim": 48,
+        "pimPg": "3.2"
       },
       "specialTeams": {
-        "ppPct": "30.2%",
-        "ppGoals": 13,
-        "ppOpps": 43,
+        "ppPct": "31.1%",
+        "ppGoals": 14,
+        "ppOpps": 45,
         "ppGpg": "0.86",
-        "pkPct": "78.3%",
+        "pkPct": "79.2%",
         "shGoals": 1,
         "shAllowed": 0,
         "tendency": "Lethal 35.3% power play and perfect 100.0% penalty kill. Dangerous transition rush with high slot support."
       },
       "last5Games": [
+        {
+          "gameId": 3217208,
+          "gameCode": "U13A-RS-022",
+          "date": "Dec 6, 2026",
+          "location": "Caledon East (1)",
+          "opp": "Richmond Hill Jaguars",
+          "vsAt": "vs",
+          "score": "1-1",
+          "result": "T",
+          "gf": 1,
+          "ga": 1,
+          "ppGoals": 1,
+          "ppOpps": 2,
+          "pkGoalsAllowed": 0,
+          "pkOpps": 1,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 2,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "11:57",
+              "team": "self",
+              "teamName": "Caledon Hawks 13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "06:52",
+              "team": "opp",
+              "teamName": "Richmond Hill Jaguars U13 A",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Home GameSheet regular season box score"
+        },
         {
           "gameId": 3212147,
           "gameCode": "U13A-RS-017",
@@ -325,85 +364,6 @@
           ],
           "penaltyLog": [],
           "notes": "Away GameSheet regular season box score"
-        },
-        {
-          "gameId": 3170148,
-          "gameCode": "U13A-RS-134",
-          "date": "Nov 15, 2026",
-          "location": "North Simcoe SRC (Centennial)",
-          "opp": "Georgian Bay Islanders",
-          "vsAt": "@",
-          "score": "1-6",
-          "result": "L",
-          "gf": 1,
-          "ga": 6,
-          "ppGoals": 0,
-          "ppOpps": 2,
-          "pkGoalsAllowed": 2,
-          "pkOpps": 4,
-          "shotsFor": 0,
-          "shotsAgainst": 0,
-          "pim": 8,
-          "goalLog": [
-            {
-              "type": "goal",
-              "period": 1,
-              "clockTime": "09:46",
-              "team": "self",
-              "teamName": "Caledon Hawks 13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "12:29",
-              "team": "opp",
-              "teamName": "Georgian Bay Islanders U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "06:22",
-              "team": "opp",
-              "teamName": "Georgian Bay Islanders U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "12:28",
-              "team": "opp",
-              "teamName": "Georgian Bay Islanders U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "10:09",
-              "team": "opp",
-              "teamName": "Georgian Bay Islanders U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "05:14",
-              "team": "opp",
-              "teamName": "Georgian Bay Islanders U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "04:51",
-              "team": "opp",
-              "teamName": "Georgian Bay Islanders U13 A",
-              "scorer": ""
-            }
-          ],
-          "penaltyLog": [],
-          "notes": "Away GameSheet regular season box score"
         }
       ],
       "dangerPlayers": [
@@ -474,33 +434,239 @@
       "gameSheetCode": "U13A-RS-056",
       "gameSheetUrl": "https://gamesheetstats.com/seasons/15490/teams/534290/schedule",
       "record": {
-        "gp": 14,
-        "w": 10,
+        "gp": 16,
+        "w": 12,
         "l": 4,
         "t": 0,
-        "pts": 20,
-        "winPct": ".714"
+        "pts": 24,
+        "winPct": ".750"
       },
       "stats": {
-        "gf": 77,
-        "ga": 33,
-        "diff": "+44",
-        "gpg": "5.50",
-        "gapg": "2.36",
-        "pim": 84,
-        "pimPg": "6.0"
+        "gf": 92,
+        "ga": 38,
+        "diff": "+54",
+        "gpg": "5.75",
+        "gapg": "2.38",
+        "pim": 90,
+        "pimPg": "5.6"
       },
       "specialTeams": {
-        "ppPct": "31.2%",
-        "ppGoals": 15,
-        "ppOpps": 48,
+        "ppPct": "31.5%",
+        "ppGoals": 17,
+        "ppOpps": 54,
         "ppGpg": "0.74",
-        "pkPct": "76.2%",
+        "pkPct": "75.6%",
         "shGoals": 3,
         "shAllowed": 6,
         "tendency": "Lethal one-timer from left circle off faceoff wins; aggressive 2-man forecheck on PK."
       },
       "last5Games": [
+        {
+          "gameId": 3216375,
+          "gameCode": "U13A-RS-069",
+          "date": "Dec 6, 2026",
+          "location": "Stouffville Clippers (CC1)",
+          "opp": "Stouffville Clippers",
+          "vsAt": "@",
+          "score": "6-0",
+          "result": "W",
+          "gf": 6,
+          "ga": 0,
+          "ppGoals": 0,
+          "ppOpps": 1,
+          "pkGoalsAllowed": 0,
+          "pkOpps": 0,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 0,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "14:09",
+              "team": "self",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "09:27",
+              "team": "self",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "03:25",
+              "team": "self",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "06:08",
+              "team": "self",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "04:29",
+              "team": "self",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "00:55",
+              "team": "self",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Away GameSheet regular season box score"
+        },
+        {
+          "gameId": 3214086,
+          "gameCode": "U13A-RS-062",
+          "date": "Dec 5, 2026",
+          "location": "West Orillia (Blue)",
+          "opp": "Newmarket Renegades",
+          "vsAt": "vs",
+          "score": "9-5",
+          "result": "W",
+          "gf": 9,
+          "ga": 5,
+          "ppGoals": 2,
+          "ppOpps": 5,
+          "pkGoalsAllowed": 1,
+          "pkOpps": 3,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 6,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "05:18",
+              "team": "opp",
+              "teamName": "Newmarket Renegades U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "04:11",
+              "team": "opp",
+              "teamName": "Newmarket Renegades U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "14:19",
+              "team": "self",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "14:09",
+              "team": "opp",
+              "teamName": "Newmarket Renegades U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "10:57",
+              "team": "opp",
+              "teamName": "Newmarket Renegades U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "08:51",
+              "team": "opp",
+              "teamName": "Newmarket Renegades U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "04:54",
+              "team": "self",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "03:05",
+              "team": "self",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "14:12",
+              "team": "self",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "06:44",
+              "team": "self",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "05:47",
+              "team": "self",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "02:13",
+              "team": "self",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "02:02",
+              "team": "self",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "00:01",
+              "team": "self",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Home GameSheet regular season box score"
+        },
         {
           "gameId": 3206263,
           "gameCode": "U13A-RS-005",
@@ -769,188 +935,6 @@
           ],
           "penaltyLog": [],
           "notes": "Home GameSheet regular season box score"
-        },
-        {
-          "gameId": 3166191,
-          "gameCode": "U13A-RS-068",
-          "date": "Nov 14, 2026",
-          "location": "West Orillia (Blue)",
-          "opp": "Stouffville Clippers",
-          "vsAt": "vs",
-          "score": "5-3",
-          "result": "W",
-          "gf": 5,
-          "ga": 3,
-          "ppGoals": 1,
-          "ppOpps": 1,
-          "pkGoalsAllowed": 1,
-          "pkOpps": 4,
-          "shotsFor": 30,
-          "shotsAgainst": 21,
-          "pim": 8,
-          "goalLog": [
-            {
-              "type": "goal",
-              "period": 1,
-              "clockTime": "03:02",
-              "team": "self",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "08:41",
-              "team": "opp",
-              "teamName": "Stouffville Clippers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "06:39",
-              "team": "self",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "05:38",
-              "team": "opp",
-              "teamName": "Stouffville Clippers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "11:06",
-              "team": "self",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "10:36",
-              "team": "opp",
-              "teamName": "Stouffville Clippers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "01:34",
-              "team": "self",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "00:38",
-              "team": "self",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            }
-          ],
-          "penaltyLog": [],
-          "notes": "Home GameSheet regular season box score"
-        },
-        {
-          "gameId": 3143846,
-          "gameCode": "U13A-RS-056",
-          "date": "Nov 6, 2026",
-          "location": "West Orillia (Blue)",
-          "opp": "Aurora Tigers",
-          "vsAt": "vs",
-          "score": "9-0",
-          "result": "W",
-          "gf": 9,
-          "ga": 0,
-          "ppGoals": 1,
-          "ppOpps": 3,
-          "pkGoalsAllowed": 0,
-          "pkOpps": 3,
-          "shotsFor": 0,
-          "shotsAgainst": 0,
-          "pim": 6,
-          "goalLog": [
-            {
-              "type": "goal",
-              "period": 1,
-              "clockTime": "03:06",
-              "team": "self",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 1,
-              "clockTime": "00:51",
-              "team": "self",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "08:45",
-              "team": "self",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "08:23",
-              "team": "self",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "06:45",
-              "team": "self",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "04:41",
-              "team": "self",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "00:52",
-              "team": "self",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "13:04",
-              "team": "self",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "04:34",
-              "team": "self",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            }
-          ],
-          "penaltyLog": [],
-          "notes": "Home GameSheet regular season box score"
         }
       ],
       "dangerPlayers": [
@@ -1021,32 +1005,238 @@
       "gameSheetCode": "U13A-RS-130",
       "gameSheetUrl": "https://gamesheetstats.com/seasons/15490/teams/534214/schedule",
       "record": {
-        "gp": 13,
+        "gp": 15,
         "w": 5,
-        "l": 7,
+        "l": 9,
         "t": 1,
         "pts": 11,
-        "winPct": ".385"
+        "winPct": ".333"
       },
       "stats": {
-        "gf": 42,
-        "ga": 53,
-        "diff": "-11",
-        "gpg": "3.23",
-        "gapg": "4.08",
-        "pim": 94,
+        "gf": 48,
+        "ga": 67,
+        "diff": "-19",
+        "gpg": "3.20",
+        "gapg": "4.47",
+        "pim": 108,
         "pimPg": "7.2"
       },
       "specialTeams": {
-        "ppPct": "17.8%",
-        "ppGoals": 8,
-        "ppOpps": 45,
-        "pkPct": "66.0%",
+        "ppPct": "17.6%",
+        "ppGoals": 9,
+        "ppOpps": 51,
+        "pkPct": "64.8%",
         "shGoals": 1,
         "shAllowed": 9,
         "tendency": "Fast rush team; attacks wide and throws pucks to low slot."
       },
       "last5Games": [
+        {
+          "gameId": 3222545,
+          "gameCode": "U13A-RS-195",
+          "date": "Dec 8, 2026",
+          "location": "Magna (Pfaff)",
+          "opp": "Barrie Colts U13-2 A Blue",
+          "vsAt": "vs",
+          "score": "1-5",
+          "result": "L",
+          "gf": 1,
+          "ga": 5,
+          "ppGoals": 0,
+          "ppOpps": 3,
+          "pkGoalsAllowed": 1,
+          "pkOpps": 2,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 4,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "02:05",
+              "team": "opp",
+              "teamName": "Barrie Colts U13-2 A Blue",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "13:52",
+              "team": "opp",
+              "teamName": "Barrie Colts U13-2 A Blue",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "12:47",
+              "team": "opp",
+              "teamName": "Barrie Colts U13-2 A Blue",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "07:17",
+              "team": "self",
+              "teamName": "Newmarket Renegades U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "01:28",
+              "team": "opp",
+              "teamName": "Barrie Colts U13-2 A Blue",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "02:35",
+              "team": "opp",
+              "teamName": "Barrie Colts U13-2 A Blue",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Home GameSheet regular season box score"
+        },
+        {
+          "gameId": 3214086,
+          "gameCode": "U13A-RS-062",
+          "date": "Dec 5, 2026",
+          "location": "West Orillia (Blue)",
+          "opp": "Orillia Terriers",
+          "vsAt": "@",
+          "score": "5-9",
+          "result": "L",
+          "gf": 5,
+          "ga": 9,
+          "ppGoals": 1,
+          "ppOpps": 3,
+          "pkGoalsAllowed": 2,
+          "pkOpps": 5,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 10,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "05:18",
+              "team": "self",
+              "teamName": "Newmarket Renegades U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "04:11",
+              "team": "self",
+              "teamName": "Newmarket Renegades U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "14:19",
+              "team": "opp",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "14:09",
+              "team": "self",
+              "teamName": "Newmarket Renegades U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "10:57",
+              "team": "self",
+              "teamName": "Newmarket Renegades U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "08:51",
+              "team": "self",
+              "teamName": "Newmarket Renegades U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "04:54",
+              "team": "opp",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "03:05",
+              "team": "opp",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "14:12",
+              "team": "opp",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "06:44",
+              "team": "opp",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "05:47",
+              "team": "opp",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "02:13",
+              "team": "opp",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "02:02",
+              "team": "opp",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "00:01",
+              "team": "opp",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Away GameSheet regular season box score"
+        },
         {
           "gameId": 3201755,
           "gameCode": "U13A-RS-049",
@@ -1275,140 +1465,6 @@
           ],
           "penaltyLog": [],
           "notes": "Away GameSheet regular season box score"
-        },
-        {
-          "gameId": 3148127,
-          "gameCode": "U13A-RS-006",
-          "date": "Nov 8, 2026",
-          "location": "Magna (Honda)",
-          "opp": "Richmond Hill Jaguars",
-          "vsAt": "vs",
-          "score": "6-1",
-          "result": "W",
-          "gf": 6,
-          "ga": 1,
-          "ppGoals": 1,
-          "ppOpps": 2,
-          "pkGoalsAllowed": 1,
-          "pkOpps": 4,
-          "shotsFor": 0,
-          "shotsAgainst": 0,
-          "pim": 8,
-          "goalLog": [
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "10:54",
-              "team": "self",
-              "teamName": "Newmarket Renegades U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "03:48",
-              "team": "self",
-              "teamName": "Newmarket Renegades U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "03:16",
-              "team": "self",
-              "teamName": "Newmarket Renegades U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "02:28",
-              "team": "self",
-              "teamName": "Newmarket Renegades U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "11:48",
-              "team": "opp",
-              "teamName": "Richmond Hill Jaguars U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "05:51",
-              "team": "self",
-              "teamName": "Newmarket Renegades U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "02:37",
-              "team": "self",
-              "teamName": "Newmarket Renegades U13 A",
-              "scorer": ""
-            }
-          ],
-          "penaltyLog": [],
-          "notes": "Home GameSheet regular season box score"
-        },
-        {
-          "gameId": 3146846,
-          "gameCode": "U13A-RS-110",
-          "date": "Nov 7, 2026",
-          "location": "Elgin Barrow (East)",
-          "opp": "Richmond Hill Jaguars",
-          "vsAt": "@",
-          "score": "4-0",
-          "result": "W",
-          "gf": 4,
-          "ga": 0,
-          "ppGoals": 0,
-          "ppOpps": 2,
-          "pkGoalsAllowed": 0,
-          "pkOpps": 1,
-          "shotsFor": 0,
-          "shotsAgainst": 0,
-          "pim": 2,
-          "goalLog": [
-            {
-              "type": "goal",
-              "period": 1,
-              "clockTime": "01:19",
-              "team": "self",
-              "teamName": "Newmarket Renegades U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "10:32",
-              "team": "self",
-              "teamName": "Newmarket Renegades U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "03:48",
-              "team": "self",
-              "teamName": "Newmarket Renegades U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "00:03",
-              "team": "self",
-              "teamName": "Newmarket Renegades U13 A",
-              "scorer": ""
-            }
-          ],
-          "penaltyLog": [],
-          "notes": "Away GameSheet regular season box score"
         }
       ],
       "dangerPlayers": [
@@ -1455,32 +1511,95 @@
       "gameSheetCode": "U13A-RS-168",
       "gameSheetUrl": "https://gamesheetstats.com/seasons/15490/teams/534252/schedule",
       "record": {
-        "gp": 15,
+        "gp": 16,
         "w": 2,
-        "l": 12,
+        "l": 13,
         "t": 1,
         "pts": 5,
-        "winPct": ".133"
+        "winPct": ".125"
       },
       "stats": {
-        "gf": 24,
-        "ga": 70,
-        "diff": "-46",
-        "gpg": "1.60",
-        "gapg": "4.67",
+        "gf": 25,
+        "ga": 74,
+        "diff": "-49",
+        "gpg": "1.56",
+        "gapg": "4.62",
         "pim": 52,
-        "pimPg": "3.5"
+        "pimPg": "3.2"
       },
       "specialTeams": {
-        "ppPct": "11.1%",
+        "ppPct": "10.5%",
         "ppGoals": 4,
-        "ppOpps": 36,
+        "ppOpps": 38,
         "pkPct": "61.5%",
         "shGoals": 2,
         "shAllowed": 7,
         "tendency": "Strong cycle game below hash marks; uses D for point shots with heavy screens."
       },
       "last5Games": [
+        {
+          "gameId": 3216377,
+          "gameCode": "U13A-RS-095",
+          "date": "Dec 6, 2026",
+          "location": "New Tecumseth Rec (NTRC 2)",
+          "opp": "TNT Tornados",
+          "vsAt": "@",
+          "score": "1-4",
+          "result": "L",
+          "gf": 1,
+          "ga": 4,
+          "ppGoals": 0,
+          "ppOpps": 2,
+          "pkGoalsAllowed": 0,
+          "pkOpps": 0,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 0,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "10:28",
+              "team": "opp",
+              "teamName": "TNT Tornados U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "09:18",
+              "team": "self",
+              "teamName": "Markham Waxers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "08:47",
+              "team": "opp",
+              "teamName": "TNT Tornados U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "02:47",
+              "team": "opp",
+              "teamName": "TNT Tornados U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "00:37",
+              "team": "opp",
+              "teamName": "TNT Tornados U13 A",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Away GameSheet regular season box score"
+        },
         {
           "gameId": 3211414,
           "gameCode": "U13A-RS-129",
@@ -1740,61 +1859,6 @@
           ],
           "penaltyLog": [],
           "notes": "Home GameSheet regular season box score"
-        },
-        {
-          "gameId": 3166642,
-          "gameCode": "U13A-RS-018",
-          "date": "Nov 14, 2026",
-          "location": "Caledon East (1)",
-          "opp": "Caledon Hawks",
-          "vsAt": "@",
-          "score": "0-4",
-          "result": "L",
-          "gf": 0,
-          "ga": 4,
-          "ppGoals": 0,
-          "ppOpps": 2,
-          "pkGoalsAllowed": 1,
-          "pkOpps": 3,
-          "shotsFor": 0,
-          "shotsAgainst": 0,
-          "pim": 6,
-          "goalLog": [
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "14:19",
-              "team": "opp",
-              "teamName": "Caledon Hawks 13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "12:11",
-              "team": "opp",
-              "teamName": "Caledon Hawks 13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "08:17",
-              "team": "opp",
-              "teamName": "Caledon Hawks 13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "02:01",
-              "team": "opp",
-              "teamName": "Caledon Hawks 13 A",
-              "scorer": ""
-            }
-          ],
-          "penaltyLog": [],
-          "notes": "Away GameSheet regular season box score"
         }
       ],
       "dangerPlayers": [
@@ -2211,32 +2275,119 @@
       "gameSheetCode": "U13A-RS-083",
       "gameSheetUrl": "https://gamesheetstats.com/seasons/15490/teams/534243/schedule",
       "record": {
-        "gp": 14,
+        "gp": 15,
         "w": 6,
         "l": 5,
-        "t": 3,
-        "pts": 15,
-        "winPct": ".429"
+        "t": 4,
+        "pts": 16,
+        "winPct": ".400"
       },
       "stats": {
-        "gf": 47,
-        "ga": 40,
+        "gf": 51,
+        "ga": 44,
         "diff": "+7",
-        "gpg": "3.36",
-        "gapg": "2.86",
-        "pim": 116,
-        "pimPg": "8.3"
+        "gpg": "3.40",
+        "gapg": "2.93",
+        "pim": 122,
+        "pimPg": "8.1"
       },
       "specialTeams": {
-        "ppPct": "24.0%",
+        "ppPct": "23.1%",
         "ppGoals": 12,
-        "ppOpps": 50,
-        "pkPct": "79.3%",
+        "ppOpps": 52,
+        "pkPct": "78.7%",
         "shGoals": 1,
         "shAllowed": 10,
         "tendency": "Physical grinding squad; heavy hits along boards."
       },
       "last5Games": [
+        {
+          "gameId": 3216374,
+          "gameCode": "U13A-RS-160",
+          "date": "Dec 6, 2026",
+          "location": "Georgina Sutton (Georgina Sutton)",
+          "opp": "King Rebellion",
+          "vsAt": "vs",
+          "score": "4-4",
+          "result": "T",
+          "gf": 4,
+          "ga": 4,
+          "ppGoals": 0,
+          "ppOpps": 2,
+          "pkGoalsAllowed": 1,
+          "pkOpps": 3,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 6,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "04:56",
+              "team": "self",
+              "teamName": "Upper York Admirals U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "03:06",
+              "team": "self",
+              "teamName": "Upper York Admirals U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "13:55",
+              "team": "self",
+              "teamName": "Upper York Admirals U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "09:58",
+              "team": "opp",
+              "teamName": "King Rebellion 13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "06:35",
+              "team": "opp",
+              "teamName": "King Rebellion 13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "09:36",
+              "team": "opp",
+              "teamName": "King Rebellion 13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "07:00",
+              "team": "self",
+              "teamName": "Upper York Admirals U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "04:42",
+              "team": "opp",
+              "teamName": "King Rebellion 13 A",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Home GameSheet regular season box score"
+        },
         {
           "gameId": 3210580,
           "gameCode": "U13A-RS-108",
@@ -2504,61 +2655,6 @@
           ],
           "penaltyLog": [],
           "notes": "Away GameSheet regular season box score"
-        },
-        {
-          "gameId": 3173779,
-          "gameCode": "U13A-RS-011",
-          "date": "Nov 16, 2026",
-          "location": "Georgina Sutton (Georgina Sutton)",
-          "opp": "Barrie Colts U13-2 A Blue",
-          "vsAt": "vs",
-          "score": "2-2",
-          "result": "T",
-          "gf": 2,
-          "ga": 2,
-          "ppGoals": 0,
-          "ppOpps": 7,
-          "pkGoalsAllowed": 1,
-          "pkOpps": 2,
-          "shotsFor": 0,
-          "shotsAgainst": 0,
-          "pim": 4,
-          "goalLog": [
-            {
-              "type": "goal",
-              "period": 1,
-              "clockTime": "04:17",
-              "team": "opp",
-              "teamName": "Barrie Colts U13-2 A Blue",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "12:11",
-              "team": "self",
-              "teamName": "Upper York Admirals U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "04:21",
-              "team": "opp",
-              "teamName": "Barrie Colts U13-2 A Blue",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "00:46",
-              "team": "self",
-              "teamName": "Upper York Admirals U13 A",
-              "scorer": ""
-            }
-          ],
-          "penaltyLog": [],
-          "notes": "Home GameSheet regular season box score"
         }
       ],
       "dangerPlayers": [
@@ -2719,32 +2815,151 @@
       "teamId": "534204",
       "gameSheetUrl": "https://gamesheetstats.com/seasons/15490/teams/534204/schedule",
       "record": {
-        "gp": 13,
+        "gp": 14,
         "w": 0,
-        "l": 13,
+        "l": 14,
         "t": 0,
         "pts": 0,
         "winPct": ".000"
       },
       "stats": {
-        "gf": 4,
-        "ga": 113,
-        "diff": "-109",
-        "gpg": "0.31",
-        "gapg": "8.69",
-        "pim": 64,
+        "gf": 5,
+        "ga": 124,
+        "diff": "-119",
+        "gpg": "0.36",
+        "gapg": "8.86",
+        "pim": 68,
         "pimPg": "4.9"
       },
       "specialTeams": {
-        "ppPct": "3.4%",
+        "ppPct": "3.0%",
         "ppGoals": 1,
-        "ppOpps": 29,
-        "pkPct": "62.5%",
+        "ppOpps": 33,
+        "pkPct": "61.8%",
         "shGoals": 0,
         "shAllowed": 14,
         "tendency": "Resilient defensive structure looking for breakout execution. Head-to-head vs Caledon on Oct 3: 0-12."
       },
       "last5Games": [
+        {
+          "gameId": 3216376,
+          "gameCode": "U13A-RS-043",
+          "date": "Dec 6, 2026",
+          "location": "Aurora CC (2 - Lincoln)",
+          "opp": "Orangeville Flyers",
+          "vsAt": "vs",
+          "score": "1-11",
+          "result": "L",
+          "gf": 1,
+          "ga": 11,
+          "ppGoals": 0,
+          "ppOpps": 4,
+          "pkGoalsAllowed": 1,
+          "pkOpps": 2,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 4,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "08:50",
+              "team": "opp",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "05:52",
+              "team": "tigers",
+              "teamName": "Aurora Tigers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "04:13",
+              "team": "opp",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "02:09",
+              "team": "opp",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "00:34",
+              "team": "opp",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "07:07",
+              "team": "opp",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "00:43",
+              "team": "opp",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "00:12",
+              "team": "opp",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "13:09",
+              "team": "opp",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "05:05",
+              "team": "opp",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "03:56",
+              "team": "opp",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "00:38",
+              "team": "opp",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Home GameSheet regular season box score"
+        },
         {
           "gameId": 3208427,
           "gameCode": "U13A-RS-175",
@@ -3060,117 +3275,6 @@
           ],
           "penaltyLog": [],
           "notes": "Away GameSheet regular season box score"
-        },
-        {
-          "gameId": 3173778,
-          "gameCode": "U13A-RS-174",
-          "date": "Nov 16, 2026",
-          "location": "Peggy Hill (Arena 2)",
-          "opp": "Barrie Colts",
-          "vsAt": "@",
-          "score": "0-11",
-          "result": "L",
-          "gf": 0,
-          "ga": 11,
-          "ppGoals": 0,
-          "ppOpps": 2,
-          "pkGoalsAllowed": 0,
-          "pkOpps": 0,
-          "shotsFor": 0,
-          "shotsAgainst": 0,
-          "pim": 0,
-          "goalLog": [
-            {
-              "type": "goal",
-              "period": 1,
-              "clockTime": "04:50",
-              "team": "opp",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "13:48",
-              "team": "opp",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "08:12",
-              "team": "opp",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "04:27",
-              "team": "opp",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "01:07",
-              "team": "opp",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "00:01",
-              "team": "opp",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "10:55",
-              "team": "opp",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "10:17",
-              "team": "opp",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "04:03",
-              "team": "opp",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "01:38",
-              "team": "opp",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "00:45",
-              "team": "opp",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            }
-          ],
-          "penaltyLog": [],
-          "notes": "Away GameSheet regular season box score"
         }
       ],
       "goalie": {
@@ -3192,6 +3296,125 @@
         "score": "0-12"
       },
       "allCompletedGames": [
+        {
+          "gameId": 3216376,
+          "gameCode": "U13A-RS-043",
+          "date": "Dec 6, 2026",
+          "location": "Aurora CC (2 - Lincoln)",
+          "opp": "Orangeville Flyers",
+          "vsAt": "vs",
+          "score": "1-11",
+          "result": "L",
+          "gf": 1,
+          "ga": 11,
+          "ppGoals": 0,
+          "ppOpps": 4,
+          "pkGoalsAllowed": 1,
+          "pkOpps": 2,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 4,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "08:50",
+              "team": "opp",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "05:52",
+              "team": "tigers",
+              "teamName": "Aurora Tigers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "04:13",
+              "team": "opp",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "02:09",
+              "team": "opp",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "00:34",
+              "team": "opp",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "07:07",
+              "team": "opp",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "00:43",
+              "team": "opp",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "00:12",
+              "team": "opp",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "13:09",
+              "team": "opp",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "05:05",
+              "team": "opp",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "03:56",
+              "team": "opp",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "00:38",
+              "team": "opp",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Home GameSheet regular season box score"
+        },
         {
           "gameId": 3208427,
           "gameCode": "U13A-RS-175",
@@ -4879,32 +5102,71 @@
       "gameSheetCode": "U13A-RS-153",
       "gameSheetUrl": "https://gamesheetstats.com/seasons/15490/teams/534223/schedule",
       "record": {
-        "gp": 13,
+        "gp": 14,
         "w": 1,
         "l": 11,
-        "t": 1,
-        "pts": 3,
-        "winPct": ".077"
+        "t": 2,
+        "pts": 4,
+        "winPct": ".071"
       },
       "stats": {
-        "gf": 22,
-        "ga": 75,
+        "gf": 23,
+        "ga": 76,
         "diff": "-53",
-        "gpg": "1.69",
-        "gapg": "5.77",
-        "pim": 42,
-        "pimPg": "3.2"
+        "gpg": "1.64",
+        "gapg": "5.43",
+        "pim": 46,
+        "pimPg": "3.3"
       },
       "specialTeams": {
-        "ppPct": "13.3%",
+        "ppPct": "12.9%",
         "ppGoals": 4,
-        "ppOpps": 30,
-        "pkPct": "81.0%",
+        "ppOpps": 31,
+        "pkPct": "78.3%",
         "shGoals": 1,
         "shAllowed": 11,
         "tendency": "Perimeter passing game; struggles when pressured aggressively on the breakout."
       },
       "last5Games": [
+        {
+          "gameId": 3217208,
+          "gameCode": "U13A-RS-022",
+          "date": "Dec 6, 2026",
+          "location": "Caledon East (1)",
+          "opp": "Caledon Hawks",
+          "vsAt": "@",
+          "score": "1-1",
+          "result": "T",
+          "gf": 1,
+          "ga": 1,
+          "ppGoals": 0,
+          "ppOpps": 1,
+          "pkGoalsAllowed": 1,
+          "pkOpps": 2,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 4,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "11:57",
+              "team": "opp",
+              "teamName": "Caledon Hawks 13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "06:52",
+              "team": "self",
+              "teamName": "Richmond Hill Jaguars U13 A",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Away GameSheet regular season box score"
+        },
         {
           "gameId": 3207744,
           "gameCode": "U13A-RS-121",
@@ -5252,61 +5514,6 @@
           ],
           "penaltyLog": [],
           "notes": "Away GameSheet regular season box score"
-        },
-        {
-          "gameId": 3146846,
-          "gameCode": "U13A-RS-110",
-          "date": "Nov 7, 2026",
-          "location": "Elgin Barrow (East)",
-          "opp": "Newmarket Renegades",
-          "vsAt": "vs",
-          "score": "0-4",
-          "result": "L",
-          "gf": 0,
-          "ga": 4,
-          "ppGoals": 0,
-          "ppOpps": 1,
-          "pkGoalsAllowed": 0,
-          "pkOpps": 2,
-          "shotsFor": 0,
-          "shotsAgainst": 0,
-          "pim": 4,
-          "goalLog": [
-            {
-              "type": "goal",
-              "period": 1,
-              "clockTime": "01:19",
-              "team": "opp",
-              "teamName": "Newmarket Renegades U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "10:32",
-              "team": "opp",
-              "teamName": "Newmarket Renegades U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "03:48",
-              "team": "opp",
-              "teamName": "Newmarket Renegades U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "00:03",
-              "team": "opp",
-              "teamName": "Newmarket Renegades U13 A",
-              "scorer": ""
-            }
-          ],
-          "penaltyLog": [],
-          "notes": "Home GameSheet regular season box score"
         }
       ],
       "dangerPlayers": [
@@ -5353,32 +5560,151 @@
       "gameSheetCode": "U13A-RS-043",
       "gameSheetUrl": "https://gamesheetstats.com/seasons/15490/teams/534261/schedule",
       "record": {
-        "gp": 16,
-        "w": 5,
+        "gp": 17,
+        "w": 6,
         "l": 10,
         "t": 1,
-        "pts": 11,
-        "winPct": ".312"
+        "pts": 13,
+        "winPct": ".353"
       },
       "stats": {
-        "gf": 43,
-        "ga": 58,
-        "diff": "-15",
-        "gpg": "2.69",
-        "gapg": "3.62",
-        "pim": 136,
+        "gf": 54,
+        "ga": 59,
+        "diff": "-5",
+        "gpg": "3.18",
+        "gapg": "3.47",
+        "pim": 144,
         "pimPg": "8.5"
       },
       "specialTeams": {
-        "ppPct": "20.0%",
-        "ppGoals": 9,
-        "ppOpps": 45,
-        "pkPct": "85.3%",
+        "ppPct": "21.3%",
+        "ppGoals": 10,
+        "ppOpps": 47,
+        "pkPct": "86.1%",
         "shGoals": 0,
         "shAllowed": 10,
         "tendency": "Gritty, physical forechecking style; dumps puck deep and pursues with 2 men."
       },
       "last5Games": [
+        {
+          "gameId": 3216376,
+          "gameCode": "U13A-RS-043",
+          "date": "Dec 6, 2026",
+          "location": "Aurora CC (2 - Lincoln)",
+          "opp": "Aurora Tigers",
+          "vsAt": "@",
+          "score": "11-1",
+          "result": "W",
+          "gf": 11,
+          "ga": 1,
+          "ppGoals": 1,
+          "ppOpps": 2,
+          "pkGoalsAllowed": 0,
+          "pkOpps": 4,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 8,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "08:50",
+              "team": "self",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "05:52",
+              "team": "opp",
+              "teamName": "Aurora Tigers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "04:13",
+              "team": "self",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "02:09",
+              "team": "self",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "00:34",
+              "team": "self",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "07:07",
+              "team": "self",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "00:43",
+              "team": "self",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "00:12",
+              "team": "self",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "13:09",
+              "team": "self",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "05:05",
+              "team": "self",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "03:56",
+              "team": "self",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "00:38",
+              "team": "self",
+              "teamName": "Orangeville Flyers U13 A",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Away GameSheet regular season box score"
+        },
         {
           "gameId": 3213597,
           "gameCode": "U13A-RS-157",
@@ -5630,69 +5956,6 @@
           ],
           "penaltyLog": [],
           "notes": "Home GameSheet regular season box score"
-        },
-        {
-          "gameId": 3169951,
-          "gameCode": "U13A-RS-053",
-          "date": "Nov 15, 2026",
-          "location": "Georgina Sutton (Georgina Sutton)",
-          "opp": "Upper York Admirals",
-          "vsAt": "@",
-          "score": "1-4",
-          "result": "L",
-          "gf": 1,
-          "ga": 4,
-          "ppGoals": 0,
-          "ppOpps": 5,
-          "pkGoalsAllowed": 1,
-          "pkOpps": 7,
-          "shotsFor": 0,
-          "shotsAgainst": 0,
-          "pim": 14,
-          "goalLog": [
-            {
-              "type": "goal",
-              "period": 1,
-              "clockTime": "08:23",
-              "team": "opp",
-              "teamName": "Upper York Admirals U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "11:18",
-              "team": "opp",
-              "teamName": "Upper York Admirals U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "11:15",
-              "team": "self",
-              "teamName": "Orangeville Flyers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "08:16",
-              "team": "opp",
-              "teamName": "Upper York Admirals U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "01:17",
-              "team": "opp",
-              "teamName": "Upper York Admirals U13 A",
-              "scorer": ""
-            }
-          ],
-          "penaltyLog": [],
-          "notes": "Away GameSheet regular season box score"
         }
       ],
       "dangerPlayers": [
@@ -5723,7 +5986,13 @@
         "Move Puck Early: Prevent them from slowing down game into a physical grind.",
         "Control Rebounds: Clear slot immediately."
       ],
-      "teamId": "534261"
+      "teamId": "534261",
+      "headToHead": {
+        "summary": "Dec 6, 2026: Opponent 11, Tigers 1",
+        "date": "Dec 6, 2026",
+        "score": "11-1",
+        "result": "W"
+      }
     },
     "tnt": {
       "teamName": "TNT Tornados",
@@ -6540,30 +6809,101 @@
       "teamId": "534226",
       "gameSheetUrl": "https://gamesheetstats.com/seasons/15490/teams/534226/schedule",
       "record": {
-        "gp": 15,
+        "gp": 16,
         "w": 5,
-        "l": 7,
+        "l": 8,
         "t": 3,
         "pts": 13,
-        "winPct": ".333"
+        "winPct": ".312"
       },
       "stats": {
         "gf": 38,
-        "ga": 50,
-        "diff": "-12",
-        "gpg": "2.53",
-        "gapg": "3.33",
-        "pim": 72,
-        "pimPg": "4.8"
+        "ga": 56,
+        "diff": "-18",
+        "gpg": "2.38",
+        "gapg": "3.50",
+        "pim": 74,
+        "pimPg": "4.6"
       },
       "specialTeams": {
         "ppPct": "13.5%",
         "ppGoals": 5,
         "ppOpps": 37,
-        "pkPct": "69.4%",
+        "pkPct": "70.3%",
         "tendency": "Official GameSheet regular season special teams metrics."
       },
       "last5Games": [
+        {
+          "gameId": 3216375,
+          "gameCode": "U13A-RS-069",
+          "date": "Dec 6, 2026",
+          "location": "Stouffville Clippers (CC1)",
+          "opp": "Orillia Terriers",
+          "vsAt": "vs",
+          "score": "0-6",
+          "result": "L",
+          "gf": 0,
+          "ga": 6,
+          "ppGoals": 0,
+          "ppOpps": 0,
+          "pkGoalsAllowed": 0,
+          "pkOpps": 1,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 2,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "14:09",
+              "team": "opp",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "09:27",
+              "team": "opp",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "03:25",
+              "team": "opp",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "06:08",
+              "team": "opp",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "04:29",
+              "team": "opp",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "00:55",
+              "team": "opp",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Home GameSheet regular season box score"
+        },
         {
           "gameId": 3213330,
           "gameCode": "U13A-RS-104",
@@ -6807,96 +7147,9 @@
           ],
           "penaltyLog": [],
           "notes": "Away GameSheet regular season box score"
-        },
-        {
-          "gameId": 3166191,
-          "gameCode": "U13A-RS-068",
-          "date": "Nov 14, 2026",
-          "location": "West Orillia (Blue)",
-          "opp": "Orillia Terriers",
-          "vsAt": "@",
-          "score": "3-5",
-          "result": "L",
-          "gf": 3,
-          "ga": 5,
-          "ppGoals": 1,
-          "ppOpps": 4,
-          "pkGoalsAllowed": 1,
-          "pkOpps": 1,
-          "shotsFor": 21,
-          "shotsAgainst": 30,
-          "pim": 2,
-          "goalLog": [
-            {
-              "type": "goal",
-              "period": 1,
-              "clockTime": "03:02",
-              "team": "opp",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "08:41",
-              "team": "self",
-              "teamName": "Stouffville Clippers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "06:39",
-              "team": "opp",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "05:38",
-              "team": "self",
-              "teamName": "Stouffville Clippers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "11:06",
-              "team": "opp",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "10:36",
-              "team": "self",
-              "teamName": "Stouffville Clippers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "01:34",
-              "team": "opp",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "00:38",
-              "team": "opp",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            }
-          ],
-          "penaltyLog": [],
-          "notes": "Away GameSheet regular season box score"
         }
       ]
     }
   },
-  "lastSynced": "2026-12-06T13:24:35.649875Z"
+  "lastSynced": "2026-12-09T07:54:48.000155Z"
 }
