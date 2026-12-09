@@ -49463,16 +49463,93 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
     }
 
     // ================= TEAMWORKS-STYLE INTERACTIVE DEPTH CHART & ATTENDANCE =================
+    function findPreviousSavedLineup(excludeGameId) {
+      const allGames = Array.isArray(gamesLibrary) ? gamesLibrary : [];
+      const curIdx = allGames.findIndex(g => (g.id || g.youtube_video_id) === excludeGameId);
+      const searchPool = curIdx >= 0 ? allGames.slice(curIdx + 1) : allGames;
+      for (const g of searchPool) {
+        const gId = g.id || g.youtube_video_id;
+        if (!gId || gId === excludeGameId) continue;
+        try {
+          const raw = localStorage.getItem(`tigers_custom_lineup_${gId}`);
+          if (raw) {
+            return { lineup: JSON.parse(raw), sourceTitle: g.title || g.date || gId, sourceId: gId };
+          }
+        } catch(e) {}
+      }
+      try {
+        const lastRaw = localStorage.getItem('tigers_last_confirmed_lineup_v1');
+        if (lastRaw) {
+          const parsed = JSON.parse(lastRaw);
+          if (parsed && parsed.lineup && parsed.sourceId !== excludeGameId) {
+            return parsed;
+          }
+        }
+      } catch(e) {}
+      return null;
+    }
+
+    function applyLastGameLinesToCurrent(confirmNow = false) {
+      if (!currentGame) return;
+      const prev = findPreviousSavedLineup(currentGame.id);
+      if (!prev || !prev.lineup) {
+        showToast("ℹ️ No previous game lineup found yet — adjust the lines below and click Confirm.");
+        return;
+      }
+      try {
+        localStorage.setItem(`tigers_custom_lineup_${currentGame.id}`, JSON.stringify(prev.lineup));
+        if (prev.attendance) {
+          const attCopy = { ...prev.attendance, game_id: currentGame.id, verified: Boolean(confirmNow) };
+          localStorage.setItem(`tigers_attendance_${currentGame.id}`, JSON.stringify(attCopy));
+        }
+      } catch(e) {}
+      renderInteractiveDepthChart();
+      if (confirmNow) {
+        saveCustomLineupForGame();
+      } else {
+        showToast(`📋 Loaded lines from ${prev.sourceTitle || 'last game'}!`);
+      }
+    }
+
+    function parseApPlayersList(rawText) {
+      return String(rawText || '')
+        .split(/[\n,;]+/)
+        .map(s => s.trim())
+        .filter(Boolean)
+        .map(entry => {
+          const m = entry.match(/^#?(\d{1,2})\s*(.*)$/);
+          if (m) return { num: m[1], name: (m[2] || 'AP Call-Up').trim() || 'AP Call-Up' };
+          return { num: 'AP', name: entry };
+        });
+    }
+
+    function onLineupGameSwitch(newGameId) {
+      if (!newGameId) return;
+      if (typeof loadGame === 'function') {
+        loadGame(newGameId);
+      }
+      renderInteractiveDepthChart();
+    }
+
     function renderInteractiveDepthChart() {
       const container = document.getElementById('interactive-depth-chart');
       if (!container || !currentGame) return;
 
       const savedKey = `tigers_custom_lineup_${currentGame.id}`;
       let lineup = null;
+      let loadedFromPrev = null;
       try {
         const raw = localStorage.getItem(savedKey);
         if (raw) lineup = JSON.parse(raw);
       } catch(e) {}
+
+      if (!lineup) {
+        const prev = findPreviousSavedLineup(currentGame.id);
+        if (prev && prev.lineup) {
+          lineup = JSON.parse(JSON.stringify(prev.lineup));
+          loadedFromPrev = prev;
+        }
+      }
 
       if (!lineup) {
         lineup = {
@@ -49481,10 +49558,13 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
           f3: { lw: "16", c: "18", rw: "7" },
           d1: { ld: "28", rd: "27" },
           d2: { ld: "97", rd: "21" },
-          d3: { ld: "76", rd: "88" },
-          goalie: "13"
+          d3: { ld: "76", rd: "" },
+          goalie: "13",
+          aps: []
         };
       }
+      if (!lineup.d3) lineup.d3 = { ld: "76", rd: "" };
+      if (!Array.isArray(lineup.aps)) lineup.aps = [];
 
       // Load attendance & scratch states for this specific game
       let savedAttendance = null;
@@ -49496,15 +49576,30 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       const scratches = new Set((savedAttendance?.scratches || []).map(String));
       const isVerified = Boolean(savedAttendance?.verified);
 
-      function playerSelectHtml(selectedNum, slotId) {
-        const options = Object.keys(ROSTER_POSITIONS).map(num => {
+      function playerSelectHtml(selectedNum, slotId, allowEmpty = false) {
+        let options = allowEmpty ? `<option value="" ${!selectedNum ? 'selected' : ''}>— None / 5D Rotation —</option>` : '';
+        options += Object.keys(ROSTER_POSITIONS).map(num => {
           const p = ROSTER_POSITIONS[num];
           const isSel = (String(num) === String(selectedNum));
           const isScr = scratches.has(String(num));
           return `<option value="${num}" ${isSel ? 'selected' : ''}>#${num} ${p.name} (${p.pos})${isScr ? ' [Scratched]' : ''}</option>`;
         }).join('');
+        lineup.aps.forEach(ap => {
+          const apVal = String(ap.num);
+          const isSel = (apVal === String(selectedNum));
+          options += `<option value="${escapeHtml(apVal)}" ${isSel ? 'selected' : ''}>#${escapeHtml(apVal)} ${escapeHtml(ap.name)} (AP)</option>`;
+        });
         return `<select id="depth-${slotId}" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 text-slate-900 font-bold text-xs focus:outline-none cursor-pointer">${options}</select>`;
       }
+
+      const gameOptionsHtml = (Array.isArray(gamesLibrary) ? gamesLibrary : []).map(g => {
+        const gId = g.id || g.youtube_video_id;
+        const isCur = gId === (currentGame.id || currentGame.youtube_video_id);
+        return `<option value="${escapeHtml(gId)}" ${isCur ? 'selected' : ''}>${escapeHtml(g.date || '')} • ${escapeHtml(g.title || gId)}</option>`;
+      }).join('');
+
+      const apTextVal = lineup.aps.map(ap => ap.num && ap.num !== 'AP' ? `#${ap.num} ${ap.name}` : ap.name).join(', ');
+      const prevBannerInfo = loadedFromPrev || (!isVerified ? findPreviousSavedLineup(currentGame.id) : null);
 
       // Generate Attendance / Scratch Checkbox Chips for all 17 players
       const attendanceChips = Object.entries(ROSTER_POSITIONS).map(([num, p]) => {
@@ -49543,10 +49638,37 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
                 ${isVerified ? '✓ Coach Calibrated (Locked)' : '🤖 AI Draft (Unverified)'}
               </span>
             </div>
-            
-            <p class="text-[11px] text-slate-700 leading-relaxed bg-white/80 p-2.5 rounded-xl border border-amber-200/60">
-              💬 <em>"Paste the coach's pre-game texted lines below OR adjust the dropdowns, then click <strong>'Confirm Lineup &amp; Calibrate AI'</strong> to auto-infer linemates on every shift."</em>
-            </p>
+
+            <!-- Easy Game Switcher inside Lines Tab -->
+            <div class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-xl border border-amber-200">
+              <span class="text-[10px] font-black uppercase tracking-wider text-slate-600 shrink-0">Game Being Reviewed:</span>
+              <select id="lineup-game-switcher" onchange="onLineupGameSwitch(this.value)" class="flex-1 min-w-[200px] bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-900 cursor-pointer focus:border-amber-400">
+                ${gameOptionsHtml}
+              </select>
+            </div>
+
+            <!-- Carry-Over Last Game Lines & AP Prompt -->
+            <div class="p-3 rounded-xl bg-white border border-amber-300 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-[11px] font-bold text-slate-900">
+                  ${prevBannerInfo
+                    ? `💬 These were the lines last game (<span class="text-amber-800">${escapeHtml(prevBannerInfo.sourceTitle || 'previous game')}</span>). Are they the same? Any APs this game?`
+                    : `💬 Adjust this game's lines below or list any AP call-ups, then click <strong>Confirm Lineup</strong>.`}
+                </div>
+                ${prevBannerInfo ? `
+                  <button type="button" onclick="applyLastGameLinesToCurrent(true)" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[10px] uppercase cursor-pointer transition shrink-0">
+                    ✅ Same as Last Game
+                  </button>
+                ` : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[10px] font-bold uppercase text-slate-600 shrink-0">AP Call-Ups (Optional):</span>
+                <input type="text" id="lineup-ap-players-input" value="${escapeHtml(apTextVal)}" placeholder="e.g. #15 Smith, #44 Jones" class="flex-1 min-w-[180px] bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1 text-xs text-slate-900 focus:outline-none focus:border-amber-400" />
+                <button type="button" onclick="saveCustomLineupForGame(); renderInteractiveDepthChart();" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-tigersGold font-bold text-[10px] cursor-pointer transition">
+                  + Apply APs
+                </button>
+              </div>
+            </div>
 
             <!-- Quick Paste / Import Coach's Texted Lines -->
             <div class="p-2.5 rounded-xl bg-slate-900 text-white space-y-2 border border-slate-700">
@@ -49617,13 +49739,15 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
                 <div><span class="text-[9px] text-slate-500 font-bold">Pair 2 RD:</span> ${playerSelectHtml(lineup.d2.rd, 'd2_rd')}</div>
               </div>
               <div class="grid grid-cols-2 gap-1.5">
-                <div><span class="text-[9px] text-slate-500 font-bold">Pair 3 LD:</span> ${playerSelectHtml(lineup.d3.ld, 'd3_ld')}</div>
-                <div><span class="text-[9px] text-slate-500 font-bold">Starting Goalie:</span>
-                  <select id="depth-goalie" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 text-slate-900 font-bold text-xs focus:outline-none cursor-pointer">
-                    <option value="13" ${lineup.goalie === '13' ? 'selected' : ''}>#13 Matthew Hart (🟡 Yellow Pads)</option>
-                    <option value="98" ${lineup.goalie === '98' ? 'selected' : ''}>#98 Hudson Barfitt (🔴 Red Pads)</option>
-                  </select>
-                </div>
+                <div><span class="text-[9px] text-slate-500 font-bold">Pair 3 LD:</span> ${playerSelectHtml(lineup.d3.ld, 'd3_ld', true)}</div>
+                <div><span class="text-[9px] text-slate-500 font-bold">Pair 3 RD:</span> ${playerSelectHtml(lineup.d3.rd, 'd3_rd', true)}</div>
+              </div>
+              <div>
+                <span class="text-[9px] text-slate-500 font-bold">Starting Goalie:</span>
+                <select id="depth-goalie" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 text-slate-900 font-bold text-xs focus:outline-none cursor-pointer">
+                  <option value="13" ${lineup.goalie === '13' ? 'selected' : ''}>#13 Matthew Hart (🟡 Yellow Pads)</option>
+                  <option value="98" ${lineup.goalie === '98' ? 'selected' : ''}>#98 Hudson Barfitt (🔴 Red Pads)</option>
+                </select>
               </div>
             </div>
           </div>
@@ -49725,7 +49849,9 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
 
     function saveCustomLineupForGame() {
       if (!currentGame) return;
-      const getVal = (id) => document.getElementById(`depth-${id}`)?.value;
+      const getVal = (id) => document.getElementById(`depth-${id}`)?.value ?? '';
+      const apRaw = document.getElementById('lineup-ap-players-input')?.value || '';
+      const apsList = parseApPlayersList(apRaw);
       const customLineup = {
         f1: { lw: getVal('f1_lw'), c: getVal('f1_c'), rw: getVal('f1_rw') },
         f2: { lw: getVal('f2_lw'), c: getVal('f2_c'), rw: getVal('f2_rw') },
@@ -49733,7 +49859,8 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         d1: { ld: getVal('d1_ld'), rd: getVal('d1_rd') },
         d2: { ld: getVal('d2_ld'), rd: getVal('d2_rd') },
         d3: { ld: getVal('d3_ld'), rd: getVal('d3_rd') },
-        goalie: document.getElementById('depth-goalie')?.value || "13"
+        goalie: document.getElementById('depth-goalie')?.value || "13",
+        aps: apsList
       };
 
       // Gather attendance and scratches
@@ -49759,6 +49886,12 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       try {
         localStorage.setItem(`tigers_custom_lineup_${currentGame.id}`, JSON.stringify(customLineup));
         localStorage.setItem(`tigers_attendance_${currentGame.id}`, JSON.stringify(attendanceData));
+        localStorage.setItem('tigers_last_confirmed_lineup_v1', JSON.stringify({
+          sourceId: currentGame.id,
+          sourceTitle: currentGame.title || currentGame.date || currentGame.id,
+          lineup: customLineup,
+          attendance: attendanceData
+        }));
 
         // Sync to Cloud Firestore under 'lineups' collection for cross-device persistence
         if (db) {
