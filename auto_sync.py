@@ -1934,6 +1934,11 @@ def run_sync():
             run_sync._cloud_lineups = fetch_firestore_lineups()
         game_id_key = existing_entry.get("id") if existing_entry else f"game_{vid_id}"
         cloud_doc = run_sync._cloud_lineups.get(game_id_key) or run_sync._cloud_lineups.get(vid_id)
+        if not cloud_doc and f_date:
+            for _dk, _df in run_sync._cloud_lineups.items():
+                if str(_df.get("date_iso") or "") == f_date:
+                    cloud_doc = _df
+                    break
         if cloud_doc and isinstance(cloud_doc.get("lineup"), dict):
             lu = cloud_doc["lineup"]
             known_lines = {

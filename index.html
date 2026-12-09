@@ -6632,6 +6632,26 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
 
           <!-- Sub-Tab 3: GameSheet Live Feed & Cheering -->
           <div id="sb-live-tab-gamesheet" class="space-y-3">
+            <!-- Coach-Only Pre-Game Lines Attachment Card -->
+            <div id="sb-live-pregame-lines-card" class="hidden p-3 bg-white rounded-2xl border-2 border-amber-400 space-y-2 text-slate-900">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[10px] font-mono font-black uppercase tracking-wider text-amber-700">📋 Pre-Game Lines (For AI Analysis)</div>
+                  <div id="sb-live-lines-status" class="text-[10px] text-slate-500 font-semibold">Attach coach's lines before puck drop</div>
+                </div>
+                <button type="button" onclick="attachLastGameLinesToUpcomingMatch('live')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[10px] cursor-pointer transition shrink-0">
+                  ✅ Same as Last Game
+                </button>
+              </div>
+              <textarea id="sb-live-lines-textarea" rows="3" placeholder="Paste coach's text:&#10;L1: 3 9 5 | L2: 10 23 11 | L3: 16 18 7&#10;D1: 28 27 | D2: 97 21 | D3: 76 | G: 13" class="w-full rounded-xl bg-slate-50 border border-slate-300 px-2.5 py-1.5 text-[11px] font-mono text-slate-900 focus:outline-none focus:border-amber-400"></textarea>
+              <div class="flex items-center gap-2 flex-wrap">
+                <input type="text" id="sb-live-lines-aps" placeholder="APs (optional, e.g. #15 Smith)" class="flex-1 min-w-[140px] rounded-lg bg-slate-50 border border-slate-300 px-2.5 py-1 text-[11px] text-slate-900 focus:outline-none focus:border-amber-400" />
+                <button type="button" onclick="savePreGameLinesFromLiveSidebar()" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px] uppercase cursor-pointer transition shadow-2xs">
+                  💾 Save Lines for AI
+                </button>
+              </div>
+            </div>
+
             <!-- Cheer Box -->
             <div class="p-3 bg-slate-950 rounded-2xl border border-amber-400/40 space-y-2">
               <div class="font-bold text-white text-[11px]">Parent Live Cheer Box &amp; Arena Horn</div>
@@ -9290,6 +9310,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       const flagClipBtn = document.getElementById('flag-clip-btn');
       const coachToolsMenuWrap = document.getElementById('coach-tools-menu-wrap');
       const welcomeCoachTile = document.getElementById('welcome-coach-studio-tile');
+      const livePregameLinesCard = document.getElementById('sb-live-pregame-lines-card');
       const gearBtn = document.getElementById('header-settings-gear-btn');
       if (coachTelemetryWrap) coachTelemetryWrap.classList.toggle('hidden', !isCoach);
       if (coachShiftsWrap) coachShiftsWrap.classList.toggle('hidden', !isCoach);
@@ -9302,6 +9323,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       if (flagClipBtn) flagClipBtn.classList.toggle('hidden', !isCoach);
       if (coachToolsMenuWrap) coachToolsMenuWrap.classList.toggle('hidden', !isCoach);
       if (welcomeCoachTile) welcomeCoachTile.classList.toggle('hidden', !isCoach);
+      if (livePregameLinesCard) livePregameLinesCard.classList.toggle('hidden', !isCoach);
       if (gearBtn) gearBtn.classList.toggle('hidden', !isCoach && !isAdmin);
       if (typeof updateHomeworkHeaderBadges === 'function') updateHomeworkHeaderBadges();
 
@@ -57726,6 +57748,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         ? (SCHEDULE_UPCOMING_MATCHUPS.find(g => g.id === matchupId) || SCHEDULE_UPCOMING_MATCHUPS[0])
         : null;
       if (!match) return;
+      if (typeof syncLivePreGameLinesCard === 'function') syncLivePreGameLinesCard(match);
       activeLiveMatchupId = match.id;
 
       const sel = document.getElementById('live-game-selector');
@@ -69158,6 +69181,190 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       return null;
     }
 
+    // =========================================================================
+    // PRE-GAME LINES ATTACHMENT FOR UPCOMING SCHEDULE & LIVE MATCHUPS
+    // =========================================================================
+    function formatLineupSummaryText(lu) {
+      if (!lu) return '';
+      const f1 = lu.f1 ? `L1: ${[lu.f1.lw, lu.f1.c, lu.f1.rw].filter(Boolean).join(' ')}` : '';
+      const f2 = lu.f2 ? `L2: ${[lu.f2.lw, lu.f2.c, lu.f2.rw].filter(Boolean).join(' ')}` : '';
+      const f3 = lu.f3 ? `L3: ${[lu.f3.lw, lu.f3.c, lu.f3.rw].filter(Boolean).join(' ')}` : '';
+      const d1 = lu.d1 ? `D1: ${[lu.d1.ld, lu.d1.rd].filter(Boolean).join(' ')}` : '';
+      const d2 = lu.d2 ? `D2: ${[lu.d2.ld, lu.d2.rd].filter(Boolean).join(' ')}` : '';
+      const d3 = (lu.d3 && (lu.d3.ld || lu.d3.rd)) ? `D3: ${[lu.d3.ld, lu.d3.rd].filter(Boolean).join(' ')}` : '';
+      const g = lu.goalie ? `G: ${lu.goalie}` : '';
+      return [f1, f2, f3, [d1, d2, d3, g].filter(Boolean).join(' | ')].filter(Boolean).join('\n');
+    }
+
+    function parseRawCoachLinesText(rawText, apsText) {
+      const apsList = (typeof parseApPlayersList === 'function') ? parseApPlayersList(apsText) : [];
+      const resolveTokens = (txt) => {
+        const found = [];
+        const tokens = String(txt || '').replace(/[#,:;/\-]+/g, ' ').split(/\s+/).filter(Boolean);
+        for (const tok of tokens) {
+          const clean = tok.toLowerCase();
+          if (ROSTER_POSITIONS[tok]) { found.push(String(tok)); continue; }
+          const apHit = apsList.find(a => String(a.num) === tok || a.name.toLowerCase().includes(clean));
+          if (apHit) { found.push(String(apHit.num)); continue; }
+          const matchEntry = Object.entries(ROSTER_POSITIONS).find(([, p]) => {
+            const parts = p.name.toLowerCase().split(/\s+/);
+            return parts.some(part => part === clean || (clean.length >= 3 && part.startsWith(clean)));
+          });
+          if (matchEntry && !found.includes(matchEntry[0])) found.push(matchEntry[0]);
+        }
+        return found;
+      };
+
+      const lu = {
+        f1: { lw: '3', c: '9', rw: '5' },
+        f2: { lw: '10', c: '23', rw: '11' },
+        f3: { lw: '16', c: '18', rw: '7' },
+        d1: { ld: '28', rd: '27' },
+        d2: { ld: '97', rd: '21' },
+        d3: { ld: '76', rd: '' },
+        goalie: '13',
+        aps: apsList
+      };
+      const scratches = [];
+      let matchedAny = false;
+
+      const chunks = String(rawText || '').split(/[\n|]+/).map(s => s.trim()).filter(Boolean);
+      for (const chunk of chunks) {
+        const lower = chunk.toLowerCase();
+        const ids = resolveTokens(chunk.replace(/^(line\s*\d|l\d|pair\s*\d|d\d|goalie|g|out|scratch(?:es)?)\b/i, ''));
+        if (/^(l1|line\s*1)\b/.test(lower) && ids.length) {
+          lu.f1 = { lw: ids[0] || '', c: ids[1] || '', rw: ids[2] || '' }; matchedAny = true;
+        } else if (/^(l2|line\s*2)\b/.test(lower) && ids.length) {
+          lu.f2 = { lw: ids[0] || '', c: ids[1] || '', rw: ids[2] || '' }; matchedAny = true;
+        } else if (/^(l3|line\s*3)\b/.test(lower) && ids.length) {
+          lu.f3 = { lw: ids[0] || '', c: ids[1] || '', rw: ids[2] || '' }; matchedAny = true;
+        } else if (/^(d1|pair\s*1)\b/.test(lower) && ids.length) {
+          lu.d1 = { ld: ids[0] || '', rd: ids[1] || '' }; matchedAny = true;
+        } else if (/^(d2|pair\s*2)\b/.test(lower) && ids.length) {
+          lu.d2 = { ld: ids[0] || '', rd: ids[1] || '' }; matchedAny = true;
+        } else if (/^(d3|pair\s*3)\b/.test(lower) && ids.length) {
+          lu.d3 = { ld: ids[0] || '', rd: ids[1] || '' }; matchedAny = true;
+        } else if (/^(g|goalie)\b/.test(lower) && ids.length) {
+          lu.goalie = ids[0]; matchedAny = true;
+        } else if (/^(out|scratch)/.test(lower) && ids.length) {
+          ids.forEach(x => { if (!isNaN(Number(x))) scratches.push(Number(x)); });
+        }
+      }
+      return { matchedAny, lineup: lu, scratches };
+    }
+
+    function savePreGameLinesForMatch(match, lineupObj, scratchesArr = []) {
+      if (!match || !lineupObj) return;
+      const att = {
+        game_id: match.id,
+        scratches: scratchesArr,
+        verified: true,
+        calibrated_at: new Date().toISOString()
+      };
+      try {
+        localStorage.setItem(`tigers_custom_lineup_${match.id}`, JSON.stringify(lineupObj));
+        localStorage.setItem(`tigers_attendance_${match.id}`, JSON.stringify(att));
+        if (match.dateIso) {
+          localStorage.setItem(`tigers_pregame_lines_date_${match.dateIso}`, JSON.stringify({ lineup: lineupObj, attendance: att }));
+        }
+        localStorage.setItem('tigers_last_confirmed_lineup_v1', JSON.stringify({
+          sourceId: match.id,
+          sourceTitle: match.title || match.date || match.id,
+          lineup: lineupObj,
+          attendance: att
+        }));
+      } catch(e) {}
+
+      if (db) {
+        db.collection('lineups').doc(match.id).set({
+          game_id: match.id,
+          date_iso: match.dateIso || '',
+          opponent: match.opponent || '',
+          game_title: match.title || 'Scheduled Game',
+          lineup: lineupObj,
+          attendance: att,
+          rescan_requested: false,
+          updated_at: firebase.firestore.FieldValue.serverTimestamp()
+        }).catch(err => console.log('Pre-game lineup cloud sync notice:', err));
+      }
+      showToast(`✅ Attached pre-game lines to ${match.opponent || match.title} (${match.dateIso || ''}) for AI analysis!`);
+    }
+
+    function getSavedPreGameLineupForMatch(match) {
+      if (!match) return null;
+      try {
+        const byId = localStorage.getItem(`tigers_custom_lineup_${match.id}`);
+        if (byId) return JSON.parse(byId);
+        if (match.dateIso) {
+          const byDate = localStorage.getItem(`tigers_pregame_lines_date_${match.dateIso}`);
+          if (byDate) return JSON.parse(byDate).lineup || null;
+        }
+      } catch(e) {}
+      return null;
+    }
+
+    function syncLivePreGameLinesCard(match) {
+      if (!match) return;
+      const statusEl = document.getElementById('sb-live-lines-status');
+      const taEl = document.getElementById('sb-live-lines-textarea');
+      const apsEl = document.getElementById('sb-live-lines-aps');
+      const saved = getSavedPreGameLineupForMatch(match);
+      if (statusEl) {
+        statusEl.innerText = saved
+          ? `✅ Lines attached for ${match.opponent || 'matchup'} (${match.dateIso || ''})`
+          : `Attach coach's lines for ${match.opponent || 'matchup'} before puck drop`;
+      }
+      if (taEl) taEl.value = saved ? formatLineupSummaryText(saved) : '';
+      if (apsEl) {
+        const aps = Array.isArray(saved?.aps) ? saved.aps : [];
+        apsEl.value = aps.map(a => a.num && a.num !== 'AP' ? `#${a.num} ${a.name}` : a.name).join(', ');
+      }
+    }
+
+    function attachLastGameLinesToUpcomingMatch(source) {
+      const prev = (typeof findPreviousSavedLineup === 'function') ? findPreviousSavedLineup('') : null;
+      if (!prev || !prev.lineup) {
+        showToast('ℹ️ No previous game lines saved yet — paste lines in the box and click Save.');
+        return;
+      }
+      const match = source === 'live'
+        ? (SCHEDULE_UPCOMING_MATCHUPS || []).find(g => g.id === (document.getElementById('live-matchup-select')?.value || activeLiveMatchupId))
+        : (SCHEDULE_UPCOMING_MATCHUPS || []).find(g => g.id === window.schedulePageSelectedId);
+      if (!match) return;
+      savePreGameLinesForMatch(match, prev.lineup, prev.attendance?.scratches || []);
+      if (source === 'live') syncLivePreGameLinesCard(match);
+      else renderSchedulePage();
+    }
+
+    function savePreGameLinesFromLiveSidebar() {
+      const matchId = document.getElementById('live-matchup-select')?.value || activeLiveMatchupId;
+      const match = (SCHEDULE_UPCOMING_MATCHUPS || []).find(g => g.id === matchId);
+      if (!match) return;
+      const raw = document.getElementById('sb-live-lines-textarea')?.value || '';
+      const aps = document.getElementById('sb-live-lines-aps')?.value || '';
+      const parsed = parseRawCoachLinesText(raw, aps);
+      if (!parsed.matchedAny) {
+        showToast("⚠️ Use L1/L2/L3/D1/D2/G labels (e.g. 'L1: 3 9 5').");
+        return;
+      }
+      savePreGameLinesForMatch(match, parsed.lineup, parsed.scratches);
+      syncLivePreGameLinesCard(match);
+    }
+
+    function savePreGameLinesFromSchedule(matchId) {
+      const match = (SCHEDULE_UPCOMING_MATCHUPS || []).find(g => g.id === matchId);
+      if (!match) return;
+      const raw = document.getElementById('sched-pregame-lines-textarea')?.value || '';
+      const aps = document.getElementById('sched-pregame-lines-aps')?.value || '';
+      const parsed = parseRawCoachLinesText(raw, aps);
+      if (!parsed.matchedAny) {
+        showToast("⚠️ Use L1/L2/L3/D1/D2/G labels (e.g. 'L1: 3 9 5').");
+        return;
+      }
+      savePreGameLinesForMatch(match, parsed.lineup, parsed.scratches);
+      renderSchedulePage();
+    }
+
     function renderSchedulePage() {
       const listEl = document.getElementById('schedule-page-events-list');
       const headingEl = document.getElementById('schedule-page-list-heading');
@@ -69492,6 +69699,32 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
           </div>
 
           ${last5Html}
+
+          ${isCoach ? (() => {
+            const savedPre = getSavedPreGameLineupForMatch(match);
+            const taText = savedPre ? formatLineupSummaryText(savedPre) : '';
+            const apsTxt = Array.isArray(savedPre?.aps) ? savedPre.aps.map(a => a.num && a.num !== 'AP' ? `#${a.num} ${a.name}` : a.name).join(', ') : '';
+            return `
+              <div class="p-4 rounded-xl bg-amber-50/60 border-2 border-amber-300 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[10px] font-mono font-black uppercase tracking-wider text-amber-800">📋 Pre-Game Lines (For AI Video Analysis)</div>
+                    <div class="text-[11px] text-slate-600">${savedPre ? '✅ Lines attached — AI will use these trios &amp; pairs automatically when the game film uploads.' : 'Paste coach\'s pre-game lines or copy from last game so AI knows the lines.'}</div>
+                  </div>
+                  <button type="button" onclick="attachLastGameLinesToUpcomingMatch('schedule')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[10px] cursor-pointer transition shrink-0">
+                    ✅ Same as Last Game
+                  </button>
+                </div>
+                <textarea id="sched-pregame-lines-textarea" rows="3" placeholder="L1: 3 9 5 | L2: 10 23 11 | L3: 16 18 7&#10;D1: 28 27 | D2: 97 21 | D3: 76 | G: 13" class="w-full rounded-xl bg-white border border-slate-300 px-2.5 py-1.5 text-[11px] font-mono text-slate-900 focus:outline-none focus:border-amber-400">${escapeHtml(taText)}</textarea>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <input type="text" id="sched-pregame-lines-aps" value="${escapeHtml(apsTxt)}" placeholder="APs (optional, e.g. #15 Smith)" class="flex-1 min-w-[160px] rounded-lg bg-white border border-slate-300 px-2.5 py-1 text-xs text-slate-900 focus:outline-none focus:border-amber-400" />
+                  <button type="button" onclick="savePreGameLinesFromSchedule('${escapeHtml(match.id)}')" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase cursor-pointer transition shadow-2xs">
+                    💾 Attach Lines to Game
+                  </button>
+                </div>
+              </div>
+            `;
+          })() : ''}
         </div>
 
         ${prevHtml}
