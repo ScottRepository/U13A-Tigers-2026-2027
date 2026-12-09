@@ -1751,10 +1751,21 @@ def fetch_firestore_lineups() -> Dict[str, Dict[str, Any]]:
             fields = {k: _decode_firestore_val(v) for k, v in doc.get("fields", {}).items()}
             doc_id = str(fields.get("game_id") or doc.get("name", "").split("/")[-1])
             if doc_id and fields.get("lineup"):
+                fields["_doc_name"] = doc.get("name", "").split("/")[-1]
                 out[doc_id] = fields
     except Exception as e:
         logger.info(f"ℹ️ Firestore lineups fetch skipped/empty: {e}")
     return out
+
+def clear_firestore_rescan_flag(doc_id: str) -> None:
+    if not doc_id:
+        return
+    try:
+        url = f"https://firestore.googleapis.com/v1/projects/aurora-tigers-u13a/databases/(default)/documents/lineups/{doc_id}?updateMask.fieldPaths=rescan_requested"
+        requests.patch(url, json={"fields": {"rescan_requested": {"booleanValue": False}}}, timeout=10)
+        logger.info(f"🧹 Cleared rescan_requested flag in Firestore for {doc_id}.")
+    except Exception as e:
+        logger.warning(f"Firestore rescan flag clear notice for {doc_id}: {e}")
 
 def get_youtube_oauth_access_token() -> Optional[str]:
     cid = (os.environ.get("YOUTUBE_CLIENT_ID") or "").strip()
@@ -1838,6 +1849,23 @@ def run_sync():
         for x in (os.environ.get("FORCE_REANALYZE_IDS") or "").split(",")
         if x.strip()
     }
+    run_sync._cloud_lineups = fetch_firestore_lineups()
+    now_utc = datetime.utcnow()
+    for doc_key, doc_fields in run_sync._cloud_lineups.items():
+        if doc_fields.get("rescan_requested") is True:
+            rescan_after_str = str(doc_fields.get("rescan_after") or "").replace("Z", "+00:00")
+            ready = True
+            if rescan_after_str:
+                try:
+                    dt_after = datetime.fromisoformat(rescan_after_str).replace(tzinfo=None)
+                    ready = (now_utc >= dt_after)
+                except Exception:
+                    ready = True
+            if ready:
+                yt_target = str(doc_fields.get("youtube_video_id") or doc_key).replace("game_", "").strip()
+                if yt_target:
+                    force_ids.add(yt_target)
+                    logger.info(f"🔄 Auto-rescan queued from saved Firestore lineup (5-min debounce elapsed): {yt_target}")
     videos_to_process: List[Dict[str, Any]] = []
     seen_ids = set()
 
@@ -1912,6 +1940,7 @@ def run_sync():
                 "forward_lines": {k: lu[k] for k in ("f1", "f2", "f3") if k in lu},
                 "defense_pairs": {k: lu[k] for k in ("d1", "d2", "d3") if k in lu},
                 "goalie": lu.get("goalie", ""),
+                "aps": lu.get("aps", []),
             }
             att = cloud_doc.get("attendance") or {}
             if isinstance(att.get("scratches"), list) and att["scratches"]:
@@ -1979,6 +2008,8 @@ def run_sync():
             engine_gen = "Gemini 4" if "gemini-4" in model_used else "Gemini 3"
             ai_engine_used = f"Google {engine_gen} ({model_used} - Two-Pass Stop-Time Verified)"
             logger.info(f"🎯 Successfully parsed {len(shifts_list)} shifts via {model_used} for {vid_id} ({real_title})!")
+            if cloud_doc and cloud_doc.get("rescan_requested"):
+                clear_firestore_rescan_flag(cloud_doc.get("_doc_name") or game_id_key)
         else:
             existing_g = existing_games_by_vid.get(vid_id)
             if existing_g and is_gemini_analyzed(existing_g) and not GOOGLE_API_KEY:

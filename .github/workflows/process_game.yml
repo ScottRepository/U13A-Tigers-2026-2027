@@ -2,7 +2,7 @@ name: Auto-Sync YouTube Games & GameSheet
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
     inputs:
       force_reanalyze_ids:

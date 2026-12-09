@@ -49896,21 +49896,26 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
           attendance: attendanceData
         }));
 
-        // Sync to Cloud Firestore under 'lineups' collection for cross-device persistence
+        // Sync to Cloud Firestore under 'lineups' collection for cross-device persistence + 5-min debounced AI re-scan
         if (db) {
+          const ytVidId = currentGame.youtube_video_id || String(currentGame.id || '').replace(/^game_/, '');
+          const rescanAfterIso = new Date(Date.now() + 5 * 60 * 1000).toISOString();
           db.collection("lineups").doc(currentGame.id).set({
             game_id: currentGame.id,
+            youtube_video_id: ytVidId,
             game_title: currentGame.title || 'Game',
             lineup: customLineup,
             attendance: attendanceData,
+            rescan_requested: true,
+            rescan_after: rescanAfterIso,
             updated_at: firebase.firestore.FieldValue.serverTimestamp()
           }).catch(err => console.log("Lineup cloud sync notice:", err));
         }
 
         const scratchCount = scratches.length;
         const msg = scratchCount > 0 
-          ? `🎯 Lineup locked! ${scratchCount} scratch${scratchCount > 1 ? 'es' : ''} excluded from shift stats.` 
-          : `🎯 All 17 players confirmed dressed! AI shift stats calibrated.`;
+          ? `🎯 Lineup locked (${scratchCount} scratch${scratchCount > 1 ? 'es' : ''})! AI will auto re-scan ~5 min after your last edit.` 
+          : `🎯 Lineup locked! AI will auto re-scan this game ~5 min after your last edit.`;
         showToast(msg);
 
         renderAIStatusAndAudit();
