@@ -1815,7 +1815,7 @@ def set_youtube_video_privacy(vid_id: str, access_token: str, privacy_status: st
                 "Authorization": f"Bearer {access_token}",
                 "Content-Type": "application/json",
             },
-            json={"id": vid_id, "status": {"privacyStatus": privacy_status}},
+            json={"id": vid_id, "status": {"privacyStatus": privacy_status, "embeddable": True}},
             timeout=15,
         )
         if resp.status_code == 200:
