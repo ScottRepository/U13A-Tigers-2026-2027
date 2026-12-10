@@ -5719,6 +5719,23 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
           <!-- PRO VIDEO CONTROL CONSOLE (Streamlined Dark Media Bar) -->
           <div class="bg-slate-900 text-slate-100 rounded-xl p-2 md:p-2.5 shadow-md border border-slate-800 space-y-2">
             
+            <!-- CLIP PLAYBACK PROGRESS BAR & COUNTDOWN -->
+            <div id="clip-progress-wrap" class="hidden w-full px-2.5 py-1.5 rounded-lg bg-slate-950/90 border border-amber-400/35 space-y-1">
+              <div class="flex items-center justify-between gap-2 text-[10px]">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+                  <span id="clip-progress-label" class="font-bold text-amber-300 truncate">Playing Clip</span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span id="clip-progress-time" class="font-mono font-bold text-slate-200">0:00 / 0:30 • 30s left</span>
+                  <button type="button" onclick="stopActiveClipPlayback()" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white font-bold text-[9px] cursor-pointer transition">⏹️ Stop</button>
+                </div>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                <div id="clip-progress-bar" class="h-full bg-gradient-to-r from-amber-400 to-tigersGoldBright transition-all duration-200" style="width: 0%;"></div>
+              </div>
+            </div>
+
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
             <!-- QUICK-ACCESS BROADCAST STREAM DELAY BUFFER & SYNC LOCK (Coach/Admin Toggleable) -->
             <div id="player-stream-sync-bar" class="hidden w-full flex flex-wrap items-center justify-between gap-2 p-1.5 px-2.5 bg-slate-950/90 rounded-lg border border-slate-800 text-[11px]">
@@ -6995,17 +7012,18 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
             <div id="coach-homework-tracker-card" class="p-3 rounded-2xl bg-slate-900 text-white border border-amber-400/50 shadow-sm space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                  <span class="text-sm">📬</span>
+                  <span class="text-sm">📊</span>
                   <div>
-                    <div class="font-display font-black text-xs uppercase tracking-wider text-tigersGold">Homework Watched &amp; Player Questions</div>
-                    <div id="coach-hw-summary-sub" class="text-[10px] text-slate-300">See who watched their clips and reply to follow-up questions</div>
+                    <div class="font-display font-black text-xs uppercase tracking-wider text-tigersGold">Homework &amp; Messages Dashboard</div>
+                    <div id="coach-hw-summary-sub" class="text-[10px] text-slate-300">At-a-glance view of who watched clips, who hasn't, and player messages</div>
                   </div>
                 </div>
                 <div class="flex items-center gap-1.5">
                   <span id="coach-hw-stats-pill" class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono font-black text-[10px]">0 Assigned</span>
                 </div>
               </div>
-              <div id="coach-homework-questions-feed" class="space-y-2 max-h-60 overflow-y-auto custom-scroll"></div>
+              <div id="coach-homework-dashboard-summary" class="space-y-2"></div>
+              <div id="coach-homework-questions-feed" class="space-y-2 max-h-72 overflow-y-auto custom-scroll"></div>
             </div>
 
             <!-- 1. CURATED AI SHORTLIST (FIRST SO COACH FINDS BEST TEACHING CLIPS IMMEDIATELY!) -->
@@ -45409,31 +45427,129 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       }
     }
 
-    function submitHomeworkQuestionOrReply(clipId, role, targetJerseyNum) {
+    function submitHomeworkQuestionOrReply(clipId, role, targetJerseyNum, voiceMeta) {
       const inputId = role === 'coach' ? `coach-hw-reply-${clipId}` : `kid-hw-q-${clipId}`;
       const inputEl = document.getElementById(inputId);
-      const text = inputEl?.value?.trim() || '';
+      const rawText = inputEl?.value?.trim() || '';
+      const text = rawText || (voiceMeta?.audioNoteId ? '🎤 Voice Note' : '');
       if (!text) {
-        showToast("⚠️ Type a question or reply first.");
+        showToast("⚠️ Type a question or record a voice note first.");
         return;
       }
       const pNum = String(targetJerseyNum || currentJersey || '23');
       const pName = ROSTER_POSITIONS[pNum]?.name || `Player #${pNum}`;
       const store = getHomeworkFeedbackStore();
       if (!Array.isArray(store.threads[clipId])) store.threads[clipId] = [];
-      store.threads[clipId].push({
+      const msgObj = {
         id: 'msg_' + Date.now(),
         playerNum: pNum,
         playerName: pName,
         role: role === 'coach' ? 'coach' : 'player',
         text: text,
         at: new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
-      });
+      };
+      if (voiceMeta?.audioNoteId) {
+        msgObj.audioNoteId = voiceMeta.audioNoteId;
+        msgObj.audioDurationSec = voiceMeta.audioDurationSec || 1;
+      }
+      store.threads[clipId].push(msgObj);
       if (inputEl) inputEl.value = '';
       saveHomeworkFeedbackStore(store);
       renderPlayerAssignedPlays(currentJersey, ROSTER_POSITIONS[currentJersey]);
       if (currentMode === 'film_tray') renderFilmTrayView();
-      showToast(role === 'coach' ? "👨‍🏫 Reply sent to player!" : "💬 Question sent to Coach!");
+      showToast(voiceMeta?.audioNoteId
+        ? (role === 'coach' ? "👨‍🏫 Voice reply sent to player!" : "🎤 Voice note sent to Coach!")
+        : (role === 'coach' ? "👨‍🏫 Reply sent to player!" : "💬 Question sent to Coach!"));
+    }
+
+    let hwActiveRecorder = null;
+    let hwActiveRecordKey = null;
+    let hwRecordTimer = null;
+
+    async function toggleHomeworkVoiceNote(clipId, role, targetJerseyNum) {
+      const btnId = role === 'coach' ? `coach-hw-mic-${clipId}` : `kid-hw-mic-${clipId}`;
+      const btnEl = document.getElementById(btnId);
+      const key = `${role}_${clipId}`;
+
+      if (hwActiveRecorder && hwActiveRecorder.state === 'recording') {
+        hwActiveRecorder.stop();
+        return;
+      }
+
+      try {
+        if (typeof ytPlayer !== 'undefined' && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+          ytPlayer.pauseVideo();
+        }
+      } catch (e) {}
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert("Microphone recording is not supported in this browser.");
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const chunks = [];
+        const startMs = Date.now();
+        const opts = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+          ? { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 24000 }
+          : {};
+        hwActiveRecorder = new MediaRecorder(stream, opts);
+        hwActiveRecordKey = key;
+
+        hwActiveRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        hwActiveRecorder.onstop = () => {
+          if (hwRecordTimer) { clearInterval(hwRecordTimer); hwRecordTimer = null; }
+          const durSec = Math.max(1, Math.round((Date.now() - startMs) / 1000));
+          const blob = new Blob(chunks, { type: 'audio/webm' });
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const dataUrl = reader.result;
+            const audioNoteId = "hw_audio_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+            try {
+              localStorage.setItem(`coach_audio_note_${audioNoteId}`, JSON.stringify({
+                audioDataUrl: dataUrl,
+                durationSec: durSec
+              }));
+            } catch (e) {}
+            if (db) {
+              db.collection("coach_audio_notes").doc(audioNoteId).set({
+                id: audioNoteId,
+                clip_id: clipId,
+                role: role,
+                player_num: String(targetJerseyNum || currentJersey || ''),
+                audioDataUrl: dataUrl,
+                durationSec: durSec,
+                created_at: firebase.firestore.FieldValue.serverTimestamp()
+              }).catch(() => {});
+            }
+            submitHomeworkQuestionOrReply(clipId, role, targetJerseyNum, { audioNoteId, audioDurationSec: durSec });
+          };
+          reader.readAsDataURL(blob);
+          stream.getTracks().forEach(t => t.stop());
+          hwActiveRecorder = null;
+          hwActiveRecordKey = null;
+        };
+
+        hwActiveRecorder.start(250);
+        if (btnEl) {
+          btnEl.className = "px-2.5 py-1 rounded-lg bg-rose-600 text-white font-black text-[10px] animate-pulse cursor-pointer shrink-0";
+          btnEl.innerHTML = "🛑 Stop (0s)";
+        }
+        let sec = 0;
+        hwRecordTimer = setInterval(() => {
+          sec++;
+          const liveBtn = document.getElementById(btnId);
+          if (liveBtn) liveBtn.innerHTML = `🛑 Stop (${sec}s)`;
+          if (sec >= 60 && hwActiveRecorder?.state === 'recording') hwActiveRecorder.stop();
+        }, 1000);
+        showToast("🎤 Recording voice note... Tap Stop when finished.");
+      } catch (err) {
+        alert("Could not access microphone. Please allow microphone permission in your browser.");
+      }
     }
 
     function updateHomeworkHeaderBadges() {
@@ -45889,10 +46005,14 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         const noteText = c.coach_notes ? escapeHtml(c.coach_notes) : "Watch this sequence closely to observe on-ice positioning and stick awareness.";
         const hasAudio = Boolean(c.audio_note_id || (c.shift_id && typeof getCoachVoiceNote === 'function' && getCoachVoiceNote(c.shift_id)));
 
-        const threadHtml = thread.map(m => m.role === 'coach'
-          ? `<div class="p-2 rounded-lg bg-slate-900 text-white text-[11px]"><strong class="text-tigersGold text-[10px]">👨‍🏫 Coach Reply:</strong> ${escapeHtml(m.text)} <span class="text-[9px] text-slate-400 ml-1">${escapeHtml(m.at || '')}</span></div>`
-          : `<div class="p-2 rounded-lg bg-sky-50 border border-sky-200 text-slate-800 text-[11px]"><strong class="text-sky-900 text-[10px]">💬 #${escapeHtml(m.playerNum)} ${escapeHtml((m.playerName || '').split(' ')[0])}:</strong> ${escapeHtml(m.text)} <span class="text-[9px] text-slate-400 ml-1">${escapeHtml(m.at || '')}</span></div>`
-        ).join('');
+        const threadHtml = thread.map(m => {
+          const audioBtn = m.audioNoteId
+            ? `<button type="button" onclick="playClipAudioNote('${m.audioNoteId}', null, event)" class="ml-1.5 px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-500 text-white font-bold text-[10px] cursor-pointer inline-flex items-center gap-1"><span>🔊</span><span>Play Voice${m.audioDurationSec ? ' (' + m.audioDurationSec + 's)' : ''}</span></button>`
+            : '';
+          return m.role === 'coach'
+            ? `<div class="p-2 rounded-lg bg-slate-900 text-white text-[11px] flex items-center flex-wrap gap-1"><strong class="text-tigersGold text-[10px]">👨‍🏫 Coach Reply:</strong> <span>${escapeHtml(m.text)}</span> ${audioBtn} <span class="text-[9px] text-slate-400 ml-auto">${escapeHtml(m.at || '')}</span></div>`
+            : `<div class="p-2 rounded-lg bg-sky-50 border border-sky-200 text-slate-800 text-[11px] flex items-center flex-wrap gap-1"><strong class="text-sky-900 text-[10px]">💬 #${escapeHtml(m.playerNum)} ${escapeHtml((m.playerName || '').split(' ')[0])}:</strong> <span>${escapeHtml(m.text)}</span> ${audioBtn} <span class="text-[9px] text-slate-400 ml-auto">${escapeHtml(m.at || '')}</span></div>`;
+        }).join('');
 
         return `
           <div class="p-3 rounded-xl border transition space-y-2 ${isStudied ? 'bg-emerald-50/40 border-emerald-300/80' : 'bg-white border-amber-300 hover:border-amber-500 shadow-xs'}">
@@ -45947,7 +46067,10 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
             <div class="pt-2 border-t border-slate-200/80 space-y-1.5">
               ${threadHtml}
               <div class="flex items-center gap-1.5">
-                <input type="text" id="kid-hw-q-${c.id}" onkeydown="if(event.key==='Enter') submitHomeworkQuestionOrReply('${c.id}', 'player', '${numStr}')" placeholder="💬 Ask Coach a follow-up question about this clip..." class="flex-1 bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1 text-[11px] text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500" />
+                <input type="text" id="kid-hw-q-${c.id}" onkeydown="if(event.key==='Enter') submitHomeworkQuestionOrReply('${c.id}', 'player', '${numStr}')" placeholder="💬 Ask Coach a follow-up question..." class="flex-1 bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1 text-[11px] text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500" />
+                <button type="button" id="kid-hw-mic-${c.id}" onclick="toggleHomeworkVoiceNote('${c.id}', 'player', '${numStr}')" title="Record a voice note to Coach" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 font-bold text-[10px] cursor-pointer transition shrink-0">
+                  🎤 Voice
+                </button>
                 <button type="button" onclick="submitHomeworkQuestionOrReply('${c.id}', 'player', '${numStr}')" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-[10px] cursor-pointer transition shrink-0">
                   Ask Coach
                 </button>
@@ -46229,6 +46352,23 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       playShiftClip(startSec, endSec, desc, shiftId);
     }
 
+    function stopActiveClipPlayback() {
+      if (shiftStopTimer) {
+        clearInterval(shiftStopTimer);
+        shiftStopTimer = null;
+      }
+      activePlayingShiftId = null;
+      const overlayPill = document.getElementById('active-shift-pill');
+      if (overlayPill) overlayPill.classList.add('hidden');
+      const progressWrap = document.getElementById('clip-progress-wrap');
+      if (progressWrap) progressWrap.classList.add('hidden');
+      try {
+        if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') ytPlayer.pauseVideo();
+      } catch (e) {}
+      const ppBtn = document.getElementById('play-pause-btn');
+      if (ppBtn) ppBtn.innerText = "▶️";
+    }
+
     function jumpToPeriod(periodNumber) {
       if (!ytPlayer || typeof ytPlayer.seekTo !== 'function') return;
       if (shiftStopTimer) {
@@ -46238,6 +46378,8 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       activePlayingShiftId = null;
       const overlayPill = document.getElementById('active-shift-pill');
       if (overlayPill) overlayPill.classList.add('hidden');
+      const progressWrap = document.getElementById('clip-progress-wrap');
+      if (progressWrap) progressWrap.classList.add('hidden');
 
       const pTimes = currentGame?.periods || { 1: 0, 2: 900, 3: 1800 };
       const jumpSec = Number(pTimes[periodNumber] ?? pTimes[String(periodNumber)] ?? 0);
@@ -46407,6 +46549,22 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       const ppBtn = document.getElementById('play-pause-btn');
       if (ppBtn) ppBtn.innerText = "⏸️";
 
+      const progressWrap = document.getElementById('clip-progress-wrap');
+      const progressLabel = document.getElementById('clip-progress-label');
+      const progressTime = document.getElementById('clip-progress-time');
+      const progressBar = document.getElementById('clip-progress-bar');
+      const clipTotalDur = Math.max(1, effectiveEnd - effectiveStart);
+      const fmtClipSec = (s) => {
+        const whole = Math.max(0, Math.floor(s));
+        return Math.floor(whole / 60) + ":" + (whole % 60).toString().padStart(2, '0');
+      };
+      if (progressWrap) {
+        progressWrap.classList.remove('hidden');
+        if (progressLabel) progressLabel.innerText = `${shiftId ? 'Shift #' + shiftId + ' • ' : ''}${label}`;
+        if (progressTime) progressTime.innerText = `0:00 / ${fmtClipSec(clipTotalDur)} • ${Math.ceil(clipTotalDur)}s left`;
+        if (progressBar) progressBar.style.width = '0%';
+      }
+
       showToast(`▶️ Playing Shift (${timeRangeStr})`);
 
       const seekInitiatedAt = performance.now();
@@ -46417,29 +46575,42 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
 
         const cur = Number(ytPlayer.getCurrentTime() || 0);
         const elapsedMs = performance.now() - seekInitiatedAt;
+        const pState = (typeof ytPlayer.getPlayerState === 'function') ? ytPlayer.getPlayerState() : 1;
 
+        // Wait until the player actually enters the clip window (up to 10s for cross-game video loads)
         if (!seekConfirmed) {
-          if (cur >= effectiveStart - 2 && cur < effectiveEnd - 0.25) {
+          if (cur >= effectiveStart - 3 && cur < effectiveEnd - 0.15) {
             seekConfirmed = true;
-          } else if (elapsedMs > 1200) {
+          } else if (elapsedMs > 10000 && pState === 1 && cur >= effectiveStart - 3) {
             seekConfirmed = true;
           } else {
             return;
           }
         }
 
-        if (cur >= effectiveEnd && cur <= effectiveEnd + 30) {
+        const clipElapsed = Math.max(0, Math.min(clipTotalDur, cur - effectiveStart));
+        const pct = Math.min(100, Math.max(0, Math.round((clipElapsed / clipTotalDur) * 100)));
+        const rem = Math.max(0, Math.ceil(effectiveEnd - cur));
+        if (progressTime) progressTime.innerText = `${fmtClipSec(clipElapsed)} / ${fmtClipSec(clipTotalDur)} • ${rem}s left`;
+        if (progressBar) progressBar.style.width = `${pct}%`;
+
+        if (cur >= effectiveEnd - 0.15) {
           if (isReelMode) {
             clearInterval(shiftStopTimer);
             shiftStopTimer = null;
             nextReelShift();
             return;
           }
+          if (progressBar) progressBar.style.width = '100%';
+          if (progressTime) progressTime.innerText = `${fmtClipSec(clipTotalDur)} / ${fmtClipSec(clipTotalDur)} • Done`;
           ytPlayer.pauseVideo();
           if (ppBtn) ppBtn.innerText = "▶️";
           if (overlayPill) overlayPill.classList.add('hidden');
           clearInterval(shiftStopTimer);
           shiftStopTimer = null;
+          setTimeout(() => {
+            if (!shiftStopTimer && progressWrap) progressWrap.classList.add('hidden');
+          }, 2500);
           showToast(`⏹️ Whistle / End of Shift (${Math.floor(end / 60)}:${Math.floor(end % 60).toString().padStart(2, '0')})`);
         }
       }, 250);
@@ -46545,7 +46716,19 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       return [...DEFAULT_TRAY_FOLDERS, ...custom];
     }
 
+    function ensureTestHomeworkClearedOnce() {
+      try {
+        if (!localStorage.getItem('tigers_cleared_test_hw_20261209')) {
+          localStorage.removeItem('tigers_coaching_tray_v2');
+          localStorage.removeItem('tigers_homework_feedback_v1');
+          localStorage.removeItem('studied_plays');
+          localStorage.setItem('tigers_cleared_test_hw_20261209', '1');
+        }
+      } catch (e) {}
+    }
+
     function getCoachingTrayClips() {
+      ensureTestHomeworkClearedOnce();
       try {
         const raw = safeGet("tigers_coaching_tray_v2");
         return raw ? JSON.parse(raw) : [];
@@ -46568,6 +46751,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
 
     // Real-Time Cloud Firestore Sync Engine
     function syncCloudData() {
+      ensureTestHomeworkClearedOnce();
       if (!db) return;
 
       // 1. Shared Coaching Tray Listener
@@ -46575,12 +46759,11 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         db.collection("tray").doc("shared_coaching_tray").onSnapshot((doc) => {
           if (doc && doc.exists && Array.isArray(doc.data().clips)) {
             const cloudClips = doc.data().clips;
-            if (cloudClips.length > 0) {
-              safeSet("tigers_coaching_tray_v2", JSON.stringify(cloudClips));
-              updateTrayBadges();
-              if (currentMode === 'film_tray') renderFilmTrayView();
-              if (currentMode === 'player_analytics') renderPlayerAnalyticsDossier(currentJersey);
-            }
+            safeSet("tigers_coaching_tray_v2", JSON.stringify(cloudClips));
+            updateTrayBadges();
+            updateHomeworkHeaderBadges();
+            if (currentMode === 'film_tray') renderFilmTrayView();
+            if (currentMode === 'player_analytics') renderPlayerAnalyticsDossier(currentJersey);
           }
         }, (err) => console.log("Tray sync notice:", err));
       } catch(e) {}
@@ -47924,6 +48107,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
     }
 
     function renderCoachHomeworkTracker(scopedClips) {
+      const dashEl = document.getElementById('coach-homework-dashboard-summary');
       const feedEl = document.getElementById('coach-homework-questions-feed');
       const pillEl = document.getElementById('coach-hw-stats-pill');
       const subEl = document.getElementById('coach-hw-summary-sub');
@@ -47934,27 +48118,120 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
 
       let totalAssignSlots = 0;
       let totalWatchedSlots = 0;
-      const questionCards = [];
+      let totalPlayerMsgs = 0;
+      const playerMap = {}; // jersey -> { num, name, assigned: 0, watched: 0, msgs: [] }
 
       assignedClips.forEach(c => {
         const players = clipAssignedPlayersList(c);
-        players.forEach(num => {
-          totalAssignSlots++;
-          if (isClipWatchedByPlayer(c.id, num)) totalWatchedSlots++;
-        });
         const thread = Array.isArray(hwStore.threads?.[c.id]) ? hwStore.threads[c.id] : [];
-        if (thread.length > 0) {
-          questionCards.push({ clip: c, thread });
-        }
+        players.forEach(num => {
+          const pKey = String(num);
+          if (!playerMap[pKey]) {
+            playerMap[pKey] = {
+              num: pKey,
+              name: ROSTER_POSITIONS[pKey]?.name || `Player #${pKey}`,
+              assigned: 0,
+              watched: 0,
+              msgs: []
+            };
+          }
+          playerMap[pKey].assigned++;
+          totalAssignSlots++;
+          if (isClipWatchedByPlayer(c.id, pKey)) {
+            playerMap[pKey].watched++;
+            totalWatchedSlots++;
+          }
+        });
+
+        thread.forEach(m => {
+          if (m.role !== 'coach') {
+            totalPlayerMsgs++;
+            const pKey = String(m.playerNum || '');
+            if (pKey && !playerMap[pKey]) {
+              playerMap[pKey] = {
+                num: pKey,
+                name: m.playerName || ROSTER_POSITIONS[pKey]?.name || `Player #${pKey}`,
+                assigned: 0,
+                watched: 0,
+                msgs: []
+              };
+            }
+            if (pKey) playerMap[pKey].msgs.push({ clip: c, msg: m });
+          }
+        });
       });
+
+      const playerList = Object.values(playerMap).sort((a, b) => Number(a.num) - Number(b.num));
+      const watchedPlayers = playerList.filter(p => p.assigned > 0 && p.watched === p.assigned);
+      const notWatchedPlayers = playerList.filter(p => p.assigned > 0 && p.watched < p.assigned);
+      const pendingSlots = Math.max(0, totalAssignSlots - totalWatchedSlots);
 
       if (pillEl) {
         pillEl.innerText = totalAssignSlots > 0 ? `✅ ${totalWatchedSlots}/${totalAssignSlots} Watched` : '0 Assigned';
       }
       if (subEl) {
-        subEl.innerText = questionCards.length > 0
-          ? `💬 ${questionCards.length} clip thread${questionCards.length > 1 ? 's' : ''} with player questions`
-          : (totalAssignSlots > 0 ? 'Players are notified — status updates live as they watch' : 'Click 📌 Assign on any AI clip below to send homework');
+        subEl.innerText = totalPlayerMsgs > 0
+          ? `💬 ${totalPlayerMsgs} player message${totalPlayerMsgs > 1 ? 's' : ''} • ${notWatchedPlayers.length} player${notWatchedPlayers.length !== 1 ? 's' : ''} still to watch`
+          : (totalAssignSlots > 0 ? `${watchedPlayers.length} finished • ${notWatchedPlayers.length} still to watch` : 'Click 📌 Assign on any AI clip below to send homework');
+      }
+
+      if (dashEl) {
+        if (assignedClips.length === 0) {
+          dashEl.innerHTML = '';
+        } else {
+          const watchedPills = watchedPlayers.length > 0
+            ? watchedPlayers.map(p => `<button type="button" onclick="selectPlayer('${p.num}')" class="px-2 py-0.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-500/40 font-mono text-[10px] font-bold cursor-pointer">✓ #${escapeHtml(p.num)} ${escapeHtml(p.name.split(' ')[0])} (${p.watched}/${p.assigned})</button>`).join('')
+            : `<span class="text-[10px] text-slate-400 italic">None yet</span>`;
+
+          const notWatchedPills = notWatchedPlayers.length > 0
+            ? notWatchedPlayers.map(p => `<button type="button" onclick="selectPlayer('${p.num}')" class="px-2 py-0.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/40 font-mono text-[10px] font-bold cursor-pointer">⏳ #${escapeHtml(p.num)} ${escapeHtml(p.name.split(' ')[0])} (${p.watched}/${p.assigned})</button>`).join('')
+            : `<span class="text-[10px] text-emerald-300 font-bold">🎉 Everyone watched!</span>`;
+
+          const msgSenders = playerList.filter(p => p.msgs.length > 0);
+          const msgSummaryHtml = msgSenders.length > 0
+            ? msgSenders.map(p => {
+                const latest = p.msgs[p.msgs.length - 1];
+                const audioBtn = latest.msg.audioNoteId
+                  ? `<button type="button" onclick="playClipAudioNote('${latest.msg.audioNoteId}', null, event)" class="px-1.5 py-0.5 rounded bg-rose-600 hover:bg-rose-500 text-white font-bold text-[9px] cursor-pointer">🔊 Play (${latest.msg.audioDurationSec || '?'}s)</button>`
+                  : '';
+                return `<div class="flex items-center justify-between gap-2 px-2 py-1 rounded-lg bg-sky-950/60 border border-sky-500/30 text-[10px]">
+                  <div class="truncate"><strong class="text-sky-300">#${escapeHtml(p.num)} ${escapeHtml(p.name.split(' ')[0])}</strong> <span class="text-slate-300">(${escapeHtml(latest.clip.title || 'Clip')}):</span> <span class="text-white">${escapeHtml(latest.msg.text)}</span></div>
+                  <div class="flex items-center gap-1 shrink-0">${audioBtn}<span class="text-[9px] text-slate-400">${escapeHtml(latest.msg.at || '')}</span></div>
+                </div>`;
+              }).join('')
+            : `<div class="text-[10px] text-slate-400 italic">No player messages or voice notes yet.</div>`;
+
+          dashEl.innerHTML = `
+            <div class="grid grid-cols-3 gap-2">
+              <div class="p-2 rounded-xl bg-emerald-950/60 border border-emerald-500/35 text-center">
+                <div class="text-base font-mono font-black text-emerald-300">${totalWatchedSlots}/${totalAssignSlots}</div>
+                <div class="text-[9px] uppercase tracking-wider font-bold text-emerald-200/80">Clips Watched</div>
+              </div>
+              <div class="p-2 rounded-xl bg-amber-950/50 border border-amber-500/35 text-center">
+                <div class="text-base font-mono font-black text-amber-300">${pendingSlots}</div>
+                <div class="text-[9px] uppercase tracking-wider font-bold text-amber-200/80">Not Watched</div>
+              </div>
+              <div class="p-2 rounded-xl ${totalPlayerMsgs > 0 ? 'bg-sky-950/70 border-sky-400/60' : 'bg-slate-800/70 border-slate-700'} border text-center">
+                <div class="text-base font-mono font-black ${totalPlayerMsgs > 0 ? 'text-sky-300' : 'text-slate-300'}">${totalPlayerMsgs}</div>
+                <div class="text-[9px] uppercase tracking-wider font-bold ${totalPlayerMsgs > 0 ? 'text-sky-200' : 'text-slate-400'}">Player Messages</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px]">
+              <div class="p-2 rounded-xl bg-slate-800/70 border border-slate-700 space-y-1">
+                <div class="font-bold uppercase tracking-wider text-emerald-300 text-[9px]">✅ Watched (${watchedPlayers.length})</div>
+                <div class="flex flex-wrap gap-1">${watchedPills}</div>
+              </div>
+              <div class="p-2 rounded-xl bg-slate-800/70 border border-slate-700 space-y-1">
+                <div class="font-bold uppercase tracking-wider text-amber-300 text-[9px]">⏳ Not Watched Yet (${notWatchedPlayers.length})</div>
+                <div class="flex flex-wrap gap-1">${notWatchedPills}</div>
+              </div>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-800/70 border border-slate-700 space-y-1">
+              <div class="font-bold uppercase tracking-wider text-sky-300 text-[9px]">💬 Player Messages &amp; Voice Notes (${totalPlayerMsgs})</div>
+              <div class="space-y-1">${msgSummaryHtml}</div>
+            </div>
+          `;
+        }
       }
 
       if (assignedClips.length === 0) {
@@ -47969,10 +48246,15 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
           return `<span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-bold ${watched ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-slate-800 text-amber-300 border border-slate-700'}">${watched ? '✓' : '⏳'} #${num} ${escapeHtml(firstName)}</span>`;
         }).join(' ');
         const thread = Array.isArray(hwStore.threads?.[c.id]) ? hwStore.threads[c.id] : [];
-        const threadHtml = thread.map(m => m.role === 'coach'
-          ? `<div class="text-[11px] text-emerald-300 pl-2 border-l-2 border-emerald-400"><strong>Coach:</strong> ${escapeHtml(m.text)}</div>`
-          : `<div class="text-[11px] text-sky-200 pl-2 border-l-2 border-sky-400"><strong>💬 #${escapeHtml(m.playerNum)} ${escapeHtml((m.playerName || '').split(' ')[0])}:</strong> ${escapeHtml(m.text)}</div>`
-        ).join('');
+        const threadHtml = thread.map(m => {
+          const audioBtn = m.audioNoteId
+            ? `<button type="button" onclick="playClipAudioNote('${m.audioNoteId}', null, event)" class="ml-1.5 px-1.5 py-0.5 rounded bg-rose-600 hover:bg-rose-500 text-white font-bold text-[9px] cursor-pointer inline-flex items-center gap-1"><span>🔊</span><span>Play Voice${m.audioDurationSec ? ' (' + m.audioDurationSec + 's)' : ''}</span></button>`
+            : '';
+          return m.role === 'coach'
+            ? `<div class="text-[11px] text-emerald-300 pl-2 border-l-2 border-emerald-400 flex items-center flex-wrap gap-1"><span><strong>Coach:</strong> ${escapeHtml(m.text)}</span> ${audioBtn}</div>`
+            : `<div class="text-[11px] text-sky-200 pl-2 border-l-2 border-sky-400 flex items-center flex-wrap gap-1"><span><strong>💬 #${escapeHtml(m.playerNum)} ${escapeHtml((m.playerName || '').split(' ')[0])}:</strong> ${escapeHtml(m.text)}</span> ${audioBtn}</div>`;
+        }).join('');
+        const lastTargetNum = thread[thread.length - 1]?.playerNum || clipAssignedPlayersList(c)[0] || '';
         return `
           <div class="p-2 rounded-xl bg-slate-800/90 border border-slate-700 space-y-1.5">
             <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -47982,8 +48264,9 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
             ${threadHtml ? `<div class="space-y-1 pt-1">${threadHtml}</div>` : ''}
             ${thread.length > 0 ? `
               <div class="flex items-center gap-1.5 pt-1">
-                <input type="text" id="coach-hw-reply-${c.id}" onkeydown="if(event.key==='Enter') submitHomeworkQuestionOrReply('${c.id}', 'coach', '${thread[thread.length - 1]?.playerNum || ''}')" placeholder="Reply to player question..." class="flex-1 bg-slate-900 border border-slate-600 rounded-lg px-2 py-1 text-[11px] text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
-                <button type="button" onclick="submitHomeworkQuestionOrReply('${c.id}', 'coach', '${thread[thread.length - 1]?.playerNum || ''}')" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[10px] cursor-pointer">Reply</button>
+                <input type="text" id="coach-hw-reply-${c.id}" onkeydown="if(event.key==='Enter') submitHomeworkQuestionOrReply('${c.id}', 'coach', '${lastTargetNum}')" placeholder="Reply to player..." class="flex-1 bg-slate-900 border border-slate-600 rounded-lg px-2 py-1 text-[11px] text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+                <button type="button" id="coach-hw-mic-${c.id}" onclick="toggleHomeworkVoiceNote('${c.id}', 'coach', '${lastTargetNum}')" title="Send voice reply" class="px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-[10px] cursor-pointer shrink-0">🎤</button>
+                <button type="button" onclick="submitHomeworkQuestionOrReply('${c.id}', 'coach', '${lastTargetNum}')" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[10px] cursor-pointer shrink-0">Reply</button>
               </div>
             ` : ''}
           </div>
