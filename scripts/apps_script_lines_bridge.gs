@@ -9,7 +9,8 @@
  */
 
 const CONFIG = {
-  GMAIL_SEARCH_QUERY: 'is:unread (to:+lines OR from:9055055216 OR subject:"Tigers Lines" OR subject:"Game Lines")',
+  // Uses deliveredto: (Gmail's exact +alias operator) and newer_than:3d (without is:unread) so opening an email on your phone never hides it from the script!
+  GMAIL_SEARCH_QUERY: 'newer_than:3d -from:me (deliveredto:scottcarpentier+lines@gmail.com OR to:scottcarpentier+lines@gmail.com OR from:9055055216 OR subject:lines OR subject:lineup)',
   FIREBASE_PROJECT_ID: 'aurora-tigers-u13a',
   PORTAL_WEB_URL: 'https://scottrepository.github.io/U13A-Tigers-2026-2027/',
   GAMES_LIBRARY_RAW_URL: 'https://raw.githubusercontent.com/ScottRepository/U13A-Tigers-2026-2027/main/games_library.json',
@@ -349,76 +350,121 @@ function sendNewHomeworkEmailAlerts() {
 
 function syncTextedLinesToFirestore() {
   const threads = GmailApp.search(CONFIG.GMAIL_SEARCH_QUERY, 0, 10);
+  Logger.log('Lineup search matched ' + threads.length + ' thread(s).');
   if (!threads.length) return;
+
+  const props = PropertiesService.getScriptProperties();
+  let processedIds = {};
+  try {
+    processedIds = JSON.parse(props.getProperty('PROCESSED_LINE_MSG_IDS_V1') || '{}');
+  } catch (e) {
+    processedIds = {};
+  }
+  const myEmail = String(Session.getActiveUser().getEmail() || 'scottcarpentier@gmail.com').toLowerCase();
+  let updatedProcessed = false;
 
   threads.forEach(thread => {
     const messages = thread.getMessages();
-    const latestMsg = messages[messages.length - 1];
-    const body = (latestMsg.getPlainBody() || '').trim();
-    const targetGame = resolveReplyTargetGame(body);
-    if (!targetGame || !targetGame.id) return;
+    for (let mIdx = 0; mIdx < messages.length; mIdx++) {
+      const msg = messages[mIdx];
+      const msgId = msg.getId();
+      if (processedIds[msgId]) continue;
 
-    const baseLineup = getLineupForGameFromFirestore(targetGame.id) || (getLastConfirmedLineupFromFirestore() || {}).lineup || null;
-    let parsed = null;
-    let sourceType = 'sms_text';
+      const fromStr = String(msg.getFrom() || '').toLowerCase();
+      // Skip our own outgoing reminder/confirmation emails unless Scott himself emailed +lines
+      const toStr = String(msg.getTo() || '').toLowerCase();
+      if (fromStr.indexOf(myEmail) !== -1 && toStr.indexOf('+lines') === -1) {
+        processedIds[msgId] = true;
+        updatedProcessed = true;
+        continue;
+      }
 
-    // 1. Check for screenshot / whiteboard photo attachment first
-    const attachments = latestMsg.getAttachments({ includeInlineImages: true, includeAttachments: true }) || [];
-    for (let i = 0; i < attachments.length; i++) {
-      const att = attachments[i];
-      const ct = String(att.getContentType() || '').toLowerCase();
-      if (ct.indexOf('image/') === 0) {
-        const imgParsed = parseLineupImageWithGemini(att);
-        if (imgParsed && imgParsed.matchedAny) {
-          parsed = imgParsed;
-          sourceType = 'mms_screenshot_vision';
-          break;
+      const body = (msg.getPlainBody() || '').trim();
+      const subj = (msg.getSubject() || '').trim();
+      const combinedText = (subj ? (subj + '\n') : '') + body;
+      const targetGame = resolveReplyTargetGame(combinedText);
+      if (!targetGame || !targetGame.id) continue;
+
+      const baseLineup = getLineupForGameFromFirestore(targetGame.id) || (getLastConfirmedLineupFromFirestore() || {}).lineup || null;
+      let parsed = null;
+      let sourceType = 'sms_text';
+
+      // 1. Check for screenshot / whiteboard photo / PDF image attachment first
+      const attachments = msg.getAttachments({ includeInlineImages: true, includeAttachments: true }) || [];
+      for (let i = 0; i < attachments.length; i++) {
+        const att = attachments[i];
+        const ct = String(att.getContentType() || '').toLowerCase();
+        if (ct.indexOf('image/') === 0) {
+          Logger.log('Found image attachment (' + ct + ') in message from ' + fromStr + ' — running Gemini Vision...');
+          const imgParsed = parseLineupImageWithGemini(att);
+          if (imgParsed && imgParsed.matchedAny) {
+            parsed = imgParsed;
+            sourceType = 'mms_screenshot_vision';
+            break;
+          }
         }
       }
-    }
 
-    // 2. If text mentions P2/P3 changes, swaps, or natural language, let Gemini parse starting lineup + period_changes!
-    const mentionsPeriodOrNatural = /\b(p2|p3|2nd|3rd|second|third|period|swap|swapped|move|moved|switch|switched|shortened|bench|actually|instead|good|correct|accurate)\b/i.test(body);
-    if (!parsed && body) {
-      if (mentionsPeriodOrNatural) {
-        parsed = parseCoachNaturalReplyWithGemini(body, baseLineup);
-        if (parsed && parsed.matchedAny) sourceType = 'sms_gemini_nl';
+      // 2. Parse text (including P2/P3 line changes or natural-language replies!)
+      const mentionsPeriodOrNatural = /\b(p2|p3|2nd|3rd|second|third|period|swap|swapped|move|moved|switch|switched|shortened|bench|actually|instead|good|correct|accurate)\b/i.test(body);
+      if (!parsed && body) {
+        if (mentionsPeriodOrNatural) {
+          parsed = parseCoachNaturalReplyWithGemini(body, baseLineup);
+          if (parsed && parsed.matchedAny) sourceType = 'sms_gemini_nl';
+        }
+        if (!parsed || !parsed.matchedAny) {
+          parsed = parseLinesText(body);
+        }
+        if ((!parsed || !parsed.matchedAny) && body.length >= 3) {
+          parsed = parseCoachNaturalReplyWithGemini(body, baseLineup);
+          if (parsed && parsed.matchedAny) sourceType = 'sms_gemini_nl';
+        }
       }
-      if (!parsed || !parsed.matchedAny) {
-        parsed = parseLinesText(body, baseLineup);
-      }
-      if ((!parsed || !parsed.matchedAny) && body.length >= 3) {
-        parsed = parseCoachNaturalReplyWithGemini(body, baseLineup);
-        if (parsed && parsed.matchedAny) sourceType = 'sms_gemini_nl';
-      }
-    }
 
-    if (parsed && parsed.matchedAny) {
-      const triggerRescan = Boolean(targetGame.isUploadedVideo && parsed.changedFromBaseline !== false);
-      writeLineupToFirestore(
-        targetGame.id,
-        targetGame.title,
-        parsed.lineup,
-        parsed.dressed,
-        targetGame.dateIso,
-        sourceType,
-        parsed.periodChanges || '',
-        triggerRescan
-      );
-      thread.markRead();
-      if (CONFIG.COACH_SMS_EMAIL) {
-        const pNote = parsed.periodChanges ? (' | P2/P3: ' + parsed.periodChanges) : '';
+      processedIds[msgId] = true;
+      updatedProcessed = true;
+
+      if (parsed && parsed.matchedAny) {
+        const triggerRescan = Boolean(targetGame.isUploadedVideo && parsed.changedFromBaseline !== false);
+        writeLineupToFirestore(
+          targetGame.id,
+          targetGame.title,
+          parsed.lineup,
+          parsed.dressed,
+          targetGame.dateIso,
+          sourceType,
+          parsed.periodChanges || '',
+          triggerRescan
+        );
+        thread.markRead();
         const brief = formatLineupBrief(parsed.lineup).replace(/\n/g, ' | ');
-        const confirmTxt = ('Saved for ' + (targetGame.shortLabel || targetGame.title) + ': ' + brief + pNote).substring(0, 155);
-        MailApp.sendEmail({
-          to: CONFIG.COACH_SMS_EMAIL,
-          replyTo: CONFIG.REPLY_TO_ALIAS || undefined,
-          subject: 'Tigers Lines',
-          body: confirmTxt
-        });
+        Logger.log('SUCCESS: Saved lines for ' + targetGame.title + ' -> ' + brief);
+        if (CONFIG.COACH_SMS_EMAIL) {
+          const pNote = parsed.periodChanges ? (' | P2/P3: ' + parsed.periodChanges) : '';
+          const confirmTxt = ('Saved for ' + (targetGame.shortLabel || targetGame.title) + ': ' + brief + pNote).substring(0, 155);
+          MailApp.sendEmail({
+            to: CONFIG.COACH_SMS_EMAIL,
+            replyTo: CONFIG.REPLY_TO_ALIAS || undefined,
+            subject: 'Tigers Lines',
+            body: confirmTxt
+          });
+        }
+      } else {
+        Logger.log('Skipped message ' + msgId + ' from ' + fromStr + ' (did not match hockey lineup format).');
       }
     }
   });
+
+  if (updatedProcessed) {
+    // Keep only the most recent 150 message IDs so ScriptProperties stays tiny
+    const keys = Object.keys(processedIds);
+    if (keys.length > 150) {
+      const trimmed = {};
+      keys.slice(keys.length - 150).forEach(k => { trimmed[k] = true; });
+      processedIds = trimmed;
+    }
+    props.setProperty('PROCESSED_LINE_MSG_IDS_V1', JSON.stringify(processedIds));
+  }
 }
 
 function parseCoachNaturalReplyWithGemini(rawText, baseLineup) {
