@@ -46040,9 +46040,12 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         renderPlayerViewCoachDashboard(allClips);
       }
       const hwStore = getHomeworkFeedbackStore();
+      const scopeBaseClips = (isCoach && typeof getScopedCoachHomeworkClips === 'function')
+        ? getScopedCoachHomeworkClips(allClips)
+        : allClips;
       let assigned = isAllPlayers
-        ? allClips.filter(c => clipAssignedPlayersList(c).length > 0)
-        : allClips.filter(c => clipAssignedPlayersList(c).includes(String(numStr)));
+        ? scopeBaseClips.filter(c => clipAssignedPlayersList(c).length > 0)
+        : scopeBaseClips.filter(c => clipAssignedPlayersList(c).includes(String(numStr)));
 
       if (isCoach && typeof coachHwDashFilter !== 'undefined' && coachHwDashFilter !== 'all') {
         if (coachHwDashFilter === 'watched') {
@@ -48364,6 +48367,23 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       return { assignedClips, hwStore, totalAssignSlots, totalWatchedSlots, totalPlayerMsgs, watchedPlayers, notWatchedPlayers, summaryHtml };
     }
 
+    let coachHwScopeMode = 'all'; // 'all' (aggregated across games) | 'this_game' (currentGame only)
+
+    function setCoachHwScopeMode(mode) {
+      coachHwScopeMode = (mode === 'this_game') ? 'this_game' : 'all';
+      renderPlayerAssignedPlays(currentJersey || 'all', ROSTER_POSITIONS[currentJersey]);
+      if (currentMode === 'film_tray') renderFilmTrayView();
+    }
+
+    function getScopedCoachHomeworkClips(allClips) {
+      const clips = allClips || [];
+      if (coachHwScopeMode === 'this_game' && currentGame) {
+        const gId = currentGame.id || currentGame.youtube_video_id || '';
+        if (gId) return clips.filter(c => c.game_id === gId);
+      }
+      return clips;
+    }
+
     function renderPlayerViewCoachDashboard(allClips) {
       const box = document.getElementById('player-view-coach-dashboard');
       if (!box) return;
@@ -48373,32 +48393,56 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         return;
       }
       box.classList.remove('hidden');
-      const d = buildCoachHomeworkDashboardData(allClips);
+      const scopedClips = getScopedCoachHomeworkClips(allClips);
+      const d = buildCoachHomeworkDashboardData(scopedClips);
+      const activeGameName = currentGame ? (currentGame.title || currentGame.opponent || 'Current Game') : 'No Game Selected';
+      const isThisGame = (coachHwScopeMode === 'this_game');
+      const scopeToggleHtml = `
+        <div class="inline-flex items-center rounded-lg bg-slate-800 p-0.5 border border-slate-700 text-[10px] font-bold shrink-0">
+          <button type="button" onclick="setCoachHwScopeMode('this_game')" title="Drill down to only clips from ${escapeHtml(activeGameName)}" class="px-2 py-0.5 rounded-md cursor-pointer transition ${isThisGame ? 'bg-tigersGold text-slate-950 font-black' : 'text-slate-300 hover:text-white'}">🎯 This Game</button>
+          <button type="button" onclick="setCoachHwScopeMode('all')" title="Aggregate homework &amp; messages across all games" class="px-2 py-0.5 rounded-md cursor-pointer transition ${!isThisGame ? 'bg-tigersGold text-slate-950 font-black' : 'text-slate-300 hover:text-white'}">🌐 All Games</button>
+        </div>
+      `;
+      const gameContextBanner = isThisGame
+        ? `<div class="text-[11px] text-amber-300 font-bold truncate">🎬 Analyzing Game: <span class="text-white">${escapeHtml(activeGameName)}</span></div>`
+        : `<div class="text-[11px] text-sky-300 font-bold truncate">🌐 Aggregated Across All Games <span class="text-slate-400 font-normal">• Active: ${escapeHtml(activeGameName)}</span></div>`;
+
       if (d.assignedClips.length === 0) {
         box.innerHTML = `
-          <div class="p-3 bg-slate-900 text-white flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="text-sm">📊</span>
-              <div>
-                <div class="font-display font-black text-xs uppercase tracking-wider text-tigersGold">Coach Homework &amp; Messages Dashboard</div>
-                <div class="text-[11px] text-slate-300">No homework clips assigned yet. Click + Assign Play below or Assign on any clip.</div>
+          <div class="p-3 bg-slate-900 text-white space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-sm">📊</span>
+                <div class="min-w-0">
+                  <div class="font-display font-black text-xs uppercase tracking-wider text-tigersGold">Coach Homework &amp; Messages Dashboard</div>
+                  ${gameContextBanner}
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                ${scopeToggleHtml}
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono font-black text-[10px]">0 Assigned</span>
               </div>
             </div>
-            <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono font-black text-[10px]">0 Assigned</span>
+            <div class="text-[11px] text-slate-300">${isThisGame ? 'No homework clips assigned for this game yet. Switch to 🌐 All Games or click + Assign Play.' : 'No homework clips assigned yet. Click + Assign Play below or Assign on any clip.'}</div>
           </div>
         `;
         return;
       }
       box.innerHTML = `
-        <div class="p-3 bg-slate-900 text-white flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="text-sm">📊</span>
-            <div>
-              <div class="font-display font-black text-xs uppercase tracking-wider text-tigersGold">Coach Homework &amp; Messages Dashboard</div>
-              <div class="text-[11px] text-slate-300">${d.totalPlayerMsgs > 0 ? `💬 ${d.totalPlayerMsgs} player message${d.totalPlayerMsgs > 1 ? 's' : ''} • ` : ''}${d.watchedPlayers.length} finished • ${d.notWatchedPlayers.length} still to watch</div>
+        <div class="p-3 bg-slate-900 text-white space-y-1.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-sm">📊</span>
+              <div class="min-w-0">
+                <div class="font-display font-black text-xs uppercase tracking-wider text-tigersGold">Coach Homework &amp; Messages Dashboard</div>
+                ${gameContextBanner}
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              ${scopeToggleHtml}
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono font-black text-[10px]">✅ ${d.totalWatchedSlots}/${d.totalAssignSlots} Watched</span>
             </div>
           </div>
-          <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono font-black text-[10px]">✅ ${d.totalWatchedSlots}/${d.totalAssignSlots} Watched</span>
         </div>
         <div class="p-3 space-y-2.5 bg-white">
           ${d.summaryHtml}
@@ -48416,13 +48460,17 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       const d = buildCoachHomeworkDashboardData(scopedClips);
       const { assignedClips, hwStore, totalAssignSlots, totalWatchedSlots, totalPlayerMsgs, watchedPlayers, notWatchedPlayers, summaryHtml } = d;
 
+      const activeGameName = currentGame ? (currentGame.title || currentGame.opponent || 'Current Game') : 'All Games';
       if (pillEl) {
         pillEl.innerText = totalAssignSlots > 0 ? `✅ ${totalWatchedSlots}/${totalAssignSlots} Watched` : '0 Assigned';
       }
       if (subEl) {
+        const scopeLabel = (typeof trayScopeCurrentGameOnly !== 'undefined' && trayScopeCurrentGameOnly && currentGame)
+          ? `🎬 ${activeGameName}`
+          : `🌐 All Games (Active: ${activeGameName})`;
         subEl.innerText = totalPlayerMsgs > 0
-          ? `💬 ${totalPlayerMsgs} player message${totalPlayerMsgs > 1 ? 's' : ''} • ${notWatchedPlayers.length} player${notWatchedPlayers.length !== 1 ? 's' : ''} still to watch`
-          : (totalAssignSlots > 0 ? `${watchedPlayers.length} finished • ${notWatchedPlayers.length} still to watch` : 'Click 📌 Assign on any AI clip below to send homework');
+          ? `${scopeLabel} • 💬 ${totalPlayerMsgs} message${totalPlayerMsgs > 1 ? 's' : ''} • ${notWatchedPlayers.length} to watch`
+          : `${scopeLabel} • ${watchedPlayers.length} finished • ${notWatchedPlayers.length} to watch`;
       }
       if (dashEl) {
         dashEl.innerHTML = summaryHtml;
