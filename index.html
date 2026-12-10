@@ -7016,21 +7016,23 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
           <div class="flex-1 overflow-y-auto custom-scroll p-3 space-y-3">
 
             <!-- 0. COACH HOMEWORK COMPLETION TRACKER & KID FOLLOW-UP QUESTIONS -->
-            <div id="coach-homework-tracker-card" class="p-3 rounded-2xl bg-slate-900 text-white border border-amber-400/50 shadow-sm space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
+            <div id="coach-homework-tracker-card" class="rounded-2xl bg-white text-slate-900 border-2 border-amber-400 shadow-sm overflow-hidden">
+              <div class="p-3 bg-slate-900 text-white flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <span class="text-sm">📊</span>
                   <div>
                     <div class="font-display font-black text-xs uppercase tracking-wider text-tigersGold">Homework &amp; Messages Dashboard</div>
-                    <div id="coach-hw-summary-sub" class="text-[10px] text-slate-300">At-a-glance view of who watched clips, who hasn't, and player messages</div>
+                    <div id="coach-hw-summary-sub" class="text-[11px] text-slate-300">At-a-glance view of who watched clips, who hasn't, and player messages</div>
                   </div>
                 </div>
                 <div class="flex items-center gap-1.5">
-                  <span id="coach-hw-stats-pill" class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono font-black text-[10px]">0 Assigned</span>
+                  <span id="coach-hw-stats-pill" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono font-black text-[10px]">0 Assigned</span>
                 </div>
               </div>
-              <div id="coach-homework-dashboard-summary" class="space-y-2"></div>
-              <div id="coach-homework-questions-feed" class="space-y-2 max-h-72 overflow-y-auto custom-scroll"></div>
+              <div class="p-3 space-y-2.5 bg-white">
+                <div id="coach-homework-dashboard-summary" class="space-y-2.5"></div>
+                <div id="coach-homework-questions-feed" class="space-y-2 max-h-72 overflow-y-auto custom-scroll"></div>
+              </div>
             </div>
 
             <!-- 1. CURATED AI SHORTLIST (FIRST SO COACH FINDS BEST TEACHING CLIPS IMMEDIATELY!) -->
@@ -7591,7 +7593,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
 
           
           <!-- COACH HOMEWORK & MESSAGES DASHBOARD (Coach Mode Only) -->
-          <div id="player-view-coach-dashboard" class="hidden p-3 rounded-2xl bg-slate-900 text-white border border-amber-400/50 shadow-sm space-y-2.5"></div>
+          <div id="player-view-coach-dashboard" class="hidden rounded-2xl bg-white text-slate-900 border-2 border-amber-400 shadow-sm overflow-hidden"></div>
 
           <!-- 1-Tap Jersey Number Selector (Pinned at Very Top so Kids & Parents Find Their Profile in 1 Tap!) -->
           <div class="bg-slate-900 text-white p-3 rounded-2xl border border-slate-800 shadow-sm space-y-2">
@@ -46037,10 +46039,20 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       if (typeof renderPlayerViewCoachDashboard === 'function') {
         renderPlayerViewCoachDashboard(allClips);
       }
-      const assigned = isAllPlayers
+      const hwStore = getHomeworkFeedbackStore();
+      let assigned = isAllPlayers
         ? allClips.filter(c => clipAssignedPlayersList(c).length > 0)
         : allClips.filter(c => clipAssignedPlayersList(c).includes(String(numStr)));
-      const hwStore = getHomeworkFeedbackStore();
+
+      if (isCoach && typeof coachHwDashFilter !== 'undefined' && coachHwDashFilter !== 'all') {
+        if (coachHwDashFilter === 'watched') {
+          assigned = assigned.filter(c => clipAssignedPlayersList(c).some(p => isClipWatchedByPlayer(c.id, p)));
+        } else if (coachHwDashFilter === 'unwatched') {
+          assigned = assigned.filter(c => clipAssignedPlayersList(c).some(p => !isClipWatchedByPlayer(c.id, p)));
+        } else if (coachHwDashFilter === 'messages') {
+          assigned = assigned.filter(c => Array.isArray(hwStore.threads?.[c.id]) && hwStore.threads[c.id].some(m => m.role !== 'coach'));
+        }
+      }
 
       if (badgeCount) {
         badgeCount.innerText = `${assigned.length} Play${assigned.length !== 1 ? 's' : ''}`;
@@ -48210,6 +48222,18 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       }).join('');
     }
 
+    let coachHwDashFilter = 'all';
+
+    function drillDownCoachHwFilter(filterKey) {
+      coachHwDashFilter = (coachHwDashFilter === filterKey) ? 'all' : filterKey;
+      renderPlayerAssignedPlays(currentJersey || 'all', ROSTER_POSITIONS[currentJersey]);
+      if (currentMode === 'film_tray') renderFilmTrayView();
+      const targetList = currentMode === 'film_tray'
+        ? document.getElementById('coach-homework-questions-feed')
+        : document.getElementById('player-assigned-plays-list');
+      if (targetList) targetList.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
     function buildCoachHomeworkDashboardData(clips) {
       const assignedClips = (clips || []).filter(c => clipAssignedPlayersList(c).length > 0);
       const hwStore = getHomeworkFeedbackStore();
@@ -48266,56 +48290,73 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
 
       let summaryHtml = '';
       if (assignedClips.length > 0) {
+        const watchedTooltip = watchedPlayers.length > 0
+          ? 'Watched: ' + watchedPlayers.map(p => `#${p.num} ${p.name}`).join(', ')
+          : 'No players have finished yet';
+        const unwatchedTooltip = notWatchedPlayers.length > 0
+          ? 'Not watched yet: ' + notWatchedPlayers.map(p => `#${p.num} ${p.name}`).join(', ')
+          : 'Everyone has watched!';
+        const msgSenders = playerList.filter(p => p.msgs.length > 0);
+        const msgTooltip = msgSenders.length > 0
+          ? msgSenders.map(p => `#${p.num} ${p.name.split(' ')[0]}: "${p.msgs[p.msgs.length - 1].msg.text}"`).join(' | ')
+          : 'No player messages yet';
+
         const watchedPills = watchedPlayers.length > 0
-          ? watchedPlayers.map(p => `<button type="button" onclick="selectPlayer('${p.num}', true); if(typeof renderHomeworkQuickJerseyStrip==='function') renderHomeworkQuickJerseyStrip();" class="px-2 py-0.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-500/40 font-mono text-[10px] font-bold cursor-pointer">✓ #${escapeHtml(p.num)} ${escapeHtml(p.name.split(' ')[0])} (${p.watched}/${p.assigned})</button>`).join('')
-          : `<span class="text-[10px] text-slate-400 italic">None yet</span>`;
+          ? watchedPlayers.map(p => `<button type="button" title="Click to drill down to #${escapeHtml(p.num)} ${escapeHtml(p.name)} (${p.watched}/${p.assigned} watched, ${p.msgs.length} msg)" onclick="coachHwDashFilter='all'; selectPlayer('${p.num}', true); if(typeof renderHomeworkQuickJerseyStrip==='function') renderHomeworkQuickJerseyStrip();" class="px-2.5 py-1 rounded-full bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-400 font-mono text-[11px] font-bold cursor-pointer transition shadow-2xs">✓ #${escapeHtml(p.num)} ${escapeHtml(p.name.split(' ')[0])} (${p.watched}/${p.assigned})</button>`).join('')
+          : `<span class="text-xs text-slate-500 italic">None yet</span>`;
 
         const notWatchedPills = notWatchedPlayers.length > 0
-          ? notWatchedPlayers.map(p => `<button type="button" onclick="selectPlayer('${p.num}', true); if(typeof renderHomeworkQuickJerseyStrip==='function') renderHomeworkQuickJerseyStrip();" class="px-2 py-0.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/40 font-mono text-[10px] font-bold cursor-pointer">⏳ #${escapeHtml(p.num)} ${escapeHtml(p.name.split(' ')[0])} (${p.watched}/${p.assigned})</button>`).join('')
-          : `<span class="text-[10px] text-emerald-300 font-bold">🎉 Everyone watched!</span>`;
+          ? notWatchedPlayers.map(p => `<button type="button" title="Click to drill down to #${escapeHtml(p.num)} ${escapeHtml(p.name)} (${p.watched}/${p.assigned} watched, ${p.msgs.length} msg)" onclick="coachHwDashFilter='all'; selectPlayer('${p.num}', true); if(typeof renderHomeworkQuickJerseyStrip==='function') renderHomeworkQuickJerseyStrip();" class="px-2.5 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-400 font-mono text-[11px] font-bold cursor-pointer transition shadow-2xs">⏳ #${escapeHtml(p.num)} ${escapeHtml(p.name.split(' ')[0])} (${p.watched}/${p.assigned})</button>`).join('')
+          : `<span class="text-xs text-emerald-700 font-bold">🎉 Everyone watched!</span>`;
 
-        const msgSenders = playerList.filter(p => p.msgs.length > 0);
         const msgSummaryHtml = msgSenders.length > 0
           ? msgSenders.map(p => {
               const latest = p.msgs[p.msgs.length - 1];
               const audioBtn = latest.msg.audioNoteId
-                ? `<button type="button" onclick="playClipAudioNote('${latest.msg.audioNoteId}', null, event)" class="px-1.5 py-0.5 rounded bg-rose-600 hover:bg-rose-500 text-white font-bold text-[9px] cursor-pointer">🔊 Play (${latest.msg.audioDurationSec || '?'}s)</button>`
+                ? `<button type="button" onclick="playClipAudioNote('${latest.msg.audioNoteId}', null, event)" class="px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-500 text-white font-bold text-[10px] cursor-pointer shadow-2xs">🔊 Play (${latest.msg.audioDurationSec || '?'}s)</button>`
                 : '';
-              return `<div onclick="selectPlayer('${p.num}', true); if(typeof renderHomeworkQuickJerseyStrip==='function') renderHomeworkQuickJerseyStrip();" class="flex items-center justify-between gap-2 px-2 py-1 rounded-lg bg-sky-950/60 hover:bg-sky-900/60 border border-sky-500/30 text-[10px] cursor-pointer">
-                <div class="truncate"><strong class="text-sky-300">#${escapeHtml(p.num)} ${escapeHtml(p.name.split(' ')[0])}</strong> <span class="text-slate-300">(${escapeHtml(latest.clip.title || 'Clip')}):</span> <span class="text-white">${escapeHtml(latest.msg.text)}</span></div>
-                <div class="flex items-center gap-1 shrink-0">${audioBtn}<span class="text-[9px] text-slate-400">${escapeHtml(latest.msg.at || '')}</span></div>
+              return `<div title="Click to drill down to #${escapeHtml(p.num)} ${escapeHtml(p.name)} • ${escapeHtml(latest.clip.title || 'Clip')}" onclick="coachHwDashFilter='all'; selectPlayer('${p.num}', true); if(typeof renderHomeworkQuickJerseyStrip==='function') renderHomeworkQuickJerseyStrip();" class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-300 text-xs text-slate-900 cursor-pointer transition">
+                <div class="truncate"><strong class="text-sky-900">#${escapeHtml(p.num)} ${escapeHtml(p.name.split(' ')[0])}</strong> <span class="text-slate-500 font-medium">(${escapeHtml(latest.clip.title || 'Clip')}):</span> <span class="font-medium text-slate-900">${escapeHtml(latest.msg.text)}</span></div>
+                <div class="flex items-center gap-1.5 shrink-0">${audioBtn}<span class="text-[10px] text-slate-500 font-mono">${escapeHtml(latest.msg.at || '')}</span><span class="text-sky-700 font-bold text-[10px]">→</span></div>
               </div>`;
             }).join('')
-          : `<div class="text-[10px] text-slate-400 italic">No player messages or voice notes yet.</div>`;
+          : `<div class="text-xs text-slate-500 italic">No player messages or voice notes yet.</div>`;
 
+        const isF = (k) => coachHwDashFilter === k;
         summaryHtml = `
-          <div class="grid grid-cols-3 gap-2">
-            <div class="p-2 rounded-xl bg-emerald-950/60 border border-emerald-500/35 text-center">
-              <div class="text-base font-mono font-black text-emerald-300">${totalWatchedSlots}/${totalAssignSlots}</div>
-              <div class="text-[9px] uppercase tracking-wider font-bold text-emerald-200/80">Clips Watched</div>
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" onclick="drillDownCoachHwFilter('watched')" title="${escapeHtml(watchedTooltip)} — Click to filter" class="p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border-2 ${isF('watched') ? 'border-emerald-600 ring-2 ring-emerald-300' : 'border-emerald-300'} text-center cursor-pointer transition shadow-2xs">
+              <div class="text-lg font-mono font-black text-emerald-800">${totalWatchedSlots}/${totalAssignSlots}</div>
+              <div class="text-[10px] uppercase tracking-wider font-black text-emerald-900">✅ Watched ${isF('watched') ? '(Filtered)' : '▾'}</div>
+            </button>
+            <button type="button" onclick="drillDownCoachHwFilter('unwatched')" title="${escapeHtml(unwatchedTooltip)} — Click to filter" class="p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border-2 ${isF('unwatched') ? 'border-amber-600 ring-2 ring-amber-300' : 'border-amber-300'} text-center cursor-pointer transition shadow-2xs">
+              <div class="text-lg font-mono font-black text-amber-800">${pendingSlots}</div>
+              <div class="text-[10px] uppercase tracking-wider font-black text-amber-950">⏳ Not Watched ${isF('unwatched') ? '(Filtered)' : '▾'}</div>
+            </button>
+            <button type="button" onclick="drillDownCoachHwFilter('messages')" title="${escapeHtml(msgTooltip)} — Click to filter" class="p-2.5 rounded-xl ${totalPlayerMsgs > 0 ? 'bg-sky-50 hover:bg-sky-100' : 'bg-slate-50 hover:bg-slate-100'} border-2 ${isF('messages') ? 'border-sky-600 ring-2 ring-sky-300' : (totalPlayerMsgs > 0 ? 'border-sky-300' : 'border-slate-300')} text-center cursor-pointer transition shadow-2xs">
+              <div class="text-lg font-mono font-black ${totalPlayerMsgs > 0 ? 'text-sky-800' : 'text-slate-600'}">${totalPlayerMsgs}</div>
+              <div class="text-[10px] uppercase tracking-wider font-black ${totalPlayerMsgs > 0 ? 'text-sky-900' : 'text-slate-600'}">💬 Messages ${isF('messages') ? '(Filtered)' : '▾'}</div>
+            </button>
+          </div>
+          ${coachHwDashFilter !== 'all' ? `
+            <div class="flex items-center justify-between px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px]">
+              <span>Filtering clips below by: <strong class="text-tigersGold uppercase">${coachHwDashFilter}</strong></span>
+              <button type="button" onclick="drillDownCoachHwFilter('all')" class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-[10px] cursor-pointer">Show All</button>
             </div>
-            <div class="p-2 rounded-xl bg-amber-950/50 border border-amber-500/35 text-center">
-              <div class="text-base font-mono font-black text-amber-300">${pendingSlots}</div>
-              <div class="text-[9px] uppercase tracking-wider font-bold text-amber-200/80">Not Watched</div>
+          ` : ''}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="font-bold uppercase tracking-wider text-emerald-800 text-[10px]">✅ Watched (${watchedPlayers.length}) <span class="text-slate-400 font-normal normal-case">• click player</span></div>
+              <div class="flex flex-wrap gap-1.5">${watchedPills}</div>
             </div>
-            <div class="p-2 rounded-xl ${totalPlayerMsgs > 0 ? 'bg-sky-950/70 border-sky-400/60' : 'bg-slate-800/70 border-slate-700'} border text-center">
-              <div class="text-base font-mono font-black ${totalPlayerMsgs > 0 ? 'text-sky-300' : 'text-slate-300'}">${totalPlayerMsgs}</div>
-              <div class="text-[9px] uppercase tracking-wider font-bold ${totalPlayerMsgs > 0 ? 'text-sky-200' : 'text-slate-400'}">Player Messages</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="font-bold uppercase tracking-wider text-amber-900 text-[10px]">⏳ Not Watched Yet (${notWatchedPlayers.length}) <span class="text-slate-400 font-normal normal-case">• click player</span></div>
+              <div class="flex flex-wrap gap-1.5">${notWatchedPills}</div>
             </div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px]">
-            <div class="p-2 rounded-xl bg-slate-800/70 border border-slate-700 space-y-1">
-              <div class="font-bold uppercase tracking-wider text-emerald-300 text-[9px]">✅ Watched (${watchedPlayers.length})</div>
-              <div class="flex flex-wrap gap-1">${watchedPills}</div>
-            </div>
-            <div class="p-2 rounded-xl bg-slate-800/70 border border-slate-700 space-y-1">
-              <div class="font-bold uppercase tracking-wider text-amber-300 text-[9px]">⏳ Not Watched Yet (${notWatchedPlayers.length})</div>
-              <div class="flex flex-wrap gap-1">${notWatchedPills}</div>
-            </div>
-          </div>
-          <div class="p-2 rounded-xl bg-slate-800/70 border border-slate-700 space-y-1">
-            <div class="font-bold uppercase tracking-wider text-sky-300 text-[9px]">💬 Player Messages &amp; Voice Notes (${totalPlayerMsgs})</div>
-            <div class="space-y-1">${msgSummaryHtml}</div>
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-bold uppercase tracking-wider text-sky-900 text-[10px]">💬 Player Messages &amp; Voice Notes (${totalPlayerMsgs}) <span class="text-slate-400 font-normal normal-case">• click to open</span></div>
+            <div class="space-y-1.5">${msgSummaryHtml}</div>
           </div>
         `;
       }
@@ -48335,31 +48376,33 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       const d = buildCoachHomeworkDashboardData(allClips);
       if (d.assignedClips.length === 0) {
         box.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
+          <div class="p-3 bg-slate-900 text-white flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <span class="text-sm">📊</span>
               <div>
                 <div class="font-display font-black text-xs uppercase tracking-wider text-tigersGold">Coach Homework &amp; Messages Dashboard</div>
-                <div class="text-[10px] text-slate-300">No homework clips assigned yet. Click + Assign Play below or Assign on any clip.</div>
+                <div class="text-[11px] text-slate-300">No homework clips assigned yet. Click + Assign Play below or Assign on any clip.</div>
               </div>
             </div>
-            <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono font-black text-[10px]">0 Assigned</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono font-black text-[10px]">0 Assigned</span>
           </div>
         `;
         return;
       }
       box.innerHTML = `
-        <div class="flex items-center justify-between gap-2">
+        <div class="p-3 bg-slate-900 text-white flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="text-sm">📊</span>
             <div>
               <div class="font-display font-black text-xs uppercase tracking-wider text-tigersGold">Coach Homework &amp; Messages Dashboard</div>
-              <div class="text-[10px] text-slate-300">${d.totalPlayerMsgs > 0 ? `💬 ${d.totalPlayerMsgs} player message${d.totalPlayerMsgs > 1 ? 's' : ''} • ` : ''}${d.watchedPlayers.length} finished • ${d.notWatchedPlayers.length} still to watch</div>
+              <div class="text-[11px] text-slate-300">${d.totalPlayerMsgs > 0 ? `💬 ${d.totalPlayerMsgs} player message${d.totalPlayerMsgs > 1 ? 's' : ''} • ` : ''}${d.watchedPlayers.length} finished • ${d.notWatchedPlayers.length} still to watch</div>
             </div>
           </div>
-          <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono font-black text-[10px]">✅ ${d.totalWatchedSlots}/${d.totalAssignSlots} Watched</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono font-black text-[10px]">✅ ${d.totalWatchedSlots}/${d.totalAssignSlots} Watched</span>
         </div>
-        ${d.summaryHtml}
+        <div class="p-3 space-y-2.5 bg-white">
+          ${d.summaryHtml}
+        </div>
       `;
     }
 
