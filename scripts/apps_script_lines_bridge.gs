@@ -9,12 +9,12 @@
  */
 
 const CONFIG = {
-  GMAIL_SEARCH_QUERY: 'is:unread (to:+lines OR subject:"Tigers Lines" OR subject:"Game Lines")',
+  GMAIL_SEARCH_QUERY: 'is:unread (to:+lines OR from:9055055216 OR subject:"Tigers Lines" OR subject:"Game Lines")',
   FIREBASE_PROJECT_ID: 'aurora-tigers-u13a',
   PORTAL_WEB_URL: 'https://scottrepository.github.io/U13A-Tigers-2026-2027/',
   GAMES_LIBRARY_RAW_URL: 'https://raw.githubusercontent.com/ScottRepository/U13A-Tigers-2026-2027/main/games_library.json',
   TEAMSNAP_SCHEDULE_RAW_URL: 'https://raw.githubusercontent.com/ScottRepository/U13A-Tigers-2026-2027/main/teamsnap_schedule.json',
-  COACH_SMS_EMAIL: '',
+  COACH_SMS_EMAIL: '9055055216@msg.telus.com',
   REPLY_TO_ALIAS: 'scottcarpentier+lines@gmail.com'
 };
 
@@ -79,29 +79,53 @@ function formatLineupBrief(lu) {
 
 function sendPreGameCoachReminderIfDue() {
   if (!CONFIG.COACH_SMS_EMAIL) return;
+  const now = new Date();
+  const hourEst = Number(Utilities.formatDate(now, 'America/Toronto', 'H'));
+  // Only send at or after 9:00 AM Eastern so we never text Coach at midnight!
+  if (hourEst < 9) return;
+
   const next = getNextScheduledGameInfo();
   if (!next || !next.dateIso) return;
-  const todayIso = Utilities.formatDate(new Date(), 'America/Toronto', 'yyyy-MM-dd');
+  const todayIso = Utilities.formatDate(now, 'America/Toronto', 'yyyy-MM-dd');
   if (next.dateIso !== todayIso) return;
 
   const props = PropertiesService.getScriptProperties();
   if (props.getProperty('COACH_REMINDER_SENT_' + todayIso)) return;
 
   const last = getLastConfirmedLineupFromFirestore();
-  const linesText = last ? formatLineupBrief(last.lineup) : 'No previous lines saved yet.';
-  const body =
-    'Hey Coach! You have a game today vs ' + next.opponent + ' (' + next.time + ').\n\n' +
-    'Last game\'s lines were:\n' + linesText + '\n\n' +
-    'Are these lines the same from last game? Any changes or APs?\n' +
-    'Just reply to this message (e.g. "no changes" or "Caleb not here tonight so we have an AP").';
+  const linesText = last ? formatLineupBrief(last.lineup) : 'No prior lines saved.';
+
+  // Telus @msg.telus.com blocks URLs and prefers <=160 char plain-text SMS segments:
+  const msg1 = 'Tigers Game Today vs ' + next.opponent + ' (' + next.time + '). Last lines:\n' + linesText;
+  const msg2 = 'Same lines tonight? Reply "no changes", "Caleb out AP in", or L1/L2/L3/D1/D2/D3/G numbers.';
 
   MailApp.sendEmail({
     to: CONFIG.COACH_SMS_EMAIL,
     replyTo: CONFIG.REPLY_TO_ALIAS || undefined,
-    subject: 'Tigers Lines - Today vs ' + next.opponent,
-    body: body
+    subject: 'Tigers Lines',
+    body: msg1.substring(0, 155)
+  });
+  Utilities.sleep(1500);
+  MailApp.sendEmail({
+    to: CONFIG.COACH_SMS_EMAIL,
+    replyTo: CONFIG.REPLY_TO_ALIAS || undefined,
+    subject: 'Tigers Lines',
+    body: msg2
   });
   props.setProperty('COACH_REMINDER_SENT_' + todayIso, '1');
+}
+
+/**
+ * Optional 1-click test in Google Apps Script editor: Run -> sendTestCoachSmsNow
+ */
+function sendTestCoachSmsNow() {
+  if (!CONFIG.COACH_SMS_EMAIL) return;
+  MailApp.sendEmail({
+    to: CONFIG.COACH_SMS_EMAIL,
+    replyTo: CONFIG.REPLY_TO_ALIAS || undefined,
+    subject: 'Tigers Lines',
+    body: 'Hi Coach! Tigers Lineup Bot connected. Reply "no changes" or text lines anytime before games.'
+  });
 }
 
 /**
