@@ -44908,12 +44908,13 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         }
       }
 
-      // 5. Hide all sections (including past-game-intel & scouting so tabs never collide!), show active section
+      // 5. Hide all sections (including live-sidebar, past-game-intel & scouting so tabs never collide!), show active section
       const playerSection = document.getElementById('player-view-section');
       const breakoutSection = document.getElementById('breakout-view-section');
       const clipsSection = document.getElementById('clips-view-section');
       const traySection = document.getElementById('tray-view-section');
       const feedbackSection = document.getElementById('feedback-view-section');
+      const liveSidebarSec = document.getElementById('live-sidebar-section');
       const pastIntelSec = document.getElementById('past-game-intel-sidebar-section');
       const scoutSec = document.getElementById('scouting-sidebar-section');
 
@@ -44922,17 +44923,13 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       if (clipsSection) clipsSection.classList.add('hidden');
       if (traySection) traySection.classList.add('hidden');
       if (feedbackSection) feedbackSection.classList.add('hidden');
+      if (liveSidebarSec) liveSidebarSec.classList.add('hidden');
       if (pastIntelSec) pastIntelSec.classList.add('hidden');
       if (scoutSec) scoutSec.classList.add('hidden');
 
       if (mode === 'player_analytics') {
         if (playerSection) playerSection.classList.remove('hidden');
-        if (currentJersey === 'all') {
-          currentJersey = '23'; // Default to #23 Easton Carpentier
-          const sel = document.getElementById('player-select');
-          if (sel) sel.value = '23';
-        }
-        renderPlayerAnalyticsDossier(currentJersey);
+        renderPlayerAnalyticsDossier(currentJersey || 'all');
       } else if (mode === 'breakouts') {
         if (breakoutSection) breakoutSection.classList.remove('hidden');
         renderAIStatusAndAudit();
@@ -44950,10 +44947,12 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
     }
 
     function renderPlayerAnalyticsDossier(jerseyNum) {
-      if (!currentGame) return;
-      const numStr = String(jerseyNum || currentJersey || '23');
-      const pInfo = ROSTER_POSITIONS[numStr] || { pos: "F", name: `Player #${numStr}`, hand: "R", tag: "" };
-      const num = Number(numStr);
+      const numStr = String(jerseyNum || currentJersey || 'all');
+      const isAllPlayers = (numStr === 'all');
+      const pInfo = isAllPlayers
+        ? { pos: "ALL", name: "All Tigers Players", hand: "Team", tag: "Tap any jersey # above to filter" }
+        : (ROSTER_POSITIONS[numStr] || { pos: "F", name: `Player #${numStr}`, hand: "R", tag: "" });
+      const num = isAllPlayers ? 0 : Number(numStr);
 
       // Populate header info
       const numEl = document.getElementById('player-dossier-num');
@@ -44962,22 +44961,28 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       const tagEl = document.getElementById('player-dossier-tag');
       const viewShiftsBtnText = document.getElementById('player-view-shifts-btn-text');
 
-      if (numEl) numEl.innerText = `#${numStr}`;
+      if (numEl) numEl.innerText = isAllPlayers ? 'ALL' : `#${numStr}`;
       if (nameEl) nameEl.innerText = pInfo.name;
-      if (posEl) posEl.innerText = `${pInfo.pos} • ${pInfo.hand}-Hand Shot`;
+      if (posEl) posEl.innerText = isAllPlayers ? 'Team Roster' : `${pInfo.pos} • ${pInfo.hand}-Hand Shot`;
       if (tagEl) {
         const roleDesc = pInfo.tag || (pInfo.pos === 'G' ? 'Goalie' : (pInfo.pos === 'C' ? 'Faceoff Specialist' : (pInfo.pos === 'D' ? 'Defenseman' : 'Attacking Winger')));
-        tagEl.innerText = `${roleDesc} • U13A Aurora Tigers`;
+        tagEl.innerText = isAllPlayers ? 'Tap any jersey # above to filter • U13A Aurora Tigers' : `${roleDesc} • U13A Aurora Tigers`;
       }
-      if (viewShiftsBtnText) viewShiftsBtnText.innerText = `Watch All Shifts for #${numStr} ${pInfo.name} in Film Feed →`;
+      if (viewShiftsBtnText) viewShiftsBtnText.innerText = isAllPlayers ? 'Watch All Game Shifts in Film Feed →' : `Watch All Shifts for #${numStr} ${pInfo.name} in Film Feed →`;
 
       // Populate Quick Switcher Dropdown in Dossier
       const dossierSelect = document.getElementById('player-dossier-select');
       if (dossierSelect) {
-        dossierSelect.innerHTML = Object.entries(ROSTER_POSITIONS).map(([n, p]) => `
+        dossierSelect.innerHTML = `<option value="all" ${isAllPlayers ? 'selected' : ''}>👥 All Players</option>` + Object.entries(ROSTER_POSITIONS).map(([n, p]) => `
           <option value="${n}" ${n === numStr ? 'selected' : ''}>#${n} ${p.name.split(' ')[1] || p.name} (${p.pos})</option>
         `).join('');
       }
+
+      if (isAllPlayers) {
+        if (typeof renderPlayerAssignedPlays === 'function') renderPlayerAssignedPlays('all', pInfo);
+        return;
+      }
+      if (!currentGame) return;
 
       // Collect all normalized shifts for this player
       const allShifts = getNormalizedShiftsForGame(currentGame);
@@ -45763,10 +45768,10 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       if (unifiedMatchBar) unifiedMatchBar.classList.remove('hidden');
       if (workspaceGrid) workspaceGrid.classList.remove('hidden');
 
-      let targetJ = optJersey || localStorage.getItem('tigers_my_jersey') || currentJersey || '23';
-      if (!ROSTER_POSITIONS[String(targetJ)]) targetJ = '23';
-      localStorage.setItem('tigers_my_jersey', String(targetJ));
-      if (typeof selectPlayer === 'function') selectPlayer(String(targetJ), true);
+      let targetJ = optJersey ? String(optJersey) : 'all';
+      if (targetJ !== 'all' && !ROSTER_POSITIONS[targetJ]) targetJ = 'all';
+      if (targetJ !== 'all') localStorage.setItem('tigers_my_jersey', targetJ);
+      if (typeof selectPlayer === 'function') selectPlayer(targetJ, true);
       if (typeof switchViewMode === 'function') switchViewMode('player_analytics');
       if (!isFlyoutPinned && typeof toggleAppSidebar === 'function') toggleAppSidebar(false);
       renderHomeworkQuickJerseyStrip();
@@ -45776,8 +45781,18 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       const strip = document.getElementById('homework-quick-jersey-strip');
       if (!strip) return;
       const allClips = getCoachingTrayClips();
+      const totalAssignedCount = allClips.filter(c => clipAssignedPlayersList(c).length > 0).length;
+      const isAll = String(currentJersey || 'all') === 'all';
+      const allBtnCls = isAll
+        ? 'bg-tigersGold text-slate-950 border-tigersGold font-black ring-2 ring-amber-300'
+        : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700 font-semibold';
+      const allBtnHtml = `<button type="button" onclick="selectPlayer('all', true); renderHomeworkQuickJerseyStrip();" class="px-2.5 py-1 rounded-lg border text-[10px] font-mono cursor-pointer transition flex items-center gap-1 ${allBtnCls}" title="Show homework for all players">
+        <span>👥 All</span>
+        ${totalAssignedCount > 0 ? `<span class="text-[9px] ${isAll ? 'text-slate-900' : 'text-amber-300'}">${totalAssignedCount}</span>` : ''}
+      </button>`;
+
       const sorted = Object.entries(ROSTER_POSITIONS).sort((a, b) => Number(a[0]) - Number(b[0]));
-      strip.innerHTML = sorted.map(([num, p]) => {
+      strip.innerHTML = allBtnHtml + sorted.map(([num, p]) => {
         const assignedClips = allClips.filter(c => clipAssignedPlayersList(c).includes(String(num)));
         const unwatched = assignedClips.filter(c => !isClipWatchedByPlayer(c.id, num)).length;
         const isCur = String(currentJersey) === String(num);
@@ -45968,8 +45983,11 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       renderHomeworkQuickJerseyStrip();
       updateHomeworkHeaderBadges();
 
+      const isAllPlayers = (String(numStr || 'all') === 'all');
       const allClips = getCoachingTrayClips();
-      const assigned = allClips.filter(c => clipAssignedPlayersList(c).includes(String(numStr)));
+      const assigned = isAllPlayers
+        ? allClips.filter(c => clipAssignedPlayersList(c).length > 0)
+        : allClips.filter(c => clipAssignedPlayersList(c).includes(String(numStr)));
       const hwStore = getHomeworkFeedbackStore();
 
       if (badgeCount) {
@@ -45979,13 +45997,13 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       if (assigned.length === 0) {
         listEl.innerHTML = `
           <div class="p-3 bg-slate-50 rounded-xl border border-dashed border-slate-300 text-center space-y-1.5">
-            <div class="text-[11px] text-slate-600 font-medium">No video homework clips currently assigned for #${numStr} ${pInfo?.name || ''}.</div>
+            <div class="text-[11px] text-slate-600 font-medium">${isAllPlayers ? 'No video homework clips currently assigned for any player.' : `No video homework clips currently assigned for #${numStr} ${pInfo?.name || ''}.`}</div>
             ${isCoach ? `
               <button onclick="openAssignModalForCurrentPlayer()" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[10px] font-black cursor-pointer transition shadow-2xs inline-flex items-center gap-1">
-                <span>➕</span> <span>Assign a Clip for #${numStr}</span>
+                <span>➕</span> <span>${isAllPlayers ? 'Assign a Homework Clip' : `Assign a Clip for #${numStr}`}</span>
               </button>
             ` : `
-              <div class="text-[10px] text-slate-400">Tap another jersey # above if checking a teammate, or check back after Coach posts game review!</div>
+              <div class="text-[10px] text-slate-400">Tap any jersey # above to filter, or check back after Coach posts game review!</div>
             `}
           </div>
         `;
@@ -45993,8 +46011,19 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       }
 
       listEl.innerHTML = assigned.map(c => {
-        const isStudied = isClipWatchedByPlayer(c.id, numStr);
-        const watchedMeta = hwStore.watched?.[c.id]?.[String(numStr)];
+        const assignedList = clipAssignedPlayersList(c);
+        const activeJerseyForCard = isAllPlayers ? (assignedList[0] || '23') : String(numStr);
+        const isStudied = isAllPlayers
+          ? assignedList.every(p => isClipWatchedByPlayer(c.id, p))
+          : isClipWatchedByPlayer(c.id, numStr);
+        const watchedMeta = hwStore.watched?.[c.id]?.[activeJerseyForCard];
+        const assignedBadgesHtml = isAllPlayers
+          ? `<div class="flex flex-wrap gap-1">${assignedList.map(p => {
+              const fn = (ROSTER_POSITIONS[p]?.name || '').split(' ')[0];
+              const w = isClipWatchedByPlayer(c.id, p);
+              return `<button type="button" onclick="selectPlayer('${p}', true); renderHomeworkQuickJerseyStrip();" class="px-1.5 py-0.5 rounded font-mono text-[9px] font-bold cursor-pointer ${w ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-amber-100 text-amber-900 border border-amber-300'}">${w ? '✓' : '⏳'} #${escapeHtml(p)} ${escapeHtml(fn)}</button>`;
+            }).join('')}</div>`
+          : '';
         const thread = Array.isArray(hwStore.threads?.[c.id]) ? hwStore.threads[c.id] : [];
         const typeBadge = c.type === 'good_play'
           ? `<span class="px-2 py-0.5 rounded text-[9px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">🟢 Good Play (Praise)</span>`
@@ -46024,6 +46053,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
                 ${c.game_title ? `<span class="px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 font-mono text-[9px]">🎬 ${escapeHtml(String(c.game_title).substring(0, 28))}</span>` : ''}
               </div>
               <div class="flex items-center gap-1">
+                ${assignedBadgesHtml}
                 ${typeBadge}
                 ${isStudied ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-600 text-white flex items-center gap-0.5" title="${escapeHtml(watchedMeta?.at || '')}"><span>✓</span> <span>Watched</span></span>` : `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-100 text-amber-900 border border-amber-300">⏳ Homework Due</span>`}
               </div>
@@ -46049,7 +46079,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
               </div>
               
               <div class="flex items-center gap-1.5">
-                <button onclick="markHomeworkClipWatched('${c.id}', '${numStr}')" class="px-2.5 py-1 rounded-lg border text-[10px] font-bold cursor-pointer transition flex items-center gap-1 ${isStudied ? 'bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border-emerald-300' : 'bg-amber-400 hover:bg-amber-300 text-slate-950 border-amber-500'}">
+                <button onclick="markHomeworkClipWatched('${c.id}', '${activeJerseyForCard}')" class="px-2.5 py-1 rounded-lg border text-[10px] font-bold cursor-pointer transition flex items-center gap-1 ${isStudied ? 'bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border-emerald-300' : 'bg-amber-400 hover:bg-amber-300 text-slate-950 border-amber-500'}">
                   <span>${isStudied ? '✓' : '✅'}</span> <span>${isStudied ? 'Coach Notified (Watched)' : 'I Watched This'}</span>
                 </button>
                 ${isCoach ? `
@@ -46067,11 +46097,11 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
             <div class="pt-2 border-t border-slate-200/80 space-y-1.5">
               ${threadHtml}
               <div class="flex items-center gap-1.5">
-                <input type="text" id="kid-hw-q-${c.id}" onkeydown="if(event.key==='Enter') submitHomeworkQuestionOrReply('${c.id}', 'player', '${numStr}')" placeholder="💬 Ask Coach a follow-up question..." class="flex-1 bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1 text-[11px] text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500" />
-                <button type="button" id="kid-hw-mic-${c.id}" onclick="toggleHomeworkVoiceNote('${c.id}', 'player', '${numStr}')" title="Record a voice note to Coach" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 font-bold text-[10px] cursor-pointer transition shrink-0">
+                <input type="text" id="kid-hw-q-${c.id}" onkeydown="if(event.key==='Enter') submitHomeworkQuestionOrReply('${c.id}', 'player', '${activeJerseyForCard}')" placeholder="💬 Ask Coach a follow-up question..." class="flex-1 bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1 text-[11px] text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500" />
+                <button type="button" id="kid-hw-mic-${c.id}" onclick="toggleHomeworkVoiceNote('${c.id}', 'player', '${activeJerseyForCard}')" title="Record a voice note to Coach" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 font-bold text-[10px] cursor-pointer transition shrink-0">
                   🎤 Voice
                 </button>
-                <button type="button" onclick="submitHomeworkQuestionOrReply('${c.id}', 'player', '${numStr}')" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-[10px] cursor-pointer transition shrink-0">
+                <button type="button" onclick="submitHomeworkQuestionOrReply('${c.id}', 'player', '${activeJerseyForCard}')" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-[10px] cursor-pointer transition shrink-0">
                   Ask Coach
                 </button>
               </div>
@@ -46190,9 +46220,9 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       const tabLabel = document.getElementById('player-tab-label');
       if (tabLabel) {
         if (currentJersey !== 'all' && ROSTER_POSITIONS[currentJersey]) {
-          tabLabel.innerText = `#${currentJersey} Stats`;
+          tabLabel.innerText = `#${currentJersey} Homework`;
         } else {
-          tabLabel.innerText = `Player Stats`;
+          tabLabel.innerText = `Homework`;
         }
       }
 
@@ -46718,11 +46748,11 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
 
     function ensureTestHomeworkClearedOnce() {
       try {
-        if (!localStorage.getItem('tigers_cleared_test_hw_20261209')) {
+        if (!localStorage.getItem('tigers_cleared_test_hw_20261209_v2')) {
           localStorage.removeItem('tigers_coaching_tray_v2');
           localStorage.removeItem('tigers_homework_feedback_v1');
           localStorage.removeItem('studied_plays');
-          localStorage.setItem('tigers_cleared_test_hw_20261209', '1');
+          localStorage.setItem('tigers_cleared_test_hw_20261209_v2', '1');
         }
       } catch (e) {}
     }
