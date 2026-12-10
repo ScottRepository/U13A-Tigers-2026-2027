@@ -45509,6 +45509,15 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         msgObj.audioDurationSec = voiceMeta.audioDurationSec || 1;
       }
       store.threads[clipId].push(msgObj);
+      if (role !== 'coach' && pNum && !isClipWatchedByPlayer(clipId, pNum)) {
+        if (!store.watched) store.watched = {};
+        if (!store.watched[clipId]) store.watched[clipId] = {};
+        store.watched[clipId][pNum] = {
+          watched: true,
+          playerName: pName,
+          at: new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
+        };
+      }
       if (inputEl) inputEl.value = '';
       saveHomeworkFeedbackStore(store);
       renderPlayerAssignedPlays(currentJersey, ROSTER_POSITIONS[currentJersey]);
@@ -45945,16 +45954,24 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
 
       const startVideoClipNow = () => {
         playClip(st, en, noteText, c.shift_id || null);
-        // Auto-record that this player watched the clip once playback completes!
-        const clipLenMs = Math.min(45000, Math.max(4000, (en - st) * 1000));
-        const activeJ = String(currentJersey || localStorage.getItem('tigers_my_jersey') || '');
-        if (activeJ && clipAssignedPlayersList(c).includes(activeJ)) {
+        // Auto-record that this player watched the clip (supports both All Players view & single-jersey view)
+        const assignedList = clipAssignedPlayersList(c);
+        const curJ = String(currentJersey || '');
+        const savedJ = String(localStorage.getItem('tigers_my_jersey') || '');
+        let activeJ = '';
+        if (curJ && curJ !== 'all' && assignedList.includes(curJ)) activeJ = curJ;
+        else if (savedJ && assignedList.includes(savedJ)) activeJ = savedJ;
+        else if (assignedList.length === 1) activeJ = assignedList[0];
+
+        if (activeJ) {
+          window._activeHomeworkPlayback = { clipId: c.id, jersey: activeJ };
+          const markDelayMs = Math.min(10000, Math.max(3500, (en - st) * 400));
           setTimeout(() => {
             if (!isClipWatchedByPlayer(c.id, activeJ)) {
               markHomeworkClipWatched(c.id, activeJ, true);
               showToast(`✅ Marked watched for #${activeJ}! Ask Coach a question below if needed.`);
             }
-          }, clipLenMs);
+          }, markDelayMs);
         }
       };
 
