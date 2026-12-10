@@ -9,8 +9,8 @@
  */
 
 const CONFIG = {
-  // Uses deliveredto: (Gmail's exact +alias operator) and newer_than:3d (without is:unread) so opening an email on your phone never hides it from the script!
-  GMAIL_SEARCH_QUERY: 'newer_than:3d (deliveredto:scottcarpentier+lines@gmail.com OR to:scottcarpentier+lines@gmail.com OR from:9055055216 OR subject:lines OR subject:lineup)',
+  // Catches Coach John's email (johnbarfitt@rogers.com), Telus texts (9055055216), +lines alias, or any "lines"/"lineup" subject (even after you read the email!)
+  GMAIL_SEARCH_QUERY: 'newer_than:5d (from:johnbarfitt@rogers.com OR from:9055055216 OR deliveredto:scottcarpentier+lines@gmail.com OR to:scottcarpentier+lines@gmail.com OR subject:lines OR subject:lineup)',
   FIREBASE_PROJECT_ID: 'aurora-tigers-u13a',
   PORTAL_WEB_URL: 'https://scottrepository.github.io/U13A-Tigers-2026-2027/',
   GAMES_LIBRARY_RAW_URL: 'https://raw.githubusercontent.com/ScottRepository/U13A-Tigers-2026-2027/main/games_library.json',
@@ -656,6 +656,7 @@ function parseLinesText(rawText) {
     tokens.forEach(tok => {
       if (!tok) return;
       if (ROSTER[tok]) { out.push(tok); return; }
+      if (tok.toUpperCase() === 'AP') { out.push('AP'); return; }
       const lower = tok.toLowerCase();
       for (const [num, name] of Object.entries(ROSTER)) {
         if (lower.length >= 3 && name.toLowerCase().split(/\s+/).some(p => p.startsWith(lower))) {
@@ -673,7 +674,7 @@ function parseLinesText(rawText) {
     const lower = clean.toLowerCase();
     const stripped = clean.replace(/^(line\s*\d|l\d|pair\s*\d|d\d|goalie|g)\b/i, '');
     const ids = resolveTokens(stripped);
-    ids.forEach(id => dressed.add(Number(id)));
+    ids.forEach(id => { if (ROSTER[String(id)]) dressed.add(Number(id)); });
 
     if (/^(l1|line\s*1)\b/.test(lower) && ids.length) {
       lineup.f1 = { lw: ids[0] || '', c: ids[1] || '', rw: ids[2] || '' }; matchedAny = true;
