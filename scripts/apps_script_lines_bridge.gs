@@ -10,7 +10,7 @@
 
 const CONFIG = {
   // Uses deliveredto: (Gmail's exact +alias operator) and newer_than:3d (without is:unread) so opening an email on your phone never hides it from the script!
-  GMAIL_SEARCH_QUERY: 'newer_than:3d -from:me (deliveredto:scottcarpentier+lines@gmail.com OR to:scottcarpentier+lines@gmail.com OR from:9055055216 OR subject:lines OR subject:lineup)',
+  GMAIL_SEARCH_QUERY: 'newer_than:3d (deliveredto:scottcarpentier+lines@gmail.com OR to:scottcarpentier+lines@gmail.com OR from:9055055216 OR subject:lines OR subject:lineup)',
   FIREBASE_PROJECT_ID: 'aurora-tigers-u13a',
   PORTAL_WEB_URL: 'https://scottrepository.github.io/U13A-Tigers-2026-2027/',
   GAMES_LIBRARY_RAW_URL: 'https://raw.githubusercontent.com/ScottRepository/U13A-Tigers-2026-2027/main/games_library.json',
