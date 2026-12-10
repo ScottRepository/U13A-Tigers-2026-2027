@@ -15,7 +15,10 @@ const CONFIG = {
   GAMES_LIBRARY_RAW_URL: 'https://raw.githubusercontent.com/ScottRepository/U13A-Tigers-2026-2027/main/games_library.json',
   TEAMSNAP_SCHEDULE_RAW_URL: 'https://raw.githubusercontent.com/ScottRepository/U13A-Tigers-2026-2027/main/teamsnap_schedule.json',
   COACH_SMS_EMAIL: '9055055216@msg.telus.com',
-  REPLY_TO_ALIAS: 'scottcarpentier+lines@gmail.com'
+  COACH_MMS_EMAIL: '9055055216@mms.telusmobility.com',
+  REPLY_TO_ALIAS: 'scottcarpentier+lines@gmail.com',
+  // Paste your Gemini API key here OR in Apps Script -> Project Settings -> Script Properties -> GEMINI_API_KEY
+  GEMINI_API_KEY: ''
 };
 
 const ROSTER = {
@@ -234,13 +237,115 @@ function syncTextedLinesToFirestore() {
     const messages = thread.getMessages();
     const latestMsg = messages[messages.length - 1];
     const body = latestMsg.getPlainBody() || '';
-    const parsed = parseLinesText(body);
+    let parsed = parseLinesText(body);
+    let sourceType = 'sms_text';
+
+    // Check for screenshot / whiteboard photo attachment (MMS-to-Email or Email)
+    if (!parsed.matchedAny) {
+      const attachments = latestMsg.getAttachments({ includeInlineImages: true, includeAttachments: true }) || [];
+      for (let i = 0; i < attachments.length; i++) {
+        const att = attachments[i];
+        const ct = String(att.getContentType() || '').toLowerCase();
+        if (ct.indexOf('image/') === 0) {
+          const imgParsed = parseLineupImageWithGemini(att);
+          if (imgParsed && imgParsed.matchedAny) {
+            parsed = imgParsed;
+            sourceType = 'mms_screenshot_vision';
+            break;
+          }
+        }
+      }
+    }
 
     if (parsed.matchedAny) {
-      writeLineupToFirestore(targetGame.id, targetGame.title, parsed.lineup, parsed.dressed);
+      writeLineupToFirestore(targetGame.id, targetGame.title, parsed.lineup, parsed.dressed, targetGame.dateIso, sourceType);
       thread.markRead();
+      if (CONFIG.COACH_SMS_EMAIL) {
+        const brief = formatLineupBrief(parsed.lineup).replace(/\n/g, ' | ');
+        const confirmTxt = ('Lines saved (' + (sourceType === 'mms_screenshot_vision' ? 'photo' : 'text') + ') for ' + (targetGame.shortLabel || targetGame.title) + ': ' + brief).substring(0, 155);
+        MailApp.sendEmail({
+          to: CONFIG.COACH_SMS_EMAIL,
+          replyTo: CONFIG.REPLY_TO_ALIAS || undefined,
+          subject: 'Tigers Lines',
+          body: confirmTxt
+        });
+      }
     }
   });
+}
+
+/**
+ * Uses Gemini Flash Vision to read a screenshot or whiteboard photo of the lines!
+ */
+function parseLineupImageWithGemini(attachmentBlob) {
+  const apiKey = CONFIG.GEMINI_API_KEY || PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY') || '';
+  if (!apiKey) {
+    Logger.log('Screenshot attachment detected, but GEMINI_API_KEY is not set in CONFIG or Script Properties.');
+    return null;
+  }
+  try {
+    const mimeType = attachmentBlob.getContentType() || 'image/jpeg';
+    const b64 = Utilities.base64Encode(attachmentBlob.getBytes());
+    const rosterLines = Object.keys(ROSTER).map(num => '#' + num + ' ' + ROSTER[num]).join(', ');
+    const prompt =
+      'Extract the hockey game lineup from this coach screenshot or whiteboard photo for the Aurora Tigers U13A.\n' +
+      'Official Roster: ' + rosterLines + '.\n' +
+      'Map any player first name, last name, nickname, or jersey number to their exact jersey number string from the Official Roster. ' +
+      'If an affiliate / call-up player is listed (or "AP"), use "AP". Leave empty slots as "".\n' +
+      'Return ONLY valid JSON with this exact schema:\n' +
+      '{"f1":{"lw":"","c":"","rw":""},"f2":{"lw":"","c":"","rw":""},"f3":{"lw":"","c":"","rw":""},"d1":{"ld":"","rd":""},"d2":{"ld":"","rd":""},"d3":{"ld":"","rd":""},"goalie":"13"}';
+
+    const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
+    const payload = {
+      contents: [{
+        parts: [
+          { text: prompt },
+          { inline_data: { mime_type: mimeType, data: b64 } }
+        ]
+      }],
+      generationConfig: {
+        temperature: 0.1,
+        responseMimeType: 'application/json'
+      }
+    };
+
+    const resp = UrlFetchApp.fetch(url, {
+      method: 'post',
+      contentType: 'application/json',
+      payload: JSON.stringify(payload),
+      muteHttpExceptions: true
+    });
+    if (resp.getResponseCode() !== 200) {
+      Logger.log('Gemini Vision error: ' + resp.getContentText());
+      return null;
+    }
+    const data = JSON.parse(resp.getContentText());
+    const rawJson = (((data.candidates || [])[0] || {}).content || {}).parts[0].text || '{}';
+    const lu = JSON.parse(rawJson);
+    const lineup = {
+      f1: lu.f1 || { lw: '', c: '', rw: '' },
+      f2: lu.f2 || { lw: '', c: '', rw: '' },
+      f3: lu.f3 || { lw: '', c: '', rw: '' },
+      d1: lu.d1 || { ld: '', rd: '' },
+      d2: lu.d2 || { ld: '', rd: '' },
+      d3: lu.d3 || { ld: '', rd: '' },
+      goalie: String(lu.goalie || '13').replace(/[^0-9]/g, '') || '13'
+    };
+    const dressedSet = new Set();
+    let count = 0;
+    ['f1', 'f2', 'f3', 'd1', 'd2', 'd3'].forEach(u => {
+      Object.values(lineup[u] || {}).forEach(v => {
+        const clean = String(v || '').trim();
+        if (ROSTER[clean]) { dressedSet.add(Number(clean)); count++; }
+        else if (clean.toUpperCase() === 'AP') { count++; }
+      });
+    });
+    if (ROSTER[lineup.goalie]) dressedSet.add(Number(lineup.goalie));
+    return { matchedAny: count >= 3, lineup: lineup, dressed: Array.from(dressedSet) };
+  } catch (e) {
+    Logger.log('parseLineupImageWithGemini exception: ' + e);
+    return null;
+  }
 }
 
 function sendPreGameLineupReminder() {
@@ -351,13 +456,27 @@ function parseLinesText(rawText) {
 }
 
 function getTargetGameInfo() {
+  // 1. If there is a pending/unanalyzed video already in games_library.json, attach to it
   try {
     const resp = UrlFetchApp.fetch(CONFIG.GAMES_LIBRARY_RAW_URL);
     const data = JSON.parse(resp.getContentText());
     const games = data.games || [];
     const pending = games.find(g => String(g.ai_engine || '').includes('Pending'));
-    const target = pending || games[0];
-    return target ? { id: target.id, title: target.title } : null;
+    if (pending) {
+      return { id: pending.id, title: pending.title, dateIso: pending.date || '', shortLabel: pending.opponent || pending.title };
+    }
+    // 2. Otherwise attach to the next upcoming scheduled game (with date_iso so auto_sync.py matches the video automatically once uploaded!)
+    const nextSched = getNextScheduledGameInfo();
+    if (nextSched && nextSched.dateIso) {
+      return {
+        id: 'sched_' + nextSched.dateIso,
+        title: nextSched.dateIso + ' Tigers vs. ' + nextSched.opponent,
+        dateIso: nextSched.dateIso,
+        shortLabel: 'vs ' + nextSched.opponent
+      };
+    }
+    const target = games[0];
+    return target ? { id: target.id, title: target.title, dateIso: target.date || '', shortLabel: target.opponent || target.title } : null;
   } catch (e) {
     return null;
   }
@@ -412,7 +531,7 @@ function toFirestoreValue(val) {
   return { stringValue: String(val) };
 }
 
-function writeLineupToFirestore(gameId, gameTitle, lineup, dressed) {
+function writeLineupToFirestore(gameId, gameTitle, lineup, dressed, dateIso, sourceType) {
   const allIds = Object.keys(ROSTER).map(Number);
   const scratches = dressed.length >= 5 ? allIds.filter(id => !dressed.includes(id)) : [];
   const docUrl =
@@ -421,21 +540,24 @@ function writeLineupToFirestore(gameId, gameTitle, lineup, dressed) {
     '/databases/(default)/documents/lineups/' +
     encodeURIComponent(gameId);
 
-  const payload = {
-    fields: {
-      game_id: { stringValue: gameId },
-      game_title: { stringValue: gameTitle || 'Game' },
-      lineup: toFirestoreValue(lineup),
-      attendance: toFirestoreValue({
-        game_id: gameId,
-        dressed: dressed,
-        scratches: scratches,
-        verified: true,
-        source: 'sms_email_bridge',
-        calibrated_at: new Date().toISOString()
-      })
-    }
+  const fieldsObj = {
+    game_id: { stringValue: gameId },
+    game_title: { stringValue: gameTitle || 'Game' },
+    lineup: toFirestoreValue(lineup),
+    attendance: toFirestoreValue({
+      game_id: gameId,
+      dressed: dressed,
+      scratches: scratches,
+      verified: true,
+      source: sourceType || 'sms_email_bridge',
+      calibrated_at: new Date().toISOString()
+    })
   };
+  if (dateIso) {
+    fieldsObj.date_iso = { stringValue: String(dateIso) };
+  }
+
+  const payload = { fields: fieldsObj };
 
   UrlFetchApp.fetch(docUrl, {
     method: 'patch',
