@@ -13,9 +13,9 @@ const CONFIG = {
   FIREBASE_PROJECT_ID: 'aurora-tigers-u13a',
   PORTAL_WEB_URL: 'https://scottrepository.github.io/U13A-Tigers-2026-2027/',
   GAMES_LIBRARY_RAW_URL: 'https://raw.githubusercontent.com/ScottRepository/U13A-Tigers-2026-2027/main/games_library.json',
-  GAMESHEET_RAW_URL: 'https://raw.githubusercontent.com/ScottRepository/U13A-Tigers-2026-2027/main/gamesheet_league_data.json',
+  TEAMSNAP_SCHEDULE_RAW_URL: 'https://raw.githubusercontent.com/ScottRepository/U13A-Tigers-2026-2027/main/teamsnap_schedule.json',
   COACH_SMS_EMAIL: '',
-  REPLY_TO_ALIAS: ''
+  REPLY_TO_ALIAS: 'scottcarpentier+lines@gmail.com'
 };
 
 const ROSTER = {
@@ -341,12 +341,15 @@ function getTargetGameInfo() {
 
 function getNextScheduledGameInfo() {
   try {
-    const resp = UrlFetchApp.fetch(CONFIG.GAMESHEET_RAW_URL);
+    const resp = UrlFetchApp.fetch(CONFIG.TEAMSNAP_SCHEDULE_RAW_URL);
     const data = JSON.parse(resp.getContentText());
-    const upcoming = (data.upcoming_games || [])[0];
+    const todayIso = Utilities.formatDate(new Date(), 'America/Toronto', 'yyyy-MM-dd');
+    const events = (data.events || []).filter(e => e.eventType !== 'practice' && e.dateIso && e.dateIso >= todayIso);
+    events.sort((a, b) => String(a.dateIso).localeCompare(String(b.dateIso)));
+    const upcoming = events[0];
     if (!upcoming) return null;
     return {
-      opponent: upcoming.opponent || 'Opponent',
+      opponent: upcoming.opponent || upcoming.title || 'Opponent',
       time: upcoming.time || upcoming.date || 'Game Time',
       dateIso: upcoming.dateIso || ''
     };
