@@ -44662,22 +44662,45 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
 
       container.innerHTML = `<iframe id="yt-direct-iframe" class="w-full h-full border-0" src="https://www.youtube.com/embed/${videoId}?enablejsapi=1&autoplay=1&rel=0&playsinline=1&controls=0&iv_load_policy=3&vq=${qParam}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
       const iframeEl = document.getElementById('yt-direct-iframe');
+      let _fbTime = 0;
+      let _fbPlaying = true;
+      let _fbLastMs = performance.now();
+      let _fbRate = 1;
+      const _syncFbClock = () => {
+        const now = performance.now();
+        if (_fbPlaying) _fbTime += ((now - _fbLastMs) / 1000) * _fbRate;
+        _fbLastMs = now;
+      };
       ytPlayer = {
         seekTo: (sec) => {
+          _fbTime = Math.max(0, Number(sec) || 0);
+          _fbLastMs = performance.now();
           if (iframeEl && iframeEl.contentWindow) {
             iframeEl.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'seekTo', args: [sec, true] }), '*');
           }
         },
         playVideo: () => {
+          _fbLastMs = performance.now();
+          _fbPlaying = true;
           if (iframeEl && iframeEl.contentWindow) {
             iframeEl.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
           }
         },
         pauseVideo: () => {
+          _syncFbClock();
+          _fbPlaying = false;
           if (iframeEl && iframeEl.contentWindow) {
             iframeEl.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
           }
         },
+        setPlaybackRate: (r) => {
+          _syncFbClock();
+          _fbRate = Number(r) || 1;
+          if (iframeEl && iframeEl.contentWindow) {
+            iframeEl.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setPlaybackRate', args: [_fbRate] }), '*');
+          }
+        },
+        getPlaybackRate: () => _fbRate,
         setPlaybackQuality: (q) => {
           if (iframeEl && iframeEl.contentWindow) {
             iframeEl.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setPlaybackQuality', args: [q] }), '*');
@@ -44685,14 +44708,21 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         },
         loadVideoById: (opt) => {
           const vid = typeof opt === 'string' ? opt : (opt.videoId || opt);
-          if (iframeEl) iframeEl.src = `https://www.youtube.com/embed/${vid}?enablejsapi=1&autoplay=1&rel=0&playsinline=1&controls=0&iv_load_policy=3&vq=${encodeURIComponent(currentVideoQuality || 'hd1080')}`;
+          const st = (typeof opt === 'object' && opt.startSeconds) ? Number(opt.startSeconds) : 0;
+          _fbTime = st;
+          _fbPlaying = true;
+          _fbLastMs = performance.now();
+          if (iframeEl) iframeEl.src = `https://www.youtube.com/embed/${vid}?enablejsapi=1&autoplay=1&start=${Math.floor(st)}&rel=0&playsinline=1&controls=0&iv_load_policy=3&vq=${encodeURIComponent(currentVideoQuality || 'hd1080')}`;
         },
         cueVideoById: (opt) => {
           const vid = typeof opt === 'string' ? opt : (opt.videoId || opt);
+          _fbTime = 0;
+          _fbPlaying = false;
+          _fbLastMs = performance.now();
           if (iframeEl) iframeEl.src = `https://www.youtube.com/embed/${vid}?enablejsapi=1&autoplay=0&rel=0&playsinline=1&controls=0&iv_load_policy=3&vq=${encodeURIComponent(currentVideoQuality || 'hd1080')}`;
         },
-        getCurrentTime: () => getThrottledPlayerTime() || 0,
-        getPlayerState: () => 1,
+        getCurrentTime: () => { _syncFbClock(); return _fbTime; },
+        getPlayerState: () => (_fbPlaying ? 1 : 2),
         setVolume: (val) => {},
         unMute: () => {},
         destroy: () => { if (container) container.innerHTML = ''; }
@@ -46599,32 +46629,54 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
 
       const seekInitiatedAt = performance.now();
       let seekConfirmed = false;
+      let fallbackClockStartMs = null;
 
       shiftStopTimer = setInterval(() => {
-        if (!isPlayerReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
+        if (!isPlayerReady || !ytPlayer) return;
 
-        const cur = Number(ytPlayer.getCurrentTime() || 0);
+        let cur = 0;
+        try {
+          cur = (typeof ytPlayer.getCurrentTime === 'function') ? Number(ytPlayer.getCurrentTime() || 0) : 0;
+        } catch (e) {
+          cur = 0;
+        }
         const elapsedMs = performance.now() - seekInitiatedAt;
         const pState = (typeof ytPlayer.getPlayerState === 'function') ? ytPlayer.getPlayerState() : 1;
+        const rate = (typeof ytPlayer.getPlaybackRate === 'function') ? (Number(ytPlayer.getPlaybackRate()) || 1) : 1;
 
-        // Wait until the player actually enters the clip window (up to 10s for cross-game video loads)
+        const inClipWindow = (cur >= effectiveStart - 3 && cur < effectiveEnd + 10);
         if (!seekConfirmed) {
           if (cur >= effectiveStart - 3 && cur < effectiveEnd - 0.15) {
             seekConfirmed = true;
-          } else if (elapsedMs > 10000 && pState === 1 && cur >= effectiveStart - 3) {
+            fallbackClockStartMs = performance.now() - Math.max(0, (cur - effectiveStart) * 1000 / rate);
+          } else if (elapsedMs > 2500 && (pState === 1 || pState === undefined)) {
             seekConfirmed = true;
+            fallbackClockStartMs = performance.now() - Math.max(0, (elapsedMs - 1000));
           } else {
             return;
           }
         }
 
-        const clipElapsed = Math.max(0, Math.min(clipTotalDur, cur - effectiveStart));
+        if (pState === 2) {
+          fallbackClockStartMs = null;
+          return;
+        } else if (fallbackClockStartMs === null) {
+          const baseElapsed = inClipWindow ? Math.max(0, cur - effectiveStart) : 0;
+          fallbackClockStartMs = performance.now() - (baseElapsed * 1000 / rate);
+        }
+
+        const wallElapsed = ((performance.now() - fallbackClockStartMs) / 1000) * rate;
+        const clipElapsed = inClipWindow
+          ? Math.max(0, Math.min(clipTotalDur, cur - effectiveStart))
+          : Math.max(0, Math.min(clipTotalDur, wallElapsed));
+
         const pct = Math.min(100, Math.max(0, Math.round((clipElapsed / clipTotalDur) * 100)));
-        const rem = Math.max(0, Math.ceil(effectiveEnd - cur));
+        const rem = Math.max(0, Math.ceil(clipTotalDur - clipElapsed));
         if (progressTime) progressTime.innerText = `${fmtClipSec(clipElapsed)} / ${fmtClipSec(clipTotalDur)} • ${rem}s left`;
         if (progressBar) progressBar.style.width = `${pct}%`;
 
-        if (cur >= effectiveEnd - 0.15) {
+        const reachedEnd = inClipWindow ? (cur >= effectiveEnd - 0.15) : (wallElapsed >= clipTotalDur);
+        if (reachedEnd) {
           if (isReelMode) {
             clearInterval(shiftStopTimer);
             shiftStopTimer = null;
@@ -46633,7 +46685,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
           }
           if (progressBar) progressBar.style.width = '100%';
           if (progressTime) progressTime.innerText = `${fmtClipSec(clipTotalDur)} / ${fmtClipSec(clipTotalDur)} • Done`;
-          ytPlayer.pauseVideo();
+          try { if (typeof ytPlayer.pauseVideo === 'function') ytPlayer.pauseVideo(); } catch (e) {}
           if (ppBtn) ppBtn.innerText = "▶️";
           if (overlayPill) overlayPill.classList.add('hidden');
           clearInterval(shiftStopTimer);
