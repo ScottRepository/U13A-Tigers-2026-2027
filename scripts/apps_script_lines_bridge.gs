@@ -11,6 +11,7 @@ const CONFIG = {
   PORTAL_WEB_URL: 'https://scottrepository.github.io/U13A-Tigers-2026-2027/',
   GAMES_LIBRARY_RAW_URL: 'https://raw.githubusercontent.com/ScottRepository/U13A-Tigers-2026-2027/main/games_library.json',
   TEAMSNAP_SCHEDULE_RAW_URL: 'https://raw.githubusercontent.com/ScottRepository/U13A-Tigers-2026-2027/main/teamsnap_schedule.json',
+  GAMESHEET_RAW_URL: 'https://raw.githubusercontent.com/ScottRepository/U13A-Tigers-2026-2027/main/gamesheet_league_data.json',
   COACH_SMS_EMAIL: '9055055216@msg.telus.com',
   REPLY_TO_ALIAS: 'scottcarpentier+lines@gmail.com',
   GEMINI_API_KEY: ''
@@ -345,6 +346,11 @@ function syncTextedLinesToFirestore() {
           const confirmTxt = ('Saved for ' + (targetGame.shortLabel || targetGame.title) + ': ' + brief + pNote).substring(0, 155);
           MailApp.sendEmail({ to: CONFIG.COACH_SMS_EMAIL, replyTo: CONFIG.REPLY_TO_ALIAS || undefined, subject: 'Tigers Lines', body: confirmTxt });
         }
+        // If this is a pre-game lineup (not a past game post-check), send Coach an opposing team scouting + AI game plan!
+        const todayIso = Utilities.formatDate(new Date(), 'America/Toronto', 'yyyy-MM-dd');
+        if (!parsed.periodChanges && (!targetGame.dateIso || targetGame.dateIso >= todayIso)) {
+          sendPreGameOpponentScoutToCoach(targetGame, msg.getFrom());
+        }
       } else {
         Logger.log('Skipped message ' + msgId + ' from ' + fromStr);
       }
@@ -359,6 +365,103 @@ function syncTextedLinesToFirestore() {
       processedIds = trimmed;
     }
     props.setProperty('PROCESSED_LINE_MSG_IDS_V1', JSON.stringify(processedIds));
+  }
+}
+
+function findOpponentScoutingEntry(opponentHint) {
+  try {
+    const resp = UrlFetchApp.fetch(CONFIG.GAMESHEET_RAW_URL, { muteHttpExceptions: true });
+    if (resp.getResponseCode() !== 200) return null;
+    const data = JSON.parse(resp.getContentText());
+    const teams = data.teams || {};
+    const cleanHint = String(opponentHint || '').replace(/^vs\.?\s+/i, '').toLowerCase().trim();
+    const words = cleanHint.split(/\s+/).filter(function(w) { return w.length >= 3 && w !== 'tigers' && w !== 'u13a'; });
+    const keys = Object.keys(teams);
+    for (let i = 0; i < keys.length; i++) {
+      const t = teams[keys[i]];
+      const hay = (String(t.teamName || '') + ' ' + String(t.shortName || '')).toLowerCase();
+      if (words.some(function(w) { return hay.indexOf(w) !== -1; })) {
+        return t;
+      }
+    }
+    return null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function sendPreGameOpponentScoutToCoach(targetGame, senderFromHeader) {
+  const oppHint = targetGame.shortLabel || targetGame.title || '';
+  const opp = findOpponentScoutingEntry(oppHint);
+  if (!opp) return;
+
+  const rec = opp.record || {};
+  const st = opp.stats || {};
+  const sp = opp.specialTeams || {};
+  const h2h = opp.headToHead || {};
+  const danger = Array.isArray(opp.dangerPlayers) && opp.dangerPlayers.length ? opp.dangerPlayers[0] : null;
+  const recent = Array.isArray(opp.last5Games)
+    ? opp.last5Games.slice(0, 3).map(function(g) { return (g.result || '') + ' ' + (g.score || '') + ' vs ' + (g.opp || ''); }).join(', ')
+    : '';
+
+  const statsLine = (opp.shortName || opp.teamName) + ' (' + (rec.w || 0) + '-' + (rec.l || 0) + '-' + (rec.t || 0) + ', ' + (rec.pts || 0) + 'pts): GF ' + (st.gf || 0) + ' GA ' + (st.ga || 0) + ' | PP ' + (sp.ppPct || '-') + ' PK ' + (sp.pkPct || '-') + ' | PIM/G ' + (st.pimPg || '-');
+
+  let aiSummary = '';
+  try {
+    const aiPrompt =
+      'You are an assistant hockey coach for Aurora Tigers U13A. Write a concise 1-sentence tactical scouting summary (max 145 characters, plain text, no URLs) of what to expect vs ' + opp.teamName + '.\n' +
+      'Stats: ' + statsLine + '\n' +
+      'Tendency: ' + (sp.tendency || '') + '\n' +
+      (h2h.summary ? ('Last H2H: ' + h2h.summary + '\n') : '') +
+      (danger ? ('Top Scorer: ' + danger.name + ' (' + danger.pts + 'pts): ' + danger.threat + '\n') : '') +
+      (recent ? ('Recent: ' + recent + '\n') : '') +
+      'Return JSON: {"summary":"..."}';
+    const aiRes = callGeminiJson(aiPrompt, null);
+    if (aiRes && aiRes.summary) aiSummary = String(aiRes.summary).trim();
+  } catch (e) {}
+
+  if (!aiSummary) {
+    aiSummary = (Array.isArray(opp.coachKeys) && opp.coachKeys[0]) ? opp.coachKeys[0] : (sp.tendency || 'Stay disciplined and win slot battles.');
+  }
+
+  // Send SMS segments (<155 chars each, no URLs) to Coach Telus phone
+  if (CONFIG.COACH_SMS_EMAIL) {
+    Utilities.sleep(1500);
+    MailApp.sendEmail({
+      to: CONFIG.COACH_SMS_EMAIL,
+      replyTo: CONFIG.REPLY_TO_ALIAS || undefined,
+      subject: 'Tigers Scout',
+      body: ('SCOUT: ' + statsLine).substring(0, 155)
+    });
+    Utilities.sleep(1500);
+    MailApp.sendEmail({
+      to: CONFIG.COACH_SMS_EMAIL,
+      replyTo: CONFIG.REPLY_TO_ALIAS || undefined,
+      subject: 'Tigers Scout',
+      body: ('AI PLAN: ' + aiSummary).substring(0, 155)
+    });
+  }
+
+  // If Coach emailed from a regular email address (e.g. johnbarfitt@rogers.com), also send full formatted scout email!
+  const fromEmailMatch = String(senderFromHeader || '').match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
+  const replyEmail = fromEmailMatch ? fromEmailMatch[0].toLowerCase() : '';
+  if (replyEmail && replyEmail.indexOf('msg.telus.com') === -1 && replyEmail.indexOf('scottcarpentier') === -1) {
+    const fullEmailBody =
+      'Pre-Game Scouting Report: ' + opp.teamName + '\n' +
+      'Record: ' + (rec.w || 0) + 'W - ' + (rec.l || 0) + 'L - ' + (rec.t || 0) + 'T (' + (rec.pts || 0) + ' pts)\n' +
+      'Goals For / Against: ' + (st.gf || 0) + ' GF / ' + (st.ga || 0) + ' GA (' + (st.diff || '0') + ')\n' +
+      'Special Teams: PP ' + (sp.ppPct || '-') + ' (' + (sp.ppGoals || 0) + '/' + (sp.ppOpps || 0) + ') | PK ' + (sp.pkPct || '-') + ' | PIM/G: ' + (st.pimPg || '-') + '\n' +
+      (h2h.summary ? ('Head-to-Head: ' + h2h.summary + '\n') : '') +
+      (danger ? ('Watch Out For: ' + danger.name + ' (' + danger.g + 'G, ' + danger.a + 'A, ' + danger.pts + ' PTS) - ' + danger.threat + '\n') : '') +
+      (recent ? ('Recent Games: ' + recent + '\n') : '') +
+      '\nAI Game Plan:\n' + aiSummary + '\n\n' +
+      ((Array.isArray(opp.coachKeys) && opp.coachKeys.length) ? ('Keys to the Game:\n- ' + opp.coachKeys.join('\n- ')) : '');
+    MailApp.sendEmail({
+      to: replyEmail,
+      replyTo: CONFIG.REPLY_TO_ALIAS || undefined,
+      subject: 'Tigers Pre-Game Scout: ' + opp.teamName,
+      body: fullEmailBody
+    });
   }
 }
 
