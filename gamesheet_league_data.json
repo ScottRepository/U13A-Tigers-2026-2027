@@ -1905,32 +1905,87 @@
       "gameSheetCode": "U13A-RS-174",
       "gameSheetUrl": "https://gamesheetstats.com/seasons/15490/teams/534191/schedule",
       "record": {
-        "gp": 16,
+        "gp": 17,
         "w": 12,
         "l": 3,
-        "t": 1,
-        "pts": 25,
-        "winPct": ".750"
+        "t": 2,
+        "pts": 26,
+        "winPct": ".706"
       },
       "stats": {
-        "gf": 57,
-        "ga": 25,
+        "gf": 59,
+        "ga": 27,
         "diff": "+32",
-        "gpg": "3.56",
-        "gapg": "1.56",
-        "pim": 68,
-        "pimPg": "4.2"
+        "gpg": "3.47",
+        "gapg": "1.59",
+        "pim": 76,
+        "pimPg": "4.5"
       },
       "specialTeams": {
-        "ppPct": "21.6%",
+        "ppPct": "19.5%",
         "ppGoals": 8,
-        "ppOpps": 37,
-        "pkPct": "88.2%",
+        "ppOpps": 41,
+        "pkPct": "86.8%",
         "shGoals": 3,
         "shAllowed": 6,
         "tendency": "Fast-paced offensive transitions and high forecheck pressure."
       },
       "last5Games": [
+        {
+          "gameId": 3224003,
+          "gameCode": "U13A-RS-184",
+          "date": "Dec 9, 2026",
+          "location": "East Bayfield (Purple)",
+          "opp": "Upper York Admirals",
+          "vsAt": "vs",
+          "score": "2-2",
+          "result": "T",
+          "gf": 2,
+          "ga": 2,
+          "ppGoals": 0,
+          "ppOpps": 4,
+          "pkGoalsAllowed": 1,
+          "pkOpps": 4,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 8,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "01:22",
+              "team": "self",
+              "teamName": "Barrie Colts U13-1 A White",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "00:43",
+              "team": "self",
+              "teamName": "Barrie Colts U13-1 A White",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "02:12",
+              "team": "opp",
+              "teamName": "Upper York Admirals U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "04:44",
+              "team": "opp",
+              "teamName": "Upper York Admirals U13 A",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Home GameSheet regular season box score"
+        },
         {
           "gameId": 3213597,
           "gameCode": "U13A-RS-157",
@@ -2118,117 +2173,6 @@
           ],
           "penaltyLog": [],
           "notes": "Home GameSheet regular season box score"
-        },
-        {
-          "gameId": 3173778,
-          "gameCode": "U13A-RS-174",
-          "date": "Nov 16, 2026",
-          "location": "Peggy Hill (Arena 2)",
-          "opp": "Aurora Tigers",
-          "vsAt": "vs",
-          "score": "11-0",
-          "result": "W",
-          "gf": 11,
-          "ga": 0,
-          "ppGoals": 0,
-          "ppOpps": 0,
-          "pkGoalsAllowed": 0,
-          "pkOpps": 2,
-          "shotsFor": 0,
-          "shotsAgainst": 0,
-          "pim": 4,
-          "goalLog": [
-            {
-              "type": "goal",
-              "period": 1,
-              "clockTime": "04:50",
-              "team": "self",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "13:48",
-              "team": "self",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "08:12",
-              "team": "self",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "04:27",
-              "team": "self",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "01:07",
-              "team": "self",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "00:01",
-              "team": "self",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "10:55",
-              "team": "self",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "10:17",
-              "team": "self",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "04:03",
-              "team": "self",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "01:38",
-              "team": "self",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "00:45",
-              "team": "self",
-              "teamName": "Barrie Colts U13-1 A White",
-              "scorer": ""
-            }
-          ],
-          "penaltyLog": [],
-          "notes": "Home GameSheet regular season box score"
         }
       ],
       "dangerPlayers": [
@@ -2275,32 +2219,87 @@
       "gameSheetCode": "U13A-RS-083",
       "gameSheetUrl": "https://gamesheetstats.com/seasons/15490/teams/534243/schedule",
       "record": {
-        "gp": 15,
+        "gp": 16,
         "w": 6,
         "l": 5,
-        "t": 4,
-        "pts": 16,
-        "winPct": ".400"
+        "t": 5,
+        "pts": 17,
+        "winPct": ".375"
       },
       "stats": {
-        "gf": 51,
-        "ga": 44,
+        "gf": 53,
+        "ga": 46,
         "diff": "+7",
-        "gpg": "3.40",
-        "gapg": "2.93",
-        "pim": 122,
+        "gpg": "3.31",
+        "gapg": "2.88",
+        "pim": 130,
         "pimPg": "8.1"
       },
       "specialTeams": {
-        "ppPct": "23.1%",
-        "ppGoals": 12,
-        "ppOpps": 52,
-        "pkPct": "78.7%",
+        "ppPct": "23.2%",
+        "ppGoals": 13,
+        "ppOpps": 56,
+        "pkPct": "80.0%",
         "shGoals": 1,
         "shAllowed": 10,
         "tendency": "Physical grinding squad; heavy hits along boards."
       },
       "last5Games": [
+        {
+          "gameId": 3224003,
+          "gameCode": "U13A-RS-184",
+          "date": "Dec 9, 2026",
+          "location": "East Bayfield (Purple)",
+          "opp": "Barrie Colts",
+          "vsAt": "@",
+          "score": "2-2",
+          "result": "T",
+          "gf": 2,
+          "ga": 2,
+          "ppGoals": 1,
+          "ppOpps": 4,
+          "pkGoalsAllowed": 0,
+          "pkOpps": 4,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 8,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "01:22",
+              "team": "opp",
+              "teamName": "Barrie Colts U13-1 A White",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "00:43",
+              "team": "opp",
+              "teamName": "Barrie Colts U13-1 A White",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 2,
+              "clockTime": "02:12",
+              "team": "self",
+              "teamName": "Upper York Admirals U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "04:44",
+              "team": "self",
+              "teamName": "Upper York Admirals U13 A",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Away GameSheet regular season box score"
+        },
         {
           "gameId": 3216374,
           "gameCode": "U13A-RS-160",
@@ -2595,61 +2594,6 @@
               "clockTime": "03:33",
               "team": "self",
               "teamName": "Upper York Admirals U13 A",
-              "scorer": ""
-            }
-          ],
-          "penaltyLog": [],
-          "notes": "Away GameSheet regular season box score"
-        },
-        {
-          "gameId": 3195321,
-          "gameCode": "U13A-RS-010",
-          "date": "Nov 26, 2026",
-          "location": "Eastview (Eastview)",
-          "opp": "Barrie Colts U13-2 A Blue",
-          "vsAt": "@",
-          "score": "2-2",
-          "result": "T",
-          "gf": 2,
-          "ga": 2,
-          "ppGoals": 1,
-          "ppOpps": 2,
-          "pkGoalsAllowed": 0,
-          "pkOpps": 4,
-          "shotsFor": 0,
-          "shotsAgainst": 0,
-          "pim": 8,
-          "goalLog": [
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "10:55",
-              "team": "opp",
-              "teamName": "Barrie Colts U13-2 A Blue",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "02:55",
-              "team": "self",
-              "teamName": "Upper York Admirals U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "02:00",
-              "team": "self",
-              "teamName": "Upper York Admirals U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "07:56",
-              "team": "opp",
-              "teamName": "Barrie Colts U13-2 A Blue",
               "scorer": ""
             }
           ],
@@ -7151,5 +7095,5 @@
       ]
     }
   },
-  "lastSynced": "2026-12-10T00:10:09.447440Z"
+  "lastSynced": "2026-12-10T09:59:42.922427Z"
 }
