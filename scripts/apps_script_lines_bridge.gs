@@ -295,7 +295,6 @@ function parseLineupImageWithGemini(attachmentBlob) {
       'Return ONLY valid JSON with this exact schema:\n' +
       '{"f1":{"lw":"","c":"","rw":""},"f2":{"lw":"","c":"","rw":""},"f3":{"lw":"","c":"","rw":""},"d1":{"ld":"","rd":""},"d2":{"ld":"","rd":""},"d3":{"ld":"","rd":""},"goalie":"13"}';
 
-    const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
     const payload = {
       contents: [{
         parts: [
@@ -309,14 +308,20 @@ function parseLineupImageWithGemini(attachmentBlob) {
       }
     };
 
-    const resp = UrlFetchApp.fetch(url, {
-      method: 'post',
-      contentType: 'application/json',
-      payload: JSON.stringify(payload),
-      muteHttpExceptions: true
-    });
-    if (resp.getResponseCode() !== 200) {
-      Logger.log('Gemini Vision error: ' + resp.getContentText());
+    const modelsToTry = ['gemini-3.5-flash', 'gemini-3.5-flash-lite'];
+    let resp = null;
+    for (let m = 0; m < modelsToTry.length; m++) {
+      const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + modelsToTry[m] + ':generateContent?key=' + encodeURIComponent(apiKey);
+      resp = UrlFetchApp.fetch(url, {
+        method: 'post',
+        contentType: 'application/json',
+        payload: JSON.stringify(payload),
+        muteHttpExceptions: true
+      });
+      if (resp.getResponseCode() === 200) break;
+    }
+    if (!resp || resp.getResponseCode() !== 200) {
+      Logger.log('Gemini Vision error: ' + (resp ? resp.getContentText() : 'no response'));
       return null;
     }
     const data = JSON.parse(resp.getContentText());
