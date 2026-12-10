@@ -553,10 +553,16 @@ CRITICAL COACH ATTENDANCE DIRECTIVE (ABSENT / SCRATCHED PLAYERS):
 
     line_section = ""
     if verified_lines:
+        p_changes = str(verified_lines.get("period_changes") or "").strip()
+        p_changes_line = (
+            f"\n- IN-GAME PERIOD 2 / PERIOD 3 LINE CHANGES FROM COACH: {p_changes}\n"
+            "  (Apply these exact Period 2 / Period 3 adjustments when identifying players on P2 and P3 shifts!)"
+            if p_changes else ""
+        )
         line_section = f"""
 COACH CONFIRMED PRIMARY LINE COMBINATIONS (PRIORITIZE THESE TRIOS & PAIRS):
 - Forward Lines: {json.dumps(verified_lines.get('forward_lines', {}))}
-- Defense Pairs: {json.dumps(verified_lines.get('defense_pairs', {}))}
+- Defense Pairs: {json.dumps(verified_lines.get('defense_pairs', {}))}{p_changes_line}
 - When identifying skaters, prioritize these confirmed regular unit combinations.
 """
 
@@ -1949,6 +1955,7 @@ def run_sync():
                 "defense_pairs": {k: lu[k] for k in ("d1", "d2", "d3") if k in lu},
                 "goalie": lu.get("goalie", ""),
                 "aps": lu.get("aps", []),
+                "period_changes": cloud_doc.get("period_changes") or lu.get("period_changes") or "",
             }
             att = cloud_doc.get("attendance") or {}
             if isinstance(att.get("scratches"), list) and att["scratches"]:
