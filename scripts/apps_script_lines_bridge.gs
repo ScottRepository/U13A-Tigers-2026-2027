@@ -37,6 +37,34 @@ function runAllFiveMinuteTasks() {
   syncTextedLinesToFirestore();
   sendNewHomeworkEmailAlerts();
   sendPreGameCoachReminderIfDue();
+  sendPostGameCoachLineCheckIfDue();
+}
+
+function setLastPromptedGameContext(gameObj) {
+  if (!gameObj || !gameObj.id) return;
+  try {
+    PropertiesService.getScriptProperties().setProperty('LAST_PROMPTED_GAME_V1', JSON.stringify({
+      id: gameObj.id,
+      title: gameObj.title || 'Game',
+      dateIso: gameObj.dateIso || '',
+      shortLabel: gameObj.shortLabel || gameObj.title || 'Game',
+      isUploadedVideo: Boolean(gameObj.isUploadedVideo),
+      ts: Date.now()
+    }));
+  } catch (e) {}
+}
+
+function getLineupForGameFromFirestore(gameId) {
+  if (!gameId) return null;
+  try {
+    const url = 'https://firestore.googleapis.com/v1/projects/' + CONFIG.FIREBASE_PROJECT_ID + '/databases/(default)/documents/lineups/' + encodeURIComponent(gameId);
+    const resp = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+    if (resp.getResponseCode() !== 200) return null;
+    const doc = JSON.parse(resp.getContentText());
+    return fromFirestoreValue(doc.fields && doc.fields.lineup);
+  } catch (e) {
+    return null;
+  }
 }
 
 function getLastConfirmedLineupFromFirestore() {
@@ -115,7 +143,100 @@ function sendPreGameCoachReminderIfDue() {
     subject: 'Tigers Lines',
     body: msg2
   });
+  setLastPromptedGameContext({
+    id: 'sched_' + todayIso,
+    title: todayIso + ' Tigers vs. ' + next.opponent,
+    dateIso: todayIso,
+    shortLabel: 'vs ' + next.opponent,
+    isUploadedVideo: false
+  });
   props.setProperty('COACH_REMINDER_SENT_' + todayIso, '1');
+}
+
+function parsePuckDropDecimalHour(timeStr) {
+  const m = String(timeStr || '').match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+  if (!m) return 17.0; // Default 5:00 PM if unparsed
+  let hr = parseInt(m[1], 10);
+  const min = parseInt(m[2], 10) || 0;
+  const ampm = m[3].toUpperCase();
+  if (ampm === 'PM' && hr < 12) hr += 12;
+  if (ampm === 'AM' && hr === 12) hr = 0;
+  return hr + (min / 60);
+}
+
+/**
+ * Automatically texts Coach ~2 hours after puck drop asking if lines stayed the same or changed in P2 / P3!
+ */
+function sendPostGameCoachLineCheckIfDue() {
+  if (!CONFIG.COACH_SMS_EMAIL) return;
+  const now = new Date();
+  const todayIso = Utilities.formatDate(now, 'America/Toronto', 'yyyy-MM-dd');
+  const props = PropertiesService.getScriptProperties();
+  if (props.getProperty('POSTGAME_LINE_CHECK_SENT_' + todayIso)) return;
+
+  const todayGame = getScheduledGameForDate(todayIso);
+  if (!todayGame) return;
+
+  const curHr = Number(Utilities.formatDate(now, 'America/Toronto', 'H')) + (Number(Utilities.formatDate(now, 'America/Toronto', 'm')) / 60);
+  const startHr = parsePuckDropDecimalHour(todayGame.time);
+  // Wait until 2.0 hours after scheduled puck drop (and never text after 10:45 PM)
+  if (curHr < startHr + 2.0 || curHr > 22.75) return;
+
+  const uploaded = findUploadedGameByDate(todayIso);
+  const targetCtx = uploaded
+    ? { id: uploaded.id, title: uploaded.title, dateIso: todayIso, shortLabel: 'vs ' + todayGame.opponent, isUploadedVideo: true }
+    : { id: 'sched_' + todayIso, title: todayIso + ' Tigers vs. ' + todayGame.opponent, dateIso: todayIso, shortLabel: 'vs ' + todayGame.opponent, isUploadedVideo: false };
+
+  const msg = ('Post-game check vs ' + todayGame.opponent + ': Did lines stay the same all game, or any P2/P3 changes? Reply "same" or what changed!').substring(0, 155);
+  MailApp.sendEmail({
+    to: CONFIG.COACH_SMS_EMAIL,
+    replyTo: CONFIG.REPLY_TO_ALIAS || undefined,
+    subject: 'Tigers Lines',
+    body: msg
+  });
+  setLastPromptedGameContext(targetCtx);
+  props.setProperty('POSTGAME_LINE_CHECK_SENT_' + todayIso, '1');
+}
+
+/**
+ * 1-CLICK NOW: Select `sendOrangevilleLineCheckSmsNow` in top bar & click Run to text Coach right now about Sunday Dec 6 vs Orangeville!
+ */
+function sendOrangevilleLineCheckSmsNow() {
+  if (!CONFIG.COACH_SMS_EMAIL) return;
+  const gameId = 'game_rQMPenbJjSA';
+  const existingLu = getLineupForGameFromFirestore(gameId) || {
+    f1: { lw: '3', c: '9', rw: '5' },
+    f2: { lw: '10', c: '23', rw: '11' },
+    f3: { lw: '16', c: '18', rw: '7' },
+    d1: { ld: '28', rd: '27' },
+    d2: { ld: '97', rd: '21' },
+    d3: { ld: '76', rd: 'AP' },
+    goalie: '13'
+  };
+  const brief = formatLineupBrief(existingLu).replace(/\n/g, ' | ');
+  const msg1 = ('Hi Coach! Verify Dec 6 Orangeville lines? ' + brief).substring(0, 155);
+  const msg2 = 'Reply "good" if right, or text any fixes or P2/P3 line changes (or a photo) so we can update the game clips!';
+
+  MailApp.sendEmail({
+    to: CONFIG.COACH_SMS_EMAIL,
+    replyTo: CONFIG.REPLY_TO_ALIAS || undefined,
+    subject: 'Tigers Lines',
+    body: msg1
+  });
+  Utilities.sleep(1500);
+  MailApp.sendEmail({
+    to: CONFIG.COACH_SMS_EMAIL,
+    replyTo: CONFIG.REPLY_TO_ALIAS || undefined,
+    subject: 'Tigers Lines',
+    body: msg2
+  });
+  setLastPromptedGameContext({
+    id: gameId,
+    title: '2026-12-06 Tigers 1 Vs. Orangeville 11',
+    dateIso: '2026-12-06',
+    shortLabel: 'Dec 6 vs Orangeville',
+    isUploadedVideo: true
+  });
 }
 
 /**
@@ -230,39 +351,65 @@ function syncTextedLinesToFirestore() {
   const threads = GmailApp.search(CONFIG.GMAIL_SEARCH_QUERY, 0, 10);
   if (!threads.length) return;
 
-  const targetGame = getTargetGameInfo();
-  if (!targetGame || !targetGame.id) return;
-
   threads.forEach(thread => {
     const messages = thread.getMessages();
     const latestMsg = messages[messages.length - 1];
-    const body = latestMsg.getPlainBody() || '';
-    let parsed = parseLinesText(body);
+    const body = (latestMsg.getPlainBody() || '').trim();
+    const targetGame = resolveReplyTargetGame(body);
+    if (!targetGame || !targetGame.id) return;
+
+    const baseLineup = getLineupForGameFromFirestore(targetGame.id) || (getLastConfirmedLineupFromFirestore() || {}).lineup || null;
+    let parsed = null;
     let sourceType = 'sms_text';
 
-    // Check for screenshot / whiteboard photo attachment (MMS-to-Email or Email)
-    if (!parsed.matchedAny) {
-      const attachments = latestMsg.getAttachments({ includeInlineImages: true, includeAttachments: true }) || [];
-      for (let i = 0; i < attachments.length; i++) {
-        const att = attachments[i];
-        const ct = String(att.getContentType() || '').toLowerCase();
-        if (ct.indexOf('image/') === 0) {
-          const imgParsed = parseLineupImageWithGemini(att);
-          if (imgParsed && imgParsed.matchedAny) {
-            parsed = imgParsed;
-            sourceType = 'mms_screenshot_vision';
-            break;
-          }
+    // 1. Check for screenshot / whiteboard photo attachment first
+    const attachments = latestMsg.getAttachments({ includeInlineImages: true, includeAttachments: true }) || [];
+    for (let i = 0; i < attachments.length; i++) {
+      const att = attachments[i];
+      const ct = String(att.getContentType() || '').toLowerCase();
+      if (ct.indexOf('image/') === 0) {
+        const imgParsed = parseLineupImageWithGemini(att);
+        if (imgParsed && imgParsed.matchedAny) {
+          parsed = imgParsed;
+          sourceType = 'mms_screenshot_vision';
+          break;
         }
       }
     }
 
-    if (parsed.matchedAny) {
-      writeLineupToFirestore(targetGame.id, targetGame.title, parsed.lineup, parsed.dressed, targetGame.dateIso, sourceType);
+    // 2. If text mentions P2/P3 changes, swaps, or natural language, let Gemini parse starting lineup + period_changes!
+    const mentionsPeriodOrNatural = /\b(p2|p3|2nd|3rd|second|third|period|swap|swapped|move|moved|switch|switched|shortened|bench|actually|instead|good|correct|accurate)\b/i.test(body);
+    if (!parsed && body) {
+      if (mentionsPeriodOrNatural) {
+        parsed = parseCoachNaturalReplyWithGemini(body, baseLineup);
+        if (parsed && parsed.matchedAny) sourceType = 'sms_gemini_nl';
+      }
+      if (!parsed || !parsed.matchedAny) {
+        parsed = parseLinesText(body, baseLineup);
+      }
+      if ((!parsed || !parsed.matchedAny) && body.length >= 3) {
+        parsed = parseCoachNaturalReplyWithGemini(body, baseLineup);
+        if (parsed && parsed.matchedAny) sourceType = 'sms_gemini_nl';
+      }
+    }
+
+    if (parsed && parsed.matchedAny) {
+      const triggerRescan = Boolean(targetGame.isUploadedVideo && parsed.changedFromBaseline !== false);
+      writeLineupToFirestore(
+        targetGame.id,
+        targetGame.title,
+        parsed.lineup,
+        parsed.dressed,
+        targetGame.dateIso,
+        sourceType,
+        parsed.periodChanges || '',
+        triggerRescan
+      );
       thread.markRead();
       if (CONFIG.COACH_SMS_EMAIL) {
+        const pNote = parsed.periodChanges ? (' | P2/P3: ' + parsed.periodChanges) : '';
         const brief = formatLineupBrief(parsed.lineup).replace(/\n/g, ' | ');
-        const confirmTxt = ('Lines saved (' + (sourceType === 'mms_screenshot_vision' ? 'photo' : 'text') + ') for ' + (targetGame.shortLabel || targetGame.title) + ': ' + brief).substring(0, 155);
+        const confirmTxt = ('Saved for ' + (targetGame.shortLabel || targetGame.title) + ': ' + brief + pNote).substring(0, 155);
         MailApp.sendEmail({
           to: CONFIG.COACH_SMS_EMAIL,
           replyTo: CONFIG.REPLY_TO_ALIAS || undefined,
@@ -272,6 +419,82 @@ function syncTextedLinesToFirestore() {
       }
     }
   });
+}
+
+function parseCoachNaturalReplyWithGemini(rawText, baseLineup) {
+  const apiKey = CONFIG.GEMINI_API_KEY || PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY') || '';
+  const fallbackBase = baseLineup || {
+    f1: { lw: '3', c: '9', rw: '5' },
+    f2: { lw: '10', c: '23', rw: '11' },
+    f3: { lw: '16', c: '18', rw: '7' },
+    d1: { ld: '28', rd: '27' },
+    d2: { ld: '97', rd: '21' },
+    d3: { ld: '76', rd: 'AP' },
+    goalie: '13'
+  };
+  const cleanLower = String(rawText || '').trim().toLowerCase();
+  if (/^(good|looks good|all good|yes|yep|yup|correct|accurate|same|same all game|no changes|unchanged)[.!?\s]*$/.test(cleanLower)) {
+    const dSet = [];
+    ['f1', 'f2', 'f3', 'd1', 'd2', 'd3'].forEach(u => {
+      Object.values(fallbackBase[u] || {}).forEach(v => { if (ROSTER[String(v)]) dSet.push(Number(v)); });
+    });
+    if (ROSTER[String(fallbackBase.goalie)]) dSet.push(Number(fallbackBase.goalie));
+    return { matchedAny: true, lineup: fallbackBase, dressed: dSet, periodChanges: '', changedFromBaseline: false };
+  }
+  if (!apiKey) return null;
+
+  try {
+    const rosterLines = Object.keys(ROSTER).map(num => '#' + num + ' ' + ROSTER[num]).join(', ');
+    const prompt =
+      'You are parsing a hockey coach SMS reply verifying or updating game lines for Aurora Tigers U13A.\n' +
+      'Official Roster: ' + rosterLines + '.\n' +
+      'Current Baseline Lineup JSON: ' + JSON.stringify(fallbackBase) + '\n' +
+      'Coach SMS Message: "' + rawText + '"\n\n' +
+      'Instructions:\n' +
+      '1. Apply any starting lineup fixes or absences/APs the coach mentioned to produce the updated Period 1 `lineup` (use exact jersey number strings from Official Roster, or "AP").\n' +
+      '2. If the coach mentions changes made in Period 2 or Period 3 (e.g. swapping wingers, shortening bench, moving a player in P2/P3), summarize those clearly in `periodChanges` (e.g. "P2: #23 Easton moved to L1 RW; P3: shortened to L1/L2") while keeping `lineup` as the Period 1 starting lineup.\n' +
+      '3. Set `isLineupMessage` to true if the SMS is about hockey lines/players/confirmation, false if completely unrelated.\n' +
+      '4. Set `changedFromBaseline` to false ONLY if coach confirmed zero changes at all, otherwise true.\n' +
+      'Return ONLY valid JSON: {"isLineupMessage":true,"changedFromBaseline":true,"periodChanges":"","lineup":{"f1":{"lw":"","c":"","rw":""},"f2":{"lw":"","c":"","rw":""},"f3":{"lw":"","c":"","rw":""},"d1":{"ld":"","rd":""},"d2":{"ld":"","rd":""},"d3":{"ld":"","rd":""},"goalie":"13"}}';
+
+    const payload = {
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { temperature: 0.1, responseMimeType: 'application/json' }
+    };
+    const modelsToTry = ['gemini-3.5-flash', 'gemini-3.5-flash-lite'];
+    let resp = null;
+    for (let m = 0; m < modelsToTry.length; m++) {
+      const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + modelsToTry[m] + ':generateContent?key=' + encodeURIComponent(apiKey);
+      resp = UrlFetchApp.fetch(url, { method: 'post', contentType: 'application/json', payload: JSON.stringify(payload), muteHttpExceptions: true });
+      if (resp.getResponseCode() === 200) break;
+    }
+    if (!resp || resp.getResponseCode() !== 200) return null;
+    const data = JSON.parse(resp.getContentText());
+    const rawJson = (((data.candidates || [])[0] || {}).content || {}).parts[0].text || '{}';
+    const parsed = JSON.parse(rawJson);
+    if (!parsed.isLineupMessage || !parsed.lineup) return null;
+    const lu = parsed.lineup;
+    const dressedSet = new Set();
+    ['f1', 'f2', 'f3', 'd1', 'd2', 'd3'].forEach(u => {
+      Object.values(lu[u] || {}).forEach(v => {
+        const clean = String(v || '').trim();
+        if (ROSTER[clean]) dressedSet.add(Number(clean));
+      });
+    });
+    const gNum = String(lu.goalie || '13').replace(/[^0-9]/g, '') || '13';
+    lu.goalie = gNum;
+    if (ROSTER[gNum]) dressedSet.add(Number(gNum));
+    return {
+      matchedAny: true,
+      lineup: lu,
+      dressed: Array.from(dressedSet),
+      periodChanges: String(parsed.periodChanges || '').trim(),
+      changedFromBaseline: Boolean(parsed.changedFromBaseline)
+    };
+  } catch (e) {
+    Logger.log('parseCoachNaturalReplyWithGemini error: ' + e);
+    return null;
+  }
 }
 
 /**
@@ -460,28 +683,87 @@ function parseLinesText(rawText) {
   return { matchedAny, lineup, dressed: Array.from(dressed) };
 }
 
+function resolveReplyTargetGame(rawText) {
+  const lower = String(rawText || '').toLowerCase();
+  // 1. If the message explicitly names an opponent from games_library.json (e.g. "Orangeville", "Barrie")
+  try {
+    const resp = UrlFetchApp.fetch(CONFIG.GAMES_LIBRARY_RAW_URL, { muteHttpExceptions: true });
+    if (resp.getResponseCode() === 200) {
+      const games = (JSON.parse(resp.getContentText()).games || []);
+      for (let i = 0; i < games.length; i++) {
+        const g = games[i];
+        const oppWord = String(g.opponent || '').toLowerCase().split(/\s+/)[0];
+        if (oppWord && oppWord.length >= 4 && lower.indexOf(oppWord) !== -1) {
+          return { id: g.id, title: g.title, dateIso: g.date || '', shortLabel: g.opponent || g.title, isUploadedVideo: true };
+        }
+      }
+    }
+  } catch (e) {}
+
+  // 2. If we recently texted Coach a question about a specific game (within last 36 hours), attach reply to that game!
+  try {
+    const rawCtx = PropertiesService.getScriptProperties().getProperty('LAST_PROMPTED_GAME_V1');
+    if (rawCtx) {
+      const ctx = JSON.parse(rawCtx);
+      if (ctx && ctx.id && (Date.now() - Number(ctx.ts || 0) < 36 * 3600 * 1000)) {
+        return ctx;
+      }
+    }
+  } catch (e) {}
+
+  // 3. Fallback to pending / next scheduled game
+  return getTargetGameInfo();
+}
+
+function findUploadedGameByDate(dateIso) {
+  try {
+    const resp = UrlFetchApp.fetch(CONFIG.GAMES_LIBRARY_RAW_URL, { muteHttpExceptions: true });
+    if (resp.getResponseCode() !== 200) return null;
+    const games = (JSON.parse(resp.getContentText()).games || []);
+    return games.find(g => String(g.date || '') === String(dateIso)) || null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function getScheduledGameForDate(targetDateIso) {
+  try {
+    const resp = UrlFetchApp.fetch(CONFIG.TEAMSNAP_SCHEDULE_RAW_URL, { muteHttpExceptions: true });
+    if (resp.getResponseCode() !== 200) return null;
+    const data = JSON.parse(resp.getContentText());
+    const match = (data.events || []).find(e => e.eventType !== 'practice' && String(e.dateIso || '') === String(targetDateIso));
+    if (!match) return null;
+    return {
+      opponent: match.opponent || match.title || 'Opponent',
+      time: match.time || match.date || '5:00 PM',
+      dateIso: match.dateIso
+    };
+  } catch (e) {
+    return null;
+  }
+}
+
 function getTargetGameInfo() {
-  // 1. If there is a pending/unanalyzed video already in games_library.json, attach to it
   try {
     const resp = UrlFetchApp.fetch(CONFIG.GAMES_LIBRARY_RAW_URL);
     const data = JSON.parse(resp.getContentText());
     const games = data.games || [];
     const pending = games.find(g => String(g.ai_engine || '').includes('Pending'));
     if (pending) {
-      return { id: pending.id, title: pending.title, dateIso: pending.date || '', shortLabel: pending.opponent || pending.title };
+      return { id: pending.id, title: pending.title, dateIso: pending.date || '', shortLabel: pending.opponent || pending.title, isUploadedVideo: true };
     }
-    // 2. Otherwise attach to the next upcoming scheduled game (with date_iso so auto_sync.py matches the video automatically once uploaded!)
     const nextSched = getNextScheduledGameInfo();
     if (nextSched && nextSched.dateIso) {
       return {
         id: 'sched_' + nextSched.dateIso,
         title: nextSched.dateIso + ' Tigers vs. ' + nextSched.opponent,
         dateIso: nextSched.dateIso,
-        shortLabel: 'vs ' + nextSched.opponent
+        shortLabel: 'vs ' + nextSched.opponent,
+        isUploadedVideo: false
       };
     }
     const target = games[0];
-    return target ? { id: target.id, title: target.title, dateIso: target.date || '', shortLabel: target.opponent || target.title } : null;
+    return target ? { id: target.id, title: target.title, dateIso: target.date || '', shortLabel: target.opponent || target.title, isUploadedVideo: true } : null;
   } catch (e) {
     return null;
   }
@@ -536,7 +818,7 @@ function toFirestoreValue(val) {
   return { stringValue: String(val) };
 }
 
-function writeLineupToFirestore(gameId, gameTitle, lineup, dressed, dateIso, sourceType) {
+function writeLineupToFirestore(gameId, gameTitle, lineup, dressed, dateIso, sourceType, periodChanges, triggerRescan) {
   const allIds = Object.keys(ROSTER).map(Number);
   const scratches = dressed.length >= 5 ? allIds.filter(id => !dressed.includes(id)) : [];
   const docUrl =
@@ -548,6 +830,7 @@ function writeLineupToFirestore(gameId, gameTitle, lineup, dressed, dateIso, sou
   const fieldsObj = {
     game_id: { stringValue: gameId },
     game_title: { stringValue: gameTitle || 'Game' },
+    verified_by_coach: { booleanValue: true },
     lineup: toFirestoreValue(lineup),
     attendance: toFirestoreValue({
       game_id: gameId,
@@ -560,6 +843,13 @@ function writeLineupToFirestore(gameId, gameTitle, lineup, dressed, dateIso, sou
   };
   if (dateIso) {
     fieldsObj.date_iso = { stringValue: String(dateIso) };
+  }
+  if (periodChanges) {
+    fieldsObj.period_changes = { stringValue: String(periodChanges) };
+  }
+  if (triggerRescan) {
+    fieldsObj.rescan_requested = { booleanValue: true };
+    fieldsObj.rescan_after = { stringValue: new Date(Date.now() + 2 * 60 * 1000).toISOString() };
   }
 
   const payload = { fields: fieldsObj };
