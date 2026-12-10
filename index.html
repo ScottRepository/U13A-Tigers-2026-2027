@@ -7583,6 +7583,9 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
           </div>
 
           
+          <!-- COACH HOMEWORK & MESSAGES DASHBOARD (Coach Mode Only) -->
+          <div id="player-view-coach-dashboard" class="hidden p-3 rounded-2xl bg-slate-900 text-white border border-amber-400/50 shadow-sm space-y-2.5"></div>
+
           <!-- 1-Tap Jersey Number Selector (Pinned at Very Top so Kids & Parents Find Their Profile in 1 Tap!) -->
           <div class="bg-slate-900 text-white p-3 rounded-2xl border border-slate-800 shadow-sm space-y-2">
             <div class="flex items-center justify-between text-[10px]">
@@ -46015,6 +46018,9 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
 
       const isAllPlayers = (String(numStr || 'all') === 'all');
       const allClips = getCoachingTrayClips();
+      if (typeof renderPlayerViewCoachDashboard === 'function') {
+        renderPlayerViewCoachDashboard(allClips);
+      }
       const assigned = isAllPlayers
         ? allClips.filter(c => clipAssignedPlayersList(c).length > 0)
         : allClips.filter(c => clipAssignedPlayersList(c).includes(String(numStr)));
@@ -48188,20 +48194,14 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       }).join('');
     }
 
-    function renderCoachHomeworkTracker(scopedClips) {
-      const dashEl = document.getElementById('coach-homework-dashboard-summary');
-      const feedEl = document.getElementById('coach-homework-questions-feed');
-      const pillEl = document.getElementById('coach-hw-stats-pill');
-      const subEl = document.getElementById('coach-hw-summary-sub');
-      if (!feedEl) return;
-
-      const assignedClips = (scopedClips || []).filter(c => clipAssignedPlayersList(c).length > 0);
+    function buildCoachHomeworkDashboardData(clips) {
+      const assignedClips = (clips || []).filter(c => clipAssignedPlayersList(c).length > 0);
       const hwStore = getHomeworkFeedbackStore();
 
       let totalAssignSlots = 0;
       let totalWatchedSlots = 0;
       let totalPlayerMsgs = 0;
-      const playerMap = {}; // jersey -> { num, name, assigned: 0, watched: 0, msgs: [] }
+      const playerMap = {};
 
       assignedClips.forEach(c => {
         const players = clipAssignedPlayersList(c);
@@ -48248,6 +48248,115 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       const notWatchedPlayers = playerList.filter(p => p.assigned > 0 && p.watched < p.assigned);
       const pendingSlots = Math.max(0, totalAssignSlots - totalWatchedSlots);
 
+      let summaryHtml = '';
+      if (assignedClips.length > 0) {
+        const watchedPills = watchedPlayers.length > 0
+          ? watchedPlayers.map(p => `<button type="button" onclick="selectPlayer('${p.num}', true); if(typeof renderHomeworkQuickJerseyStrip==='function') renderHomeworkQuickJerseyStrip();" class="px-2 py-0.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-500/40 font-mono text-[10px] font-bold cursor-pointer">✓ #${escapeHtml(p.num)} ${escapeHtml(p.name.split(' ')[0])} (${p.watched}/${p.assigned})</button>`).join('')
+          : `<span class="text-[10px] text-slate-400 italic">None yet</span>`;
+
+        const notWatchedPills = notWatchedPlayers.length > 0
+          ? notWatchedPlayers.map(p => `<button type="button" onclick="selectPlayer('${p.num}', true); if(typeof renderHomeworkQuickJerseyStrip==='function') renderHomeworkQuickJerseyStrip();" class="px-2 py-0.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/40 font-mono text-[10px] font-bold cursor-pointer">⏳ #${escapeHtml(p.num)} ${escapeHtml(p.name.split(' ')[0])} (${p.watched}/${p.assigned})</button>`).join('')
+          : `<span class="text-[10px] text-emerald-300 font-bold">🎉 Everyone watched!</span>`;
+
+        const msgSenders = playerList.filter(p => p.msgs.length > 0);
+        const msgSummaryHtml = msgSenders.length > 0
+          ? msgSenders.map(p => {
+              const latest = p.msgs[p.msgs.length - 1];
+              const audioBtn = latest.msg.audioNoteId
+                ? `<button type="button" onclick="playClipAudioNote('${latest.msg.audioNoteId}', null, event)" class="px-1.5 py-0.5 rounded bg-rose-600 hover:bg-rose-500 text-white font-bold text-[9px] cursor-pointer">🔊 Play (${latest.msg.audioDurationSec || '?'}s)</button>`
+                : '';
+              return `<div onclick="selectPlayer('${p.num}', true); if(typeof renderHomeworkQuickJerseyStrip==='function') renderHomeworkQuickJerseyStrip();" class="flex items-center justify-between gap-2 px-2 py-1 rounded-lg bg-sky-950/60 hover:bg-sky-900/60 border border-sky-500/30 text-[10px] cursor-pointer">
+                <div class="truncate"><strong class="text-sky-300">#${escapeHtml(p.num)} ${escapeHtml(p.name.split(' ')[0])}</strong> <span class="text-slate-300">(${escapeHtml(latest.clip.title || 'Clip')}):</span> <span class="text-white">${escapeHtml(latest.msg.text)}</span></div>
+                <div class="flex items-center gap-1 shrink-0">${audioBtn}<span class="text-[9px] text-slate-400">${escapeHtml(latest.msg.at || '')}</span></div>
+              </div>`;
+            }).join('')
+          : `<div class="text-[10px] text-slate-400 italic">No player messages or voice notes yet.</div>`;
+
+        summaryHtml = `
+          <div class="grid grid-cols-3 gap-2">
+            <div class="p-2 rounded-xl bg-emerald-950/60 border border-emerald-500/35 text-center">
+              <div class="text-base font-mono font-black text-emerald-300">${totalWatchedSlots}/${totalAssignSlots}</div>
+              <div class="text-[9px] uppercase tracking-wider font-bold text-emerald-200/80">Clips Watched</div>
+            </div>
+            <div class="p-2 rounded-xl bg-amber-950/50 border border-amber-500/35 text-center">
+              <div class="text-base font-mono font-black text-amber-300">${pendingSlots}</div>
+              <div class="text-[9px] uppercase tracking-wider font-bold text-amber-200/80">Not Watched</div>
+            </div>
+            <div class="p-2 rounded-xl ${totalPlayerMsgs > 0 ? 'bg-sky-950/70 border-sky-400/60' : 'bg-slate-800/70 border-slate-700'} border text-center">
+              <div class="text-base font-mono font-black ${totalPlayerMsgs > 0 ? 'text-sky-300' : 'text-slate-300'}">${totalPlayerMsgs}</div>
+              <div class="text-[9px] uppercase tracking-wider font-bold ${totalPlayerMsgs > 0 ? 'text-sky-200' : 'text-slate-400'}">Player Messages</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px]">
+            <div class="p-2 rounded-xl bg-slate-800/70 border border-slate-700 space-y-1">
+              <div class="font-bold uppercase tracking-wider text-emerald-300 text-[9px]">✅ Watched (${watchedPlayers.length})</div>
+              <div class="flex flex-wrap gap-1">${watchedPills}</div>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-800/70 border border-slate-700 space-y-1">
+              <div class="font-bold uppercase tracking-wider text-amber-300 text-[9px]">⏳ Not Watched Yet (${notWatchedPlayers.length})</div>
+              <div class="flex flex-wrap gap-1">${notWatchedPills}</div>
+            </div>
+          </div>
+          <div class="p-2 rounded-xl bg-slate-800/70 border border-slate-700 space-y-1">
+            <div class="font-bold uppercase tracking-wider text-sky-300 text-[9px]">💬 Player Messages &amp; Voice Notes (${totalPlayerMsgs})</div>
+            <div class="space-y-1">${msgSummaryHtml}</div>
+          </div>
+        `;
+      }
+
+      return { assignedClips, hwStore, totalAssignSlots, totalWatchedSlots, totalPlayerMsgs, watchedPlayers, notWatchedPlayers, summaryHtml };
+    }
+
+    function renderPlayerViewCoachDashboard(allClips) {
+      const box = document.getElementById('player-view-coach-dashboard');
+      if (!box) return;
+      if (!isCoach) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      box.classList.remove('hidden');
+      const d = buildCoachHomeworkDashboardData(allClips);
+      if (d.assignedClips.length === 0) {
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-sm">📊</span>
+              <div>
+                <div class="font-display font-black text-xs uppercase tracking-wider text-tigersGold">Coach Homework &amp; Messages Dashboard</div>
+                <div class="text-[10px] text-slate-300">No homework clips assigned yet. Click + Assign Play below or Assign on any clip.</div>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono font-black text-[10px]">0 Assigned</span>
+          </div>
+        `;
+        return;
+      }
+      box.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-sm">📊</span>
+            <div>
+              <div class="font-display font-black text-xs uppercase tracking-wider text-tigersGold">Coach Homework &amp; Messages Dashboard</div>
+              <div class="text-[10px] text-slate-300">${d.totalPlayerMsgs > 0 ? `💬 ${d.totalPlayerMsgs} player message${d.totalPlayerMsgs > 1 ? 's' : ''} • ` : ''}${d.watchedPlayers.length} finished • ${d.notWatchedPlayers.length} still to watch</div>
+            </div>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono font-black text-[10px]">✅ ${d.totalWatchedSlots}/${d.totalAssignSlots} Watched</span>
+        </div>
+        ${d.summaryHtml}
+      `;
+    }
+
+    function renderCoachHomeworkTracker(scopedClips) {
+      const dashEl = document.getElementById('coach-homework-dashboard-summary');
+      const feedEl = document.getElementById('coach-homework-questions-feed');
+      const pillEl = document.getElementById('coach-hw-stats-pill');
+      const subEl = document.getElementById('coach-hw-summary-sub');
+      if (!feedEl) return;
+
+      const d = buildCoachHomeworkDashboardData(scopedClips);
+      const { assignedClips, hwStore, totalAssignSlots, totalWatchedSlots, totalPlayerMsgs, watchedPlayers, notWatchedPlayers, summaryHtml } = d;
+
       if (pillEl) {
         pillEl.innerText = totalAssignSlots > 0 ? `✅ ${totalWatchedSlots}/${totalAssignSlots} Watched` : '0 Assigned';
       }
@@ -48256,64 +48365,8 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
           ? `💬 ${totalPlayerMsgs} player message${totalPlayerMsgs > 1 ? 's' : ''} • ${notWatchedPlayers.length} player${notWatchedPlayers.length !== 1 ? 's' : ''} still to watch`
           : (totalAssignSlots > 0 ? `${watchedPlayers.length} finished • ${notWatchedPlayers.length} still to watch` : 'Click 📌 Assign on any AI clip below to send homework');
       }
-
       if (dashEl) {
-        if (assignedClips.length === 0) {
-          dashEl.innerHTML = '';
-        } else {
-          const watchedPills = watchedPlayers.length > 0
-            ? watchedPlayers.map(p => `<button type="button" onclick="selectPlayer('${p.num}')" class="px-2 py-0.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-500/40 font-mono text-[10px] font-bold cursor-pointer">✓ #${escapeHtml(p.num)} ${escapeHtml(p.name.split(' ')[0])} (${p.watched}/${p.assigned})</button>`).join('')
-            : `<span class="text-[10px] text-slate-400 italic">None yet</span>`;
-
-          const notWatchedPills = notWatchedPlayers.length > 0
-            ? notWatchedPlayers.map(p => `<button type="button" onclick="selectPlayer('${p.num}')" class="px-2 py-0.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/40 font-mono text-[10px] font-bold cursor-pointer">⏳ #${escapeHtml(p.num)} ${escapeHtml(p.name.split(' ')[0])} (${p.watched}/${p.assigned})</button>`).join('')
-            : `<span class="text-[10px] text-emerald-300 font-bold">🎉 Everyone watched!</span>`;
-
-          const msgSenders = playerList.filter(p => p.msgs.length > 0);
-          const msgSummaryHtml = msgSenders.length > 0
-            ? msgSenders.map(p => {
-                const latest = p.msgs[p.msgs.length - 1];
-                const audioBtn = latest.msg.audioNoteId
-                  ? `<button type="button" onclick="playClipAudioNote('${latest.msg.audioNoteId}', null, event)" class="px-1.5 py-0.5 rounded bg-rose-600 hover:bg-rose-500 text-white font-bold text-[9px] cursor-pointer">🔊 Play (${latest.msg.audioDurationSec || '?'}s)</button>`
-                  : '';
-                return `<div class="flex items-center justify-between gap-2 px-2 py-1 rounded-lg bg-sky-950/60 border border-sky-500/30 text-[10px]">
-                  <div class="truncate"><strong class="text-sky-300">#${escapeHtml(p.num)} ${escapeHtml(p.name.split(' ')[0])}</strong> <span class="text-slate-300">(${escapeHtml(latest.clip.title || 'Clip')}):</span> <span class="text-white">${escapeHtml(latest.msg.text)}</span></div>
-                  <div class="flex items-center gap-1 shrink-0">${audioBtn}<span class="text-[9px] text-slate-400">${escapeHtml(latest.msg.at || '')}</span></div>
-                </div>`;
-              }).join('')
-            : `<div class="text-[10px] text-slate-400 italic">No player messages or voice notes yet.</div>`;
-
-          dashEl.innerHTML = `
-            <div class="grid grid-cols-3 gap-2">
-              <div class="p-2 rounded-xl bg-emerald-950/60 border border-emerald-500/35 text-center">
-                <div class="text-base font-mono font-black text-emerald-300">${totalWatchedSlots}/${totalAssignSlots}</div>
-                <div class="text-[9px] uppercase tracking-wider font-bold text-emerald-200/80">Clips Watched</div>
-              </div>
-              <div class="p-2 rounded-xl bg-amber-950/50 border border-amber-500/35 text-center">
-                <div class="text-base font-mono font-black text-amber-300">${pendingSlots}</div>
-                <div class="text-[9px] uppercase tracking-wider font-bold text-amber-200/80">Not Watched</div>
-              </div>
-              <div class="p-2 rounded-xl ${totalPlayerMsgs > 0 ? 'bg-sky-950/70 border-sky-400/60' : 'bg-slate-800/70 border-slate-700'} border text-center">
-                <div class="text-base font-mono font-black ${totalPlayerMsgs > 0 ? 'text-sky-300' : 'text-slate-300'}">${totalPlayerMsgs}</div>
-                <div class="text-[9px] uppercase tracking-wider font-bold ${totalPlayerMsgs > 0 ? 'text-sky-200' : 'text-slate-400'}">Player Messages</div>
-              </div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px]">
-              <div class="p-2 rounded-xl bg-slate-800/70 border border-slate-700 space-y-1">
-                <div class="font-bold uppercase tracking-wider text-emerald-300 text-[9px]">✅ Watched (${watchedPlayers.length})</div>
-                <div class="flex flex-wrap gap-1">${watchedPills}</div>
-              </div>
-              <div class="p-2 rounded-xl bg-slate-800/70 border border-slate-700 space-y-1">
-                <div class="font-bold uppercase tracking-wider text-amber-300 text-[9px]">⏳ Not Watched Yet (${notWatchedPlayers.length})</div>
-                <div class="flex flex-wrap gap-1">${notWatchedPills}</div>
-              </div>
-            </div>
-            <div class="p-2 rounded-xl bg-slate-800/70 border border-slate-700 space-y-1">
-              <div class="font-bold uppercase tracking-wider text-sky-300 text-[9px]">💬 Player Messages &amp; Voice Notes (${totalPlayerMsgs})</div>
-              <div class="space-y-1">${msgSummaryHtml}</div>
-            </div>
-          `;
-        }
+        dashEl.innerHTML = summaryHtml;
       }
 
       if (assignedClips.length === 0) {
