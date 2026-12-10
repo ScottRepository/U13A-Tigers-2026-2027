@@ -5307,27 +5307,34 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
     </section>
 
     <!-- ================= SIMPLIFIED GAME SELECTOR BAR ================= -->
-    <div id="unified-match-bar" class="hidden bg-[var(--bg-panel)] border border-[var(--border-color)] rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+    <div id="unified-match-bar" class="hidden bg-[var(--bg-panel)] border border-[var(--border-color)] rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
       
-      <!-- Left: Clean Game Selector -->
-      <div class="flex items-center gap-2 flex-wrap">
-        <button type="button" onclick="openWelcomeHub()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-[11px] cursor-pointer transition flex items-center gap-1">
+      <!-- Left: Prominent Active Game Banner -->
+      <div class="flex items-center gap-2 flex-wrap min-w-0">
+        <button type="button" onclick="openWelcomeHub()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-[11px] cursor-pointer transition flex items-center gap-1 shrink-0">
           <span>←</span> <span>Home</span>
         </button>
-        <span class="text-slate-400 font-bold text-[11px] uppercase tracking-wider">Game:</span>
-        <select id="game-select" onchange="onGameDropdownChange(this.value)" class="bg-[var(--bg-surface)] text-slate-900 font-bold border border-[var(--border-color)] rounded-lg px-2.5 py-1 text-xs cursor-pointer max-w-[300px] sm:max-w-[460px] truncate focus:border-amber-400"></select>
-        <button onclick="openFilmLibraryModal()" title="Browse all games" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px] cursor-pointer transition flex items-center gap-1 shadow-2xs">
-          <span>🎬</span> <span id="top-film-library-btn-text">All Games</span>
-        </button>
+        <div class="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-900 text-white border border-amber-400/50 min-w-0">
+          <span class="px-1.5 py-0.5 rounded bg-tigersGold text-slate-950 font-mono font-black text-[9px] uppercase tracking-wider shrink-0">Analyzing</span>
+          <span id="active-analyzing-game-title" class="font-display font-black text-xs text-white truncate max-w-[260px] sm:max-w-[380px]">Select a Game</span>
+          <span id="active-analyzing-game-shifts" class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-mono font-bold text-[10px] shrink-0">0 shifts</span>
+        </div>
+        <div class="flex items-center gap-1.5 text-[11px] text-slate-500 min-w-0">
+          <span id="ts-datetime" class="font-semibold text-slate-700">Game Day</span>
+          <span>•</span>
+          <a id="ts-arena-link" href="#" target="_blank" class="text-sky-600 hover:underline font-bold flex items-center gap-1 max-w-[160px] truncate" title="Open Arena in Google Maps">
+            <span>📍</span> <span id="ts-arena" class="truncate">Arena</span> <span>↗</span>
+          </a>
+        </div>
       </div>
 
-      <!-- Right: Game Date & Arena Map Link -->
-      <div class="flex items-center gap-2 text-[11px] text-slate-500">
-        <span id="ts-datetime" class="font-semibold text-slate-700">Game Day</span>
-        <span>•</span>
-        <a id="ts-arena-link" href="#" target="_blank" class="text-sky-600 hover:underline font-bold flex items-center gap-1 max-w-[180px] truncate" title="Open Arena in Google Maps">
-          <span>📍</span> <span id="ts-arena" class="truncate">Arena</span> <span>↗</span>
-        </a>
+      <!-- Right: Switch Game Dropdown & Film Library -->
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span class="text-slate-400 font-bold text-[10px] uppercase tracking-wider">Switch:</span>
+        <select id="game-select" onchange="onGameDropdownChange(this.value)" class="bg-[var(--bg-surface)] text-slate-900 font-bold border border-[var(--border-color)] rounded-lg px-2 py-1 text-[11px] cursor-pointer max-w-[210px] sm:max-w-[260px] truncate focus:border-amber-400"></select>
+        <button onclick="openFilmLibraryModal()" title="Browse all games" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px] cursor-pointer transition flex items-center gap-1 shadow-2xs shrink-0">
+          <span>🎬</span> <span id="top-film-library-btn-text">All Games</span>
+        </button>
       </div>
 
       <!-- Preserved hidden DOM IDs for legacy JS sync compatibility -->
@@ -43496,6 +43503,15 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       const jsEl = document.getElementById('ts-jersey');
 
       if (dtEl) dtEl.innerText = `${sched.date || currentGame.date || 'Game Day'} • ${sched.time || 'Game Time'}`;
+      const activeTitleEl = document.getElementById('active-analyzing-game-title');
+      const activeShiftsEl = document.getElementById('active-analyzing-game-shifts');
+      if (activeTitleEl) {
+        activeTitleEl.innerText = currentGame.title || (currentGame.opponent ? `Tigers vs. ${currentGame.opponent}` : 'Active Game');
+      }
+      if (activeShiftsEl) {
+        const sCount = (typeof getNormalizedShiftsForGame === 'function') ? getNormalizedShiftsForGame(currentGame).length : (currentGame.shifts?.length || 0);
+        activeShiftsEl.innerText = `${sCount} shift${sCount !== 1 ? 's' : ''}`;
+      }
       if (arEl) arEl.innerText = sched.arena || "Aurora Community Centre";
       if (arLink) arLink.href = sched.maps_url || `https://maps.google.com/?q=${encodeURIComponent(sched.address || sched.arena || 'Arena')}`;
       if (haEl) haEl.innerText = sched.home_away || (sched.is_home ? "Home" : "Away");
