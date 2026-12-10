@@ -49588,12 +49588,13 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
           f3: { lw: "16", c: "18", rw: "7" },
           d1: { ld: "28", rd: "27" },
           d2: { ld: "97", rd: "21" },
-          d3: { ld: "76", rd: "" },
+          d3: { ld: "76", rd: "AP" },
           goalie: "13",
           aps: []
         };
       }
-      if (!lineup.d3) lineup.d3 = { ld: "76", rd: "" };
+      if (!lineup.d3) lineup.d3 = { ld: "76", rd: "AP" };
+      if (!lineup.d3.rd) lineup.d3.rd = "AP";
       if (!Array.isArray(lineup.aps)) lineup.aps = [];
 
       // Load attendance & scratch states for this specific game
@@ -49606,9 +49607,8 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       const scratches = new Set((savedAttendance?.scratches || []).map(String));
       const isVerified = Boolean(savedAttendance?.verified);
 
-      function playerSelectHtml(selectedNum, slotId, allowEmpty = false) {
-        let options = allowEmpty ? `<option value="" ${!selectedNum ? 'selected' : ''}>— None / 5D Rotation —</option>` : '';
-        options += Object.keys(ROSTER_POSITIONS).map(num => {
+      function playerSelectHtml(selectedNum, slotId, allowAp = false) {
+        let options = Object.keys(ROSTER_POSITIONS).map(num => {
           const p = ROSTER_POSITIONS[num];
           const isSel = (String(num) === String(selectedNum));
           const isScr = scratches.has(String(num));
@@ -49619,6 +49619,10 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
           const isSel = (apVal === String(selectedNum));
           options += `<option value="${escapeHtml(apVal)}" ${isSel ? 'selected' : ''}>#${escapeHtml(apVal)} ${escapeHtml(ap.name)} (AP)</option>`;
         });
+        if (allowAp) {
+          const isApSel = (!selectedNum || String(selectedNum).toUpperCase() === 'AP');
+          options += `<option value="AP" ${isApSel ? 'selected' : ''}>AP (Call-Up Player)</option>`;
+        }
         return `<select id="depth-${slotId}" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 text-slate-900 font-bold text-xs focus:outline-none cursor-pointer">${options}</select>`;
       }
 
@@ -71390,14 +71394,23 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
             ? { ...game.verified_lines.forward_lines, ...(game.verified_lines.defense_pairs || {}), goalie: game.verified_lines.goalie || '13' }
             : game.verified_lines;
         }
-        const fmtUnit = (obj, keys) => obj ? keys.map(k => obj[k]).filter(Boolean).map(n => `#${n}`).join(' ') : '';
+        const fmtUnit = (obj, keys, fallbackSecond) => {
+          if (!obj) return '';
+          const parts = keys.map((k, idx) => {
+            const v = obj[k];
+            if (!v && fallbackSecond && idx === 1) return 'AP';
+            if (!v) return '';
+            return String(v).toUpperCase() === 'AP' ? 'AP' : `#${v}`;
+          }).filter(Boolean);
+          return parts.join(' ');
+        };
         if (lu) {
           const f1 = fmtUnit(lu.f1, ['lw', 'c', 'rw']);
           const f2 = fmtUnit(lu.f2, ['lw', 'c', 'rw']);
           const f3 = fmtUnit(lu.f3, ['lw', 'c', 'rw']);
-          const d1 = fmtUnit(lu.d1, ['ld', 'rd']);
-          const d2 = fmtUnit(lu.d2, ['ld', 'rd']);
-          const d3 = fmtUnit(lu.d3, ['ld', 'rd']);
+          const d1 = fmtUnit(lu.d1, ['ld', 'rd'], true);
+          const d2 = fmtUnit(lu.d2, ['ld', 'rd'], true);
+          const d3 = fmtUnit(lu.d3, ['ld', 'rd'], true);
           const aps = Array.isArray(lu.aps) && lu.aps.length ? lu.aps.map(a => `#${a.num}`).join(', ') : '';
           topLinesBox.innerHTML = `
             <div class="flex items-center justify-between gap-2">
