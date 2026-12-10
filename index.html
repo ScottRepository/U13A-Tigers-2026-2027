@@ -614,38 +614,38 @@
           <span class="text-xs text-emerald-700 font-bold group-hover:translate-x-0.5 transition">Enter →</span>
         </button>
 
-        <button type="button" onclick="quickUnlock('coach')" class="w-full p-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 text-slate-900 flex items-center justify-between transition cursor-pointer group shadow-xs">
+        <button type="button" onclick="promptAuthModalRole('coach')" class="w-full p-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 text-slate-900 flex items-center justify-between transition cursor-pointer group shadow-xs">
           <div class="flex items-center gap-2.5">
             <span class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center text-lg font-black shrink-0">👨‍🏫</span>
             <div>
               <div class="font-display font-black text-xs uppercase tracking-wider text-amber-950 flex items-center gap-1.5">
                 <span>Coach Mode</span>
-                <span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-amber-200 text-amber-900 font-bold">Tactical</span>
+                <span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-amber-200 text-amber-900 font-bold">🔒 Passcode</span>
               </div>
               <div class="text-[10px] text-slate-600 font-medium leading-tight">Telestrator, film tray, drills, homework assign &amp; bench cards</div>
             </div>
           </div>
-          <span class="text-xs text-amber-700 font-bold group-hover:translate-x-0.5 transition">Enter →</span>
+          <span class="text-xs text-amber-700 font-bold group-hover:translate-x-0.5 transition">Unlock →</span>
         </button>
 
-        <button type="button" onclick="quickUnlock('admin')" class="w-full p-2.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-300 text-slate-900 flex items-center justify-between transition cursor-pointer group shadow-xs">
+        <button type="button" onclick="promptAuthModalRole('admin')" class="w-full p-2.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-300 text-slate-900 flex items-center justify-between transition cursor-pointer group shadow-xs">
           <div class="flex items-center gap-2.5">
             <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-lg font-black shrink-0">⚙️</span>
             <div>
               <div class="font-display font-black text-xs uppercase tracking-wider text-indigo-950 flex items-center gap-1.5">
                 <span>Admin Console</span>
-                <span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-indigo-200 text-indigo-900 font-bold">Manager</span>
+                <span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-indigo-200 text-indigo-900 font-bold">🔒 Passcode</span>
               </div>
               <div class="text-[10px] text-slate-600 font-medium leading-tight">Multi-calendar feeds, video linker, roster editor &amp; presets</div>
             </div>
           </div>
-          <span class="text-xs text-indigo-700 font-bold group-hover:translate-x-0.5 transition">Enter →</span>
+          <span class="text-xs text-indigo-700 font-bold group-hover:translate-x-0.5 transition">Unlock →</span>
         </button>
       </div>
 
       <div class="relative flex py-2 items-center">
         <div class="flex-grow border-t border-slate-200"></div>
-        <span class="flex-shrink mx-2 text-[10px] font-bold uppercase text-slate-400">or enter passcode</span>
+        <span id="auth-passcode-divider-label" class="flex-shrink mx-2 text-[10px] font-bold uppercase text-slate-400">or enter coach / admin passcode</span>
         <div class="flex-grow border-t border-slate-200"></div>
       </div>
       
@@ -653,7 +653,7 @@
         <input 
           id="passcode-input" 
           type="password" 
-          placeholder="e.g. U13ATigers or CoachTigers" 
+          placeholder="Enter Coach or Admin passcode" 
           class="w-full bg-slate-50 border-2 border-slate-300 rounded-xl px-4 py-2.5 text-center text-sm font-bold tracking-wider text-slate-900 focus:outline-none focus:border-tigersGold focus:ring-2 focus:ring-tigersGold/40 transition"
           autocomplete="off"
         />
@@ -661,10 +661,10 @@
           <button type="button" onclick="togglePasswordVisibility()" class="hover:text-slate-900 cursor-pointer transition font-semibold">
             👁️ Show / Hide
           </button>
-          <span>Parent: U13ATigers | Coach: CoachTigers</span>
+          <span>Parents &amp; Players: Tap 1-Click above</span>
         </div>
         
-        <p id="auth-error" class="text-xs text-rose-600 font-bold hidden">Incorrect passcode. Try U13ATigers, CoachTigers, or AdminTigers.</p>
+        <p id="auth-error" class="text-xs text-rose-600 font-bold hidden">Incorrect passcode. Parents &amp; Players can tap Parent &amp; Player View above.</p>
         
         <button 
           type="submit" 
@@ -711,7 +711,7 @@
         </div>
 
         <!-- Coach Card -->
-        <div onclick="switchUserRole('coach')" class="p-3.5 rounded-2xl border-2 hover:border-amber-500 bg-amber-50/50 hover:bg-amber-50 transition cursor-pointer space-y-1 group">
+        <div onclick="requestRoleSwitch('coach')" class="p-3.5 rounded-2xl border-2 hover:border-amber-500 bg-amber-50/50 hover:bg-amber-50 transition cursor-pointer space-y-1 group">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="w-8 h-8 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-bold text-base">👨‍🏫</span>
@@ -720,15 +720,15 @@
                 <span id="role-status-coach" class="hidden ml-2 px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-amber-500 text-slate-950">Active</span>
               </div>
             </div>
-            <span class="text-xs font-bold text-amber-700 group-hover:translate-x-1 transition">Select →</span>
+            <span class="text-xs font-bold text-amber-700 group-hover:translate-x-1 transition">🔒 Passcode →</span>
           </div>
           <p class="text-[11px] text-slate-600 leading-relaxed pl-10 font-medium">
-            Full coaching tactical toolkit. Telestrator draw tools, 2D system templates, Coaching Film Tray, assigning homework review plays to players, 1-touch live shift logger, 4-hour SMS attendance bot, and fair-play ice time audit.
+            Full coaching tactical toolkit. Telestrator draw tools, 2D system templates, Coaching Film Tray, assigning homework review plays to players, and pre-game lineup confirmation.
           </p>
         </div>
 
         <!-- Admin Card -->
-        <div onclick="switchUserRole('admin')" class="p-3.5 rounded-2xl border-2 hover:border-indigo-500 bg-indigo-50/50 hover:bg-indigo-50 transition cursor-pointer space-y-1 group">
+        <div onclick="requestRoleSwitch('admin')" class="p-3.5 rounded-2xl border-2 hover:border-indigo-500 bg-indigo-50/50 hover:bg-indigo-50 transition cursor-pointer space-y-1 group">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-base">⚙️</span>
@@ -737,11 +737,21 @@
                 <span id="role-status-admin" class="hidden ml-2 px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-indigo-600 text-white">Active</span>
               </div>
             </div>
-            <span class="text-xs font-bold text-indigo-700 group-hover:translate-x-1 transition">Select →</span>
+            <span class="text-xs font-bold text-indigo-700 group-hover:translate-x-1 transition">🔒 Passcode →</span>
           </div>
           <p class="text-[11px] text-slate-600 leading-relaxed pl-10 font-medium">
-            Full management authority. Configure multi-calendar feeds (TeamSnap, SportzHead/North Durham, GameSheet, CAN/AM HockeyShift Lake Placid), link scheduled game videos, upload clean 1080p camera recordings, and edit team rosters.
+            Full management authority. Configure multi-calendar feeds, link scheduled game videos, and edit team rosters.
           </p>
+        </div>
+
+        <!-- Inline Passcode Verification Box (Shown when unlocking Coach or Admin) -->
+        <div id="role-switch-passcode-box" class="hidden p-3.5 rounded-2xl bg-slate-900 text-white border-2 border-amber-400 space-y-2">
+          <div id="role-switch-passcode-title" class="text-xs font-bold text-amber-300">🔒 Enter Coach Passcode to Unlock</div>
+          <div class="flex items-center gap-2">
+            <input id="role-switch-passcode-input" type="password" onkeydown="if(event.key==='Enter') confirmRoleSwitchPasscode()" placeholder="Enter passcode..." class="flex-1 bg-slate-800 border border-slate-600 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" autocomplete="off" />
+            <button type="button" onclick="confirmRoleSwitchPasscode()" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs cursor-pointer transition">Unlock</button>
+          </div>
+          <div id="role-switch-passcode-err" class="hidden text-[11px] text-rose-400 font-bold">Incorrect passcode. Please try again.</div>
         </div>
       </div>
 
@@ -4702,7 +4712,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         </button>
 
         <button onclick="openRoleSwitchModal()" id="role-badge" title="Switch between Parent View and Coach Mode" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-800 border border-slate-300 cursor-pointer hover:bg-slate-200 transition flex items-center gap-1">
-          <strong id="role-badge-text" class="text-amber-600">Coach Mode</strong>
+          <strong id="role-badge-text" class="text-emerald-600">Parent View</strong>
         </button>
 
         <!-- Secondary Header Utilities (Hidden from everyday clutter, preserved in DOM) -->
@@ -9350,10 +9360,17 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       const welcomeCoachTile = document.getElementById('welcome-coach-studio-tile');
       const livePregameLinesCard = document.getElementById('sb-live-pregame-lines-card');
       const gearBtn = document.getElementById('header-settings-gear-btn');
+      const modeBtnBreakouts = document.getElementById('mode-btn-breakouts');
+      const sidebarNavTabs = document.getElementById('sidebar-nav-tabs');
       if (coachTelemetryWrap) coachTelemetryWrap.classList.toggle('hidden', !isCoach);
       if (coachShiftsWrap) coachShiftsWrap.classList.toggle('hidden', !isCoach);
       if (headerPrepBtn) headerPrepBtn.classList.toggle('hidden', !isCoach);
       if (modeBtnTray) modeBtnTray.classList.toggle('hidden', !isCoach);
+      if (modeBtnBreakouts) modeBtnBreakouts.classList.toggle('hidden', !isCoach);
+      if (sidebarNavTabs) {
+        sidebarNavTabs.classList.toggle('grid-cols-4', isCoach);
+        sidebarNavTabs.classList.toggle('grid-cols-2', !isCoach);
+      }
       if (floatingDraw) floatingDraw.classList.toggle('hidden', !isCoach);
       if (rotationBar && !isCoach) rotationBar.classList.add('hidden');
       if (syncClockBtn) syncClockBtn.classList.toggle('hidden', !isCoach);
@@ -9364,6 +9381,19 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       if (livePregameLinesCard) livePregameLinesCard.classList.toggle('hidden', !isCoach);
       if (gearBtn) gearBtn.classList.toggle('hidden', !isCoach && !isAdmin);
       if (typeof updateHomeworkHeaderBadges === 'function') updateHomeworkHeaderBadges();
+      if (!isCoach && typeof currentMode !== 'undefined' && (currentMode === 'film_tray' || currentMode === 'breakouts')) {
+        if (typeof switchViewMode === 'function') switchViewMode('coaches');
+      }
+      if (typeof renderPlayerAssignedPlays === 'function' && typeof ROSTER_POSITIONS !== 'undefined') {
+        renderPlayerAssignedPlays(typeof currentJersey !== 'undefined' ? (currentJersey || 'all') : 'all', ROSTER_POSITIONS[typeof currentJersey !== 'undefined' ? currentJersey : '']);
+      }
+      if (typeof loadCoachingClips === 'function' && typeof currentGame !== 'undefined' && currentGame) {
+        loadCoachingClips();
+      }
+      if (typeof currentGame !== 'undefined' && currentGame && typeof renderSidebarPastGameIntel === 'function') {
+        const pastSec = document.getElementById('past-game-intel-sidebar-section');
+        if (pastSec && !pastSec.classList.contains('hidden')) renderSidebarPastGameIntel(currentGame);
+      }
 
       if (notify) {
         if (role === 'admin') {
@@ -9409,14 +9439,14 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       const errorMsg = document.getElementById('auth-error');
 
       // Admin passcodes
-      if (["admintigers", "admin", "administrator", "scott", "adminpass", "scottadmin"].includes(clean)) {
+      if (["admintigers", "adminpass", "scottadmin"].includes(clean)) {
         if (errorMsg) errorMsg.classList.add('hidden');
         quickUnlock('admin');
         return false;
       }
 
       // Coach passcodes
-      if (["coachtigers", "coach", "coaching", "coachpass", "trainer"].includes(clean)) {
+      if (["coachtigers", "coachpass"].includes(clean)) {
         if (errorMsg) errorMsg.classList.add('hidden');
         quickUnlock('coach');
         return false;
@@ -9430,7 +9460,7 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       }
 
       if (errorMsg) {
-        errorMsg.innerText = "Incorrect passcode. Try U13ATigers (Parent), CoachTigers, or AdminTigers.";
+        errorMsg.innerText = "Incorrect passcode. Parents & Players can tap Parent & Player View above.";
         errorMsg.classList.remove('hidden');
       }
       return false;
@@ -9487,6 +9517,12 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
     function openRoleSwitchModal() {
       const modal = document.getElementById('role-switch-modal');
       if (!modal) return;
+      const box = document.getElementById('role-switch-passcode-box');
+      const err = document.getElementById('role-switch-passcode-err');
+      const inp = document.getElementById('role-switch-passcode-input');
+      if (box) box.classList.add('hidden');
+      if (err) err.classList.add('hidden');
+      if (inp) inp.value = '';
       renderRoleSwitchModalCards();
       modal.style.display = 'flex';
       modal.classList.remove('hidden');
@@ -9509,7 +9545,86 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       });
     }
 
+    let pendingRoleSwitchTarget = null;
+
+    function promptAuthModalRole(targetRole) {
+      const inp = document.getElementById('passcode-input');
+      const lbl = document.getElementById('auth-passcode-divider-label');
+      const err = document.getElementById('auth-error');
+      if (err) err.classList.add('hidden');
+      if (lbl) lbl.innerText = targetRole === 'admin' ? '🔒 Enter Admin Passcode Below' : '🔒 Enter Coach Passcode Below';
+      if (inp) {
+        inp.placeholder = targetRole === 'admin' ? 'Enter Admin passcode...' : 'Enter Coach passcode...';
+        inp.focus();
+      }
+    }
+
+    function requestRoleSwitch(newRole) {
+      if (newRole === 'parent') {
+        switchUserRole('parent');
+        return;
+      }
+      // Allow direct switch if already at equal/higher privilege or signed in with verified coach Google email
+      const authedEmail = (currentUser?.email || '').toLowerCase();
+      if ((newRole === 'coach' && (isCoach || isAdmin || COACH_EMAILS.includes(authedEmail))) ||
+          (newRole === 'admin' && isAdmin)) {
+        switchUserRole(newRole);
+        return;
+      }
+      pendingRoleSwitchTarget = newRole;
+      const box = document.getElementById('role-switch-passcode-box');
+      const title = document.getElementById('role-switch-passcode-title');
+      const inp = document.getElementById('role-switch-passcode-input');
+      const err = document.getElementById('role-switch-passcode-err');
+      if (title) title.innerText = newRole === 'admin' ? '🔒 Enter Admin Passcode to Unlock' : '🔒 Enter Coach Passcode to Unlock';
+      if (err) err.classList.add('hidden');
+      if (box) box.classList.remove('hidden');
+      if (inp) {
+        inp.value = '';
+        setTimeout(() => inp.focus(), 50);
+      }
+    }
+
+    function confirmRoleSwitchPasscode() {
+      const inp = document.getElementById('role-switch-passcode-input');
+      const err = document.getElementById('role-switch-passcode-err');
+      const clean = String(inp?.value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const adminCodes = ["admintigers", "adminpass", "scottadmin"];
+      const coachCodes = ["coachtigers", "coachpass"];
+      if (pendingRoleSwitchTarget === 'admin' && adminCodes.includes(clean)) {
+        if (err) err.classList.add('hidden');
+        switchUserRole('admin');
+        return;
+      }
+      if ((pendingRoleSwitchTarget === 'coach' || !pendingRoleSwitchTarget) && (coachCodes.includes(clean) || adminCodes.includes(clean))) {
+        if (err) err.classList.add('hidden');
+        switchUserRole('coach');
+        return;
+      }
+      if (err) err.classList.remove('hidden');
+    }
+
     function switchUserRole(newRole) {
+      if (newRole !== 'parent') {
+        const authedEmail = (currentUser?.email || '').toLowerCase();
+        const allowedCoach = isCoach || isAdmin || COACH_EMAILS.includes(authedEmail);
+        if (newRole === 'admin' && !isAdmin) {
+          // Verify called via confirmRoleSwitchPasscode
+          const inp = document.getElementById('role-switch-passcode-input');
+          const clean = String(inp?.value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+          if (!["admintigers", "adminpass", "scottadmin"].includes(clean)) {
+            requestRoleSwitch('admin');
+            return;
+          }
+        } else if (newRole === 'coach' && !allowedCoach) {
+          const inp = document.getElementById('role-switch-passcode-input');
+          const clean = String(inp?.value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+          if (!["coachtigers", "coachpass", "admintigers", "adminpass", "scottadmin"].includes(clean)) {
+            requestRoleSwitch('coach');
+            return;
+          }
+        }
+      }
       applyUserRole(newRole, true);
       closeRoleSwitchModal();
       if (typeof openWelcomeHub === 'function') {
@@ -9519,6 +9634,9 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         renderPlayerAnalyticsDossier(currentJersey);
       }
     }
+    window.requestRoleSwitch = requestRoleSwitch;
+    window.confirmRoleSwitchPasscode = confirmRoleSwitchPasscode;
+    window.promptAuthModalRole = promptAuthModalRole;
 
     async function refreshGameSheetDataFromSource() {
       try {
@@ -45556,10 +45674,8 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         const chunks = [];
         const startMs = Date.now();
-        const opts = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
-          ? { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 24000 }
-          : {};
-        hwActiveRecorder = new MediaRecorder(stream, opts);
+        const recCfg = getSupportedAudioRecorderConfig();
+        hwActiveRecorder = new MediaRecorder(stream, recCfg.opts);
         hwActiveRecordKey = key;
 
         hwActiveRecorder.ondataavailable = (e) => {
@@ -45569,7 +45685,8 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         hwActiveRecorder.onstop = () => {
           if (hwRecordTimer) { clearInterval(hwRecordTimer); hwRecordTimer = null; }
           const durSec = Math.max(1, Math.round((Date.now() - startMs) / 1000));
-          const blob = new Blob(chunks, { type: 'audio/webm' });
+          const actualMime = hwActiveRecorder?.mimeType || recCfg.mimeType || 'audio/mp4';
+          const blob = new Blob(chunks, { type: actualMime });
           const reader = new FileReader();
           reader.onloadend = () => {
             const dataUrl = reader.result;
@@ -46287,6 +46404,16 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       });
     }
 
+    function filterByPlayer(num) {
+      const j = String(num || 'all');
+      selectPlayer(j, false);
+      if (typeof switchViewMode === 'function') switchViewMode('coaches');
+      if (j !== 'all') {
+        const pName = ROSTER_POSITIONS[j]?.name || '';
+        showToast(`🏒 Filtering Game Clips for #${j} ${pName}`);
+      }
+    }
+
     function selectPlayer(num, autoSwitchToStats = true) {
       currentLineFilter = null;
       currentJersey = String(num);
@@ -46852,13 +46979,33 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       return [...DEFAULT_TRAY_FOLDERS, ...custom];
     }
 
+    function getSupportedAudioRecorderConfig() {
+      if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') {
+        return { opts: {}, mimeType: 'audio/mp4' };
+      }
+      const candidates = [
+        'audio/mp4',
+        'audio/webm;codecs=opus',
+        'audio/webm',
+        'audio/ogg;codecs=opus'
+      ];
+      for (const mime of candidates) {
+        try {
+          if (MediaRecorder.isTypeSupported(mime)) {
+            return { opts: { mimeType: mime, audioBitsPerSecond: 24000 }, mimeType: mime };
+          }
+        } catch (e) {}
+      }
+      return { opts: {}, mimeType: '' };
+    }
+
     function ensureTestHomeworkClearedOnce() {
       try {
-        if (!localStorage.getItem('tigers_cleared_test_hw_20261209_v2')) {
+        if (!localStorage.getItem('tigers_cleared_test_hw_20261209_v3')) {
           localStorage.removeItem('tigers_coaching_tray_v2');
           localStorage.removeItem('tigers_homework_feedback_v1');
           localStorage.removeItem('studied_plays');
-          localStorage.setItem('tigers_cleared_test_hw_20261209_v2', '1');
+          localStorage.setItem('tigers_cleared_test_hw_20261209_v3', '1');
         }
       } catch (e) {}
     }
@@ -47126,16 +47273,15 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         modalAudioChunks = [];
         modalRecordStartMs = Date.now();
-        const opts = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
-          ? { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 24000 }
-          : {};
-        modalMediaRecorder = new MediaRecorder(stream, opts);
+        const recCfg = getSupportedAudioRecorderConfig();
+        modalMediaRecorder = new MediaRecorder(stream, recCfg.opts);
         modalMediaRecorder.ondataavailable = (e) => {
           if (e.data && e.data.size > 0) modalAudioChunks.push(e.data);
         };
         modalMediaRecorder.onstop = () => {
           modalAudioDurationSec = Math.max(1, Math.round((Date.now() - modalRecordStartMs) / 1000));
-          const blob = new Blob(modalAudioChunks, { type: 'audio/webm' });
+          const actualMime = modalMediaRecorder?.mimeType || recCfg.mimeType || 'audio/mp4';
+          const blob = new Blob(modalAudioChunks, { type: actualMime });
           const reader = new FileReader();
           reader.onloadend = () => {
             modalAudioBlobDataUrl = reader.result;
@@ -52963,14 +53109,16 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
         coachRecordingShiftId = shiftId;
         coachRecordStartTime = Date.now();
 
-        coachVoiceRecorder = new MediaRecorder(stream);
+        const recCfg = getSupportedAudioRecorderConfig();
+        coachVoiceRecorder = new MediaRecorder(stream, recCfg.opts);
         coachVoiceRecorder.ondataavailable = (e) => {
           if (e.data && e.data.size > 0) coachAudioChunks.push(e.data);
         };
 
         coachVoiceRecorder.onstop = () => {
           const durationSec = Math.max(1, Math.round((Date.now() - coachRecordStartTime) / 1000));
-          const audioBlob = new Blob(coachAudioChunks, { type: 'audio/webm' });
+          const actualMime = coachVoiceRecorder?.mimeType || recCfg.mimeType || 'audio/mp4';
+          const audioBlob = new Blob(coachAudioChunks, { type: actualMime });
           const reader = new FileReader();
           reader.onloadend = () => {
             const base64Data = reader.result;
@@ -68901,9 +69049,18 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
     window.isWelcomeHubActive = true;
     window.currentSummaryGameId = null;
 
+    function isPlayableCompletedGame(g) {
+      if (!g || String(g.id || '').startsWith('sched_')) return false;
+      const isStubTitle = String(g.title || '').startsWith('Aurora Tigers Match -');
+      const hasShifts = Array.isArray(g.shifts) && g.shifts.length > 0;
+      const hasBox = Boolean(g.boxscore && (g.boxscore.score || typeof g.boxscore.gf === 'number'));
+      if (isStubTitle && !hasShifts && !hasBox) return false;
+      return Boolean(g.youtube_video_id || hasBox || hasShifts);
+    }
+
     function getCompletedSummaryGames() {
       const list = Array.isArray(gamesLibrary) ? gamesLibrary : [];
-      const completed = list.filter(g => g && !String(g.id || '').startsWith('sched_') && (g.youtube_video_id || g.boxscore || (Array.isArray(g.shifts) && g.shifts.length > 0)));
+      const completed = list.filter(isPlayableCompletedGame);
       return completed.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
     }
 
@@ -70391,7 +70548,8 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
     function openGameFilmFromHub() {
       closeWelcomeHub();
       exitLiveBroadcastModeCleanup();
-      const firstRealVideo = (gamesLibrary || []).find(g => g.youtube_video_id && !String(g.id || '').startsWith('sched_'));
+      const firstRealVideo = (gamesLibrary || []).find(g => isPlayableCompletedGame(g) && g.youtube_video_id)
+        || (gamesLibrary || []).find(g => g.youtube_video_id && !String(g.id || '').startsWith('sched_'));
       if (firstRealVideo) {
         loadGame(firstRealVideo.id || firstRealVideo.youtube_video_id);
       }
@@ -70411,7 +70569,8 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       if (unifiedMatchBar) unifiedMatchBar.classList.remove('hidden');
       if (workspaceGrid) workspaceGrid.classList.remove('hidden');
 
-      const firstRealVideo = (gamesLibrary || []).find(g => g.youtube_video_id && !String(g.id || '').startsWith('sched_'));
+      const firstRealVideo = (gamesLibrary || []).find(g => isPlayableCompletedGame(g) && g.youtube_video_id)
+        || (gamesLibrary || []).find(g => g.youtube_video_id && !String(g.id || '').startsWith('sched_'));
       if (firstRealVideo && (!currentGame || !currentGame.youtube_video_id)) {
         loadGame(firstRealVideo.id || firstRealVideo.youtube_video_id);
       }

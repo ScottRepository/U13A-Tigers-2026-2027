@@ -1888,11 +1888,16 @@ def run_sync():
         seen_kept = set()
         for g in library.get("games", []):
             vid = g.get("youtube_video_id")
-            if vid in seen_ids and vid not in seen_kept:
+            is_dead_placeholder = (
+                str(g.get("title", "")).startswith("Aurora Tigers Match -")
+                and not g.get("shifts")
+                and not fetch_oembed_title(vid)
+            )
+            if vid in seen_ids and vid not in seen_kept and not is_dead_placeholder:
                 seen_kept.add(vid)
                 kept_games.append(g)
             else:
-                logger.info(f"🧹 Pruning video removed from playlist (or duplicate): {vid} ({g.get('title')})")
+                logger.info(f"🧹 Pruning video removed from playlist (or dead/private stub): {vid} ({g.get('title')})")
         library["games"] = kept_games
         library["games"].sort(key=lambda g: g.get("date", ""), reverse=True)
 
@@ -2018,6 +2023,9 @@ def run_sync():
             if existing_g and is_gemini_analyzed(existing_g) and not GOOGLE_API_KEY:
                 logger.info(f"ℹ️ Keeping existing verified shifts for {vid_id} (no GEMINI_API_KEY provided).")
                 sanitize_and_enrich_game_entry(existing_g, gs_games)
+                continue
+            if real_title.startswith("Aurora Tigers Match -") and not gs_match:
+                logger.warning(f"⏭️ Skipping private/practice/unmatched video stub {vid_id} ({real_title}) so it does not pollute games_library.json.")
                 continue
             # NEVER invent fake placeholder shifts! Mark cleanly as Pending AI Scan.
             periods_detected = {"1": 60, "2": int(true_duration * 0.37), "3": int(true_duration * 0.71)}
