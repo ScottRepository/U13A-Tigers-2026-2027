@@ -668,16 +668,16 @@ Return strictly valid JSON adhering to the configured schema.
 
 def select_latest_gemini_model(client: Any) -> List[str]:
     """
-    Returns prioritized list of lightweight Gemini models available on the API key,
-    strictly preferring Gemini 4 Hydrogen (never Carbon, Argon, or Pro).
+    Returns prioritized list of cost-effective Flash Gemini models available on the API key,
+    keeping gemini-4-hydrogen only as a fallback.
     """
     preferred = [
-        "gemini-4-hydrogen",
         "gemini-3.8-flash",
         "gemini-3.7-flash",
         "gemini-3.6-flash",
         "gemini-3.5-flash",
         "gemini-2.5-flash",
+        "gemini-4-hydrogen",
     ]
     try:
         available = set()
@@ -852,7 +852,7 @@ def process_video_with_gemini(
             if s.get("goal_scored") in ("Tigers Goal", "Opponent Goal")
             or "PP" in str(s.get("strength_state", ""))
             or "PK" in str(s.get("strength_state", ""))
-        ][:6]
+        ][:2]
         for ks in key_shifts:
             kst = max(0, int(ks.get("start_seconds", 0)) - 5)
             ken = min(int(duration_sec), int(ks.get("end_seconds", kst + 30)) + 5)
