@@ -33,6 +33,75 @@ const ROSTER = {
 function runAllFiveMinuteTasks() {
   syncTextedLinesToFirestore();
   sendNewHomeworkEmailAlerts();
+  sendPreGameCoachReminderIfDue();
+}
+
+function getLastConfirmedLineupFromFirestore() {
+  try {
+    const url = 'https://firestore.googleapis.com/v1/projects/' + CONFIG.FIREBASE_PROJECT_ID + '/databases/(default)/documents/lineups';
+    const resp = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+    if (resp.getResponseCode() !== 200) return null;
+    const docs = (JSON.parse(resp.getContentText()).documents || []);
+    let best = null;
+    let bestTime = '';
+    docs.forEach(doc => {
+      const f = doc.fields || {};
+      const lu = fromFirestoreValue(f.lineup);
+      if (!lu) return;
+      const upd = (doc.updateTime || '');
+      if (upd > bestTime) {
+        bestTime = upd;
+        best = {
+          game_title: fromFirestoreValue(f.game_title) || 'Last Game',
+          lineup: lu
+        };
+      }
+    });
+    return best;
+  } catch (e) {
+    return null;
+  }
+}
+
+function formatLineupBrief(lu) {
+  if (!lu) return '';
+  const unit = (u, keys) => u ? keys.map(k => u[k]).filter(Boolean).map(n => String(n).toUpperCase() === 'AP' ? 'AP' : '#' + n).join(' ') : '';
+  return [
+    'L1: ' + unit(lu.f1, ['lw', 'c', 'rw']),
+    'L2: ' + unit(lu.f2, ['lw', 'c', 'rw']),
+    'L3: ' + unit(lu.f3, ['lw', 'c', 'rw']),
+    'D1: ' + unit(lu.d1, ['ld', 'rd']),
+    'D2: ' + unit(lu.d2, ['ld', 'rd']),
+    'D3: ' + unit(lu.d3, ['ld', 'rd']),
+    'G: #' + (lu.goalie || '13')
+  ].join('\n');
+}
+
+function sendPreGameCoachReminderIfDue() {
+  if (!CONFIG.COACH_SMS_EMAIL) return;
+  const next = getNextScheduledGameInfo();
+  if (!next || !next.dateIso) return;
+  const todayIso = Utilities.formatDate(new Date(), 'America/Toronto', 'yyyy-MM-dd');
+  if (next.dateIso !== todayIso) return;
+
+  const props = PropertiesService.getScriptProperties();
+  if (props.getProperty('COACH_REMINDER_SENT_' + todayIso)) return;
+
+  const last = getLastConfirmedLineupFromFirestore();
+  const linesText = last ? formatLineupBrief(last.lineup) : 'No previous lines saved yet.';
+  const body =
+    'Hey Coach! You have a game today vs ' + next.opponent + ' (' + next.time + ').\n\n' +
+    'Last game\'s lines were:\n' + linesText + '\n\n' +
+    'Are these lines the same from last game? Any changes or APs?\n' +
+    'Just reply to this message (e.g. "no changes" or "Caleb not here tonight so we have an AP").';
+
+  MailApp.sendEmail({
+    to: CONFIG.COACH_SMS_EMAIL,
+    replyTo: CONFIG.REPLY_TO_ALIAS || undefined,
+    subject: 'Tigers Lines - Today vs ' + next.opponent,
+    body: body
+  });
+  props.setProperty('COACH_REMINDER_SENT_' + todayIso, '1');
 }
 
 /**
@@ -220,6 +289,40 @@ function parseLinesText(rawText) {
     }
   });
 
+  // Natural-language fallback: "no changes" / "same" / "Caleb not here tonight so we have an AP"
+  if (!matchedAny) {
+    const lowerAll = String(rawText || '').toLowerCase();
+    const lastSaved = getLastConfirmedLineupFromFirestore();
+    if (lastSaved && lastSaved.lineup) {
+      const base = JSON.parse(JSON.stringify(lastSaved.lineup));
+      const allSkaterIds = Object.keys(ROSTER).map(Number);
+      const outIds = [];
+      const hasAbsentPhrase = /\b(no changes|same|unchanged|not here|out|absent|sick|injured|missing|away|scratch|ap)\b/.test(lowerAll);
+      if (hasAbsentPhrase) {
+        Object.entries(ROSTER).forEach(([num, fullName]) => {
+          const parts = fullName.toLowerCase().split(/\s+/);
+          const numHit = new RegExp('(?:#|\\b)' + num + '\\b').test(lowerAll);
+          const nameHit = parts.some(p => p.length >= 3 && new RegExp('\\b' + p + '\\b').test(lowerAll));
+          if ((numHit || nameHit) && /\b(not here|out|absent|sick|injured|missing|away|scratch)\b/.test(lowerAll)) {
+            outIds.push(String(num));
+          }
+        });
+        if (outIds.length > 0 || /\b(no changes|same|unchanged)\b/.test(lowerAll)) {
+          ['f1', 'f2', 'f3', 'd1', 'd2', 'd3'].forEach(unitKey => {
+            if (!base[unitKey]) return;
+            Object.keys(base[unitKey]).forEach(slot => {
+              if (outIds.includes(String(base[unitKey][slot]))) {
+                base[unitKey][slot] = /\bap\b/.test(lowerAll) ? 'AP' : '';
+              }
+            });
+          });
+          const dressedFiltered = allSkaterIds.filter(id => !outIds.includes(String(id)));
+          return { matchedAny: true, lineup: base, dressed: dressedFiltered };
+        }
+      }
+    }
+  }
+
   return { matchedAny, lineup, dressed: Array.from(dressed) };
 }
 
@@ -244,7 +347,8 @@ function getNextScheduledGameInfo() {
     if (!upcoming) return null;
     return {
       opponent: upcoming.opponent || 'Opponent',
-      time: upcoming.time || upcoming.date || 'Game Time'
+      time: upcoming.time || upcoming.date || 'Game Time',
+      dateIso: upcoming.dateIso || ''
     };
   } catch (e) {
     return null;
