@@ -6175,6 +6175,14 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
             </div>
           </div>
 
+          <!-- TOP GAME ANALYSIS SUMMARY & CONFIRMED LINES STRIP -->
+          <div id="past-game-top-summary-box" class="p-3 rounded-xl bg-white border border-slate-200 space-y-2 shadow-2xs text-xs">
+            <!-- Populated by renderSidebarPastGameIntel(game) -->
+          </div>
+          <div id="past-game-top-lines-box" class="p-3 rounded-xl bg-amber-50/60 border border-amber-300 space-y-1.5 shadow-2xs text-xs">
+            <!-- Populated by renderSidebarPastGameIntel(game) -->
+          </div>
+
           <!-- CLEAN 2-TAB GAME VIEW SWITCHER (Video Clips & Shifts | Official Box Score) -->
           <div class="flex items-center gap-1 p-1 rounded-xl bg-slate-200/80 border border-slate-300 text-[11px] font-bold shrink-0">
             <button type="button" id="pg-subtab-btn-clips" onclick="switchPastGameSubTab('clips')" class="flex-1 py-1.5 px-2 rounded-lg bg-slate-900 text-amber-400 shadow-xs cursor-pointer transition flex items-center justify-center gap-1">
@@ -71318,6 +71326,103 @@ P3 09:30 Penalty: #7 Opponent (Hooking, 2:00) - PP State"></textarea>
       const statNz = document.getElementById('past-stat-nzone');
       const statDz = document.getElementById('past-stat-dzone');
       if (statOz) statOz.innerText = `${ozMin}m (${ozPct}%)`;
+
+      // Populate Top Game Analysis Summary Strip (#past-game-top-summary-box)
+      const topSumBox = document.getElementById('past-game-top-summary-box');
+      if (topSumBox) {
+        const bx = (typeof resolveSummaryBoxscore === 'function') ? (resolveSummaryBoxscore(game) || {}) : (game.boxscore || {});
+        const ppG = Number(bx.ppGoals || 0), ppO = Number(bx.ppOpps || 0);
+        const pkGA = Number(bx.pkGoalsAllowed || 0), pkO = Number(bx.pkOpps || 0);
+        const pkStops = Math.max(0, pkO - pkGA);
+        const tigPim = Number(bx.tigersPim ?? bx.pim ?? 0);
+        const oppPim = Number(bx.oppPim ?? 0);
+        const gId = game.id || game.youtube_video_id || '';
+        topSumBox.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-display font-black text-[11px] uppercase tracking-wider text-slate-900">📊 Game Analysis Summary</span>
+            <button type="button" onclick="openLastGameSummary('${escapeHtml(gId)}')" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[10px] uppercase cursor-pointer transition">
+              Full Summary →
+            </button>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5 text-center">
+            <div class="p-1.5 rounded-lg bg-amber-50 border border-amber-200">
+              <div class="text-[9px] font-black uppercase text-amber-900">PP</div>
+              <div class="font-mono font-black text-xs text-slate-950">${ppG}/${ppO}</div>
+            </div>
+            <div class="p-1.5 rounded-lg bg-indigo-50 border border-indigo-200">
+              <div class="text-[9px] font-black uppercase text-indigo-900">PK</div>
+              <div class="font-mono font-black text-xs text-slate-950">${pkStops}/${pkO}</div>
+            </div>
+            <div class="p-1.5 rounded-lg bg-rose-50 border border-rose-200">
+              <div class="text-[9px] font-black uppercase text-rose-900">PIM</div>
+              <div class="font-mono font-black text-[11px] text-rose-800">${tigPim}m/${oppPim}m</div>
+            </div>
+            <div class="p-1.5 rounded-lg bg-emerald-50 border border-emerald-200">
+              <div class="text-[9px] font-black uppercase text-emerald-900">O-Zone</div>
+              <div class="font-mono font-black text-xs text-emerald-800">${gameShifts.length > 0 ? ozPct + '%' : '—'}</div>
+            </div>
+          </div>
+          ${gameShifts.length > 0 ? `
+            <div class="w-full h-2.5 rounded-full overflow-hidden flex border border-slate-200 bg-slate-100">
+              <div style="width: ${ozPct}%" class="bg-emerald-500" title="O-Zone ${ozPct}%"></div>
+              <div style="width: ${nzPct}%" class="bg-slate-400" title="N-Zone ${nzPct}%"></div>
+              <div style="width: ${dzPct}%" class="bg-rose-500" title="D-Zone ${dzPct}%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[10px] font-mono text-slate-600">
+              <span class="text-emerald-700 font-bold">🟢 OZ ${ozPct}%</span>
+              <span class="text-slate-600 font-bold">⚪ NZ ${nzPct}%</span>
+              <span class="text-rose-700 font-bold">🔴 DZ ${dzPct}%</span>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      // Populate Top Confirmed Lines Strip (#past-game-top-lines-box)
+      const topLinesBox = document.getElementById('past-game-top-lines-box');
+      if (topLinesBox) {
+        let lu = null;
+        try {
+          const rawLu = localStorage.getItem(`tigers_custom_lineup_${game.id}`);
+          if (rawLu) lu = JSON.parse(rawLu);
+        } catch(e) {}
+        if (!lu && game.verified_lines && (game.verified_lines.forward_lines || game.verified_lines.f1)) {
+          lu = game.verified_lines.forward_lines
+            ? { ...game.verified_lines.forward_lines, ...(game.verified_lines.defense_pairs || {}), goalie: game.verified_lines.goalie || '13' }
+            : game.verified_lines;
+        }
+        const fmtUnit = (obj, keys) => obj ? keys.map(k => obj[k]).filter(Boolean).map(n => `#${n}`).join(' ') : '';
+        if (lu) {
+          const f1 = fmtUnit(lu.f1, ['lw', 'c', 'rw']);
+          const f2 = fmtUnit(lu.f2, ['lw', 'c', 'rw']);
+          const f3 = fmtUnit(lu.f3, ['lw', 'c', 'rw']);
+          const d1 = fmtUnit(lu.d1, ['ld', 'rd']);
+          const d2 = fmtUnit(lu.d2, ['ld', 'rd']);
+          const d3 = fmtUnit(lu.d3, ['ld', 'rd']);
+          const aps = Array.isArray(lu.aps) && lu.aps.length ? lu.aps.map(a => `#${a.num}`).join(', ') : '';
+          topLinesBox.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display font-black text-[11px] uppercase tracking-wider text-amber-950">📋 Confirmed Game Lines</span>
+              ${isCoach ? `<button type="button" onclick="switchViewMode('breakouts')" class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-[10px] cursor-pointer">✏️ Edit Lines</button>` : ''}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px] font-mono text-slate-800">
+              ${f1 ? `<div><strong class="text-amber-800">L1:</strong> ${escapeHtml(f1)}</div>` : ''}
+              ${d1 ? `<div><strong class="text-sky-800">D1:</strong> ${escapeHtml(d1)}</div>` : ''}
+              ${f2 ? `<div><strong class="text-amber-800">L2:</strong> ${escapeHtml(f2)}</div>` : ''}
+              ${d2 ? `<div><strong class="text-sky-800">D2:</strong> ${escapeHtml(d2)}</div>` : ''}
+              ${f3 ? `<div><strong class="text-amber-800">L3:</strong> ${escapeHtml(f3)}</div>` : ''}
+              ${(d3 || lu.goalie) ? `<div>${d3 ? `<strong class="text-sky-800">D3:</strong> ${escapeHtml(d3)} • ` : ''}<strong class="text-emerald-800">G:</strong> #${escapeHtml(lu.goalie || '13')}</div>` : ''}
+            </div>
+            ${aps ? `<div class="text-[10px] font-mono text-indigo-800"><strong>APs:</strong> ${escapeHtml(aps)}</div>` : ''}
+          `;
+        } else {
+          topLinesBox.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-amber-950">📋 Confirmed Lines: <span class="font-normal text-slate-600">Not set for this game yet</span></span>
+              ${isCoach ? `<button type="button" onclick="switchViewMode('breakouts')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-[10px] cursor-pointer">+ Set Lines</button>` : ''}
+            </div>
+          `;
+        }
+      }
       if (statNz) statNz.innerText = `${nzMin}m (${nzPct}%)`;
       if (statDz) statDz.innerText = `${dzMin}m (${dzPct}%)`;
 
