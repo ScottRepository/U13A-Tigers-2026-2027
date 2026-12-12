@@ -15,33 +15,80 @@
       "gameSheetCode": "U13A-RS-015",
       "gameSheetUrl": "https://gamesheetstats.com/seasons/15490/teams/534275/schedule",
       "record": {
-        "gp": 15,
+        "gp": 16,
         "w": 12,
-        "l": 1,
+        "l": 2,
         "t": 2,
         "pts": 26,
-        "winPct": ".800"
+        "winPct": ".750"
       },
       "stats": {
-        "gf": 68,
-        "ga": 19,
-        "diff": "+49",
-        "gpg": "4.53",
-        "gapg": "1.27",
-        "pim": 48,
-        "pimPg": "3.2"
+        "gf": 69,
+        "ga": 21,
+        "diff": "+48",
+        "gpg": "4.31",
+        "gapg": "1.31",
+        "pim": 54,
+        "pimPg": "3.4"
       },
       "specialTeams": {
-        "ppPct": "31.1%",
+        "ppPct": "28.0%",
         "ppGoals": 14,
-        "ppOpps": 45,
+        "ppOpps": 50,
         "ppGpg": "0.86",
-        "pkPct": "79.2%",
+        "pkPct": "77.8%",
         "shGoals": 1,
         "shAllowed": 0,
         "tendency": "Lethal 35.3% power play and perfect 100.0% penalty kill. Dangerous transition rush with high slot support."
       },
       "last5Games": [
+        {
+          "gameId": 3227843,
+          "gameCode": "U13A-RS-125",
+          "date": "Dec 11, 2026",
+          "location": "West Orillia (Blue)",
+          "opp": "Orillia Terriers",
+          "vsAt": "@",
+          "score": "1-2",
+          "result": "L",
+          "gf": 1,
+          "ga": 2,
+          "ppGoals": 0,
+          "ppOpps": 5,
+          "pkGoalsAllowed": 1,
+          "pkOpps": 3,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 6,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "02:26",
+              "team": "self",
+              "teamName": "Caledon Hawks 13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "13:57",
+              "team": "opp",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "08:54",
+              "team": "opp",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Away GameSheet regular season box score"
+        },
         {
           "gameId": 3217208,
           "gameCode": "U13A-RS-022",
@@ -317,53 +364,6 @@
           ],
           "penaltyLog": [],
           "notes": "Home GameSheet regular season box score"
-        },
-        {
-          "gameId": 3195322,
-          "gameCode": "U13A-RS-144",
-          "date": "Nov 26, 2026",
-          "location": "Alder (Red)",
-          "opp": "Orangeville Flyers",
-          "vsAt": "@",
-          "score": "3-0",
-          "result": "W",
-          "gf": 3,
-          "ga": 0,
-          "ppGoals": 1,
-          "ppOpps": 6,
-          "pkGoalsAllowed": 0,
-          "pkOpps": 2,
-          "shotsFor": 0,
-          "shotsAgainst": 0,
-          "pim": 4,
-          "goalLog": [
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "02:56",
-              "team": "self",
-              "teamName": "Caledon Hawks 13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "12:11",
-              "team": "self",
-              "teamName": "Caledon Hawks 13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "06:06",
-              "team": "self",
-              "teamName": "Caledon Hawks 13 A",
-              "scorer": ""
-            }
-          ],
-          "penaltyLog": [],
-          "notes": "Away GameSheet regular season box score"
         }
       ],
       "dangerPlayers": [
@@ -434,33 +434,80 @@
       "gameSheetCode": "U13A-RS-056",
       "gameSheetUrl": "https://gamesheetstats.com/seasons/15490/teams/534290/schedule",
       "record": {
-        "gp": 17,
-        "w": 13,
+        "gp": 18,
+        "w": 14,
         "l": 4,
         "t": 0,
-        "pts": 26,
-        "winPct": ".765"
+        "pts": 28,
+        "winPct": ".778"
       },
       "stats": {
-        "gf": 97,
-        "ga": 38,
-        "diff": "+59",
-        "gpg": "5.71",
-        "gapg": "2.24",
-        "pim": 92,
-        "pimPg": "5.4"
+        "gf": 99,
+        "ga": 39,
+        "diff": "+60",
+        "gpg": "5.50",
+        "gapg": "2.17",
+        "pim": 102,
+        "pimPg": "5.7"
       },
       "specialTeams": {
-        "ppPct": "32.1%",
-        "ppGoals": 18,
-        "ppOpps": 56,
+        "ppPct": "32.2%",
+        "ppGoals": 19,
+        "ppOpps": 59,
         "ppGpg": "0.74",
-        "pkPct": "76.1%",
+        "pkPct": "78.4%",
         "shGoals": 3,
         "shAllowed": 6,
         "tendency": "Lethal one-timer from left circle off faceoff wins; aggressive 2-man forecheck on PK."
       },
       "last5Games": [
+        {
+          "gameId": 3227843,
+          "gameCode": "U13A-RS-125",
+          "date": "Dec 11, 2026",
+          "location": "West Orillia (Blue)",
+          "opp": "Caledon Hawks",
+          "vsAt": "vs",
+          "score": "2-1",
+          "result": "W",
+          "gf": 2,
+          "ga": 1,
+          "ppGoals": 1,
+          "ppOpps": 3,
+          "pkGoalsAllowed": 0,
+          "pkOpps": 5,
+          "shotsFor": 0,
+          "shotsAgainst": 0,
+          "pim": 10,
+          "goalLog": [
+            {
+              "type": "goal",
+              "period": 1,
+              "clockTime": "02:26",
+              "team": "opp",
+              "teamName": "Caledon Hawks 13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "13:57",
+              "team": "self",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            },
+            {
+              "type": "goal",
+              "period": 3,
+              "clockTime": "08:54",
+              "team": "self",
+              "teamName": "Orillia Terriers U13 A",
+              "scorer": ""
+            }
+          ],
+          "penaltyLog": [],
+          "notes": "Home GameSheet regular season box score"
+        },
         {
           "gameId": 3225895,
           "gameCode": "U13A-RS-119",
@@ -827,85 +874,6 @@
               "clockTime": "09:01",
               "team": "opp",
               "teamName": "Caledon Hawks 13 A",
-              "scorer": ""
-            }
-          ],
-          "penaltyLog": [],
-          "notes": "Away GameSheet regular season box score"
-        },
-        {
-          "gameId": 3200431,
-          "gameCode": "U13A-RS-081",
-          "date": "Nov 29, 2026",
-          "location": "New Tecumseth Rec (NTRC 1)",
-          "opp": "TNT Tornados",
-          "vsAt": "@",
-          "score": "2-5",
-          "result": "L",
-          "gf": 2,
-          "ga": 5,
-          "ppGoals": 1,
-          "ppOpps": 5,
-          "pkGoalsAllowed": 2,
-          "pkOpps": 2,
-          "shotsFor": 0,
-          "shotsAgainst": 0,
-          "pim": 4,
-          "goalLog": [
-            {
-              "type": "goal",
-              "period": 1,
-              "clockTime": "07:09",
-              "team": "opp",
-              "teamName": "TNT Tornados U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "13:30",
-              "team": "opp",
-              "teamName": "TNT Tornados U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 2,
-              "clockTime": "02:20",
-              "team": "opp",
-              "teamName": "TNT Tornados U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "10:32",
-              "team": "self",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "09:00",
-              "team": "self",
-              "teamName": "Orillia Terriers U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "04:02",
-              "team": "opp",
-              "teamName": "TNT Tornados U13 A",
-              "scorer": ""
-            },
-            {
-              "type": "goal",
-              "period": 3,
-              "clockTime": "02:04",
-              "team": "opp",
-              "teamName": "TNT Tornados U13 A",
               "scorer": ""
             }
           ],
@@ -7087,5 +7055,5 @@
       ]
     }
   },
-  "lastSynced": "2026-12-11T19:38:53.137207Z"
+  "lastSynced": "2026-12-12T10:20:57.323930Z"
 }
